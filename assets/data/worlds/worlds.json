@@ -1,0 +1,101 @@
+{
+ "schema": 1,
+ "worlds": [
+  {
+   "id": 1,
+   "key": "bubble_garden",
+   "accent": "#3FAE5C",
+   "file": "world_01.json"
+  },
+  {
+   "id": 2,
+   "key": "candy_valley",
+   "accent": "#F0559A",
+   "file": "world_02.json"
+  },
+  {
+   "id": 3,
+   "key": "ocean_splash",
+   "accent": "#1590CF",
+   "file": "world_03.json"
+  },
+  {
+   "id": 4,
+   "key": "crystal_cave",
+   "accent": "#7A5CF0",
+   "file": "world_04.json"
+  },
+  {
+   "id": 5,
+   "key": "rainbow_hills",
+   "accent": "#4DABF7",
+   "file": "world_05.json"
+  },
+  {
+   "id": 6,
+   "key": "cloud_kingdom",
+   "accent": "#7F8CF5",
+   "file": "world_06.json"
+  },
+  {
+   "id": 7,
+   "key": "magic_forest",
+   "accent": "#1F8A70",
+   "file": "world_07.json"
+  },
+  {
+   "id": 8,
+   "key": "frozen_lake",
+   "accent": "#4FA8DC",
+   "file": "world_08.json"
+  },
+  {
+   "id": 9,
+   "key": "starry_sky",
+   "accent": "#4A3FB5",
+   "file": "world_09.json"
+  },
+  {
+   "id": 10,
+   "key": "lava_lagoon",
+   "accent": "#E0503A",
+   "file": "world_10.json"
+  },
+  {
+   "id": 11,
+   "key": "golden_desert",
+   "accent": "#E08A2E",
+   "file": "world_11.json"
+  },
+  {
+   "id": 12,
+   "key": "emerald_jungle",
+   "accent": "#17905F",
+   "file": "world_12.json"
+  },
+  {
+   "id": 13,
+   "key": "moonlight_bay",
+   "accent": "#2F62A8",
+   "file": "world_13.json"
+  },
+  {
+   "id": 14,
+   "key": "aurora_peak",
+   "accent": "#1F9C9C",
+   "file": "world_14.json"
+  },
+  {
+   "id": 15,
+   "key": "dreamland",
+   "accent": "#B06BE0",
+   "file": "world_15.json"
+  },
+  {
+   "id": 16,
+   "key": "cosmic_adventure",
+   "accent": "#6A3FD0",
+   "file": "world_16.json"
+  }
+ ]
+}

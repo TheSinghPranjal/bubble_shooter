@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "days": [
+  {
+   "coins": 50
+  },
+  {
+   "coins": 75
+  },
+  {
+   "booster": "extraShots",
+   "count": 1
+  },
+  {
+   "coins": 100
+  },
+  {
+   "booster": "rainbow",
+   "count": 1
+  },
+  {
+   "booster": "bomb",
+   "count": 1
+  },
+  {
+   "coins": 250,
+   "booster": "fireball",
+   "count": 1
+  }
+ ]
+}

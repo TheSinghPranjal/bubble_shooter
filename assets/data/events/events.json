@@ -1,0 +1,77 @@
+{
+ "schema": 1,
+ "events": [
+  {
+   "id": "pop_festival",
+   "metric": "popped",
+   "tiers": [
+    {
+     "target": 300,
+     "coins": 80
+    },
+    {
+     "target": 900,
+     "coins": 160
+    },
+    {
+     "target": 2000,
+     "coins": 350
+    }
+   ]
+  },
+  {
+   "id": "gravity_week",
+   "metric": "dropped",
+   "tiers": [
+    {
+     "target": 80,
+     "coins": 80
+    },
+    {
+     "target": 250,
+     "coins": 160
+    },
+    {
+     "target": 600,
+     "coins": 350
+    }
+   ]
+  },
+  {
+   "id": "star_hunt",
+   "metric": "stars_won",
+   "tiers": [
+    {
+     "target": 8,
+     "coins": 80
+    },
+    {
+     "target": 25,
+     "coins": 160
+    },
+    {
+     "target": 50,
+     "coins": 350
+    }
+   ]
+  },
+  {
+   "id": "rush_week",
+   "metric": "rush_correct",
+   "tiers": [
+    {
+     "target": 100,
+     "coins": 80
+    },
+    {
+     "target": 350,
+     "coins": 160
+    },
+    {
+     "target": 800,
+     "coins": 350
+    }
+   ]
+  }
+ ]
+}

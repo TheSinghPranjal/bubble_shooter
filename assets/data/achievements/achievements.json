@@ -1,0 +1,131 @@
+{
+ "schema": 1,
+ "achievements": [
+  {
+   "id": "first_pop",
+   "metric": "popped",
+   "target": 1,
+   "coins": 20
+  },
+  {
+   "id": "pop_1000",
+   "metric": "popped",
+   "target": 1000,
+   "coins": 100
+  },
+  {
+   "id": "pop_10000",
+   "metric": "popped",
+   "target": 10000,
+   "coins": 400
+  },
+  {
+   "id": "first_level",
+   "metric": "levels",
+   "target": 1,
+   "coins": 30
+  },
+  {
+   "id": "levels_50",
+   "metric": "levels",
+   "target": 50,
+   "coins": 200
+  },
+  {
+   "id": "levels_320",
+   "metric": "levels",
+   "target": 320,
+   "coins": 2000
+  },
+  {
+   "id": "levels_800",
+   "metric": "levels",
+   "target": 800,
+   "coins": 5000
+  },
+  {
+   "id": "three_stars_1",
+   "metric": "three_stars",
+   "target": 1,
+   "coins": 40
+  },
+  {
+   "id": "three_stars_50",
+   "metric": "three_stars",
+   "target": 50,
+   "coins": 300
+  },
+  {
+   "id": "big_drop_10",
+   "metric": "biggest_drop",
+   "target": 10,
+   "coins": 60
+  },
+  {
+   "id": "big_drop_25",
+   "metric": "biggest_drop",
+   "target": 25,
+   "coins": 200
+  },
+  {
+   "id": "streak_7",
+   "metric": "best_combo",
+   "target": 7,
+   "coins": 80
+  },
+  {
+   "id": "streak_12",
+   "metric": "best_combo",
+   "target": 12,
+   "coins": 200
+  },
+  {
+   "id": "bomb_charge_1",
+   "metric": "bomb_charges",
+   "target": 1,
+   "coins": 50
+  },
+  {
+   "id": "fireball_1",
+   "metric": "fireballs",
+   "target": 1,
+   "coins": 50
+  },
+  {
+   "id": "fireball_25",
+   "metric": "fireballs",
+   "target": 25,
+   "coins": 250
+  },
+  {
+   "id": "worlds_3",
+   "metric": "worlds",
+   "target": 3,
+   "coins": 200
+  },
+  {
+   "id": "worlds_16",
+   "metric": "worlds",
+   "target": 16,
+   "coins": 1500
+  },
+  {
+   "id": "rush_combo_20",
+   "metric": "rush_combo",
+   "target": 20,
+   "coins": 80
+  },
+  {
+   "id": "rush_combo_60",
+   "metric": "rush_combo",
+   "target": 60,
+   "coins": 300
+  },
+  {
+   "id": "high_score_10000",
+   "metric": "best_score",
+   "target": 10000,
+   "coins": 150
+  }
+ ]
+}

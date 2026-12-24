@@ -1,0 +1,60 @@
+{
+ "schema": 1,
+ "perDay": 3,
+ "missions": [
+  {
+   "id": "pop_150",
+   "metric": "popped",
+   "target": 150,
+   "coins": 40
+  },
+  {
+   "id": "levels_3",
+   "metric": "levels_won",
+   "target": 3,
+   "coins": 50
+  },
+  {
+   "id": "rush_60",
+   "metric": "rush_correct",
+   "target": 60,
+   "coins": 40
+  },
+  {
+   "id": "drop_40",
+   "metric": "dropped",
+   "target": 40,
+   "coins": 40
+  },
+  {
+   "id": "stars_5",
+   "metric": "stars_won",
+   "target": 5,
+   "coins": 50
+  },
+  {
+   "id": "games_3",
+   "metric": "arcade_games",
+   "target": 3,
+   "coins": 40
+  },
+  {
+   "id": "pop_300",
+   "metric": "popped",
+   "target": 300,
+   "coins": 70
+  },
+  {
+   "id": "levels_5",
+   "metric": "levels_won",
+   "target": 5,
+   "coins": 80
+  },
+  {
+   "id": "drop_80",
+   "metric": "dropped",
+   "target": 80,
+   "coins": 70
+  }
+ ]
+}

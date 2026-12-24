@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "boosters": [
+  {
+   "id": "bomb",
+   "price": 120,
+   "art": "booster_bomb"
+  },
+  {
+   "id": "rainbow",
+   "price": 100,
+   "art": "booster_rainbow"
+  },
+  {
+   "id": "fireball",
+   "price": 150,
+   "art": "booster_fireball"
+  },
+  {
+   "id": "extraShots",
+   "price": 90,
+   "art": "booster_extra_shots"
+  }
+ ],
+ "continuePrice": 100
+}
