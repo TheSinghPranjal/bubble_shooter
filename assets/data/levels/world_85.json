@@ -1,0 +1,2243 @@
+{
+ "schema": 1,
+ "worldId": 85,
+ "levels": [
+  {
+   "id": "world_85_level_001",
+   "worldId": 85,
+   "levelNumber": 1,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 27,
+   "colors": [
+    "green",
+    "red",
+    "cyan",
+    "orange",
+    "yellow"
+   ],
+   "seed": 8501233,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 800,
+    "threeStars": 1300
+   },
+   "board": [
+    "o g o g g g g y o o o",
+    "y y g g o r g g o y",
+    ". o S g S . o g g g .",
+    ". y g S . . g y y .",
+    ". . S g . . . r o . .",
+    ". . c . . . . y . .",
+    ". . c o . . . g g . .",
+    ". . g . . . . o . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_002",
+   "worldId": 85,
+   "levelNumber": 2,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 19,
+   "colors": [
+    "yellow",
+    "pink",
+    "purple",
+    "cyan",
+    "orange"
+   ],
+   "seed": 8502209,
+   "objective": {
+    "type": "pop_count",
+    "target": 50
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 700,
+    "threeStars": 1200
+   },
+   "board": [
+    "k k k k p p p k k k k",
+    "k o k p o o p k G k",
+    "o o o c p . p c o o S",
+    "o o o c . . S o o o",
+    "c c c y . . . y G c c",
+    "y c y . . . . y c G",
+    "k p c . . . . . S p k",
+    "p G . . . . . . p p"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_003",
+   "worldId": 85,
+   "levelNumber": 3,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 12,
+   "colors": [
+    "purple",
+    "yellow",
+    "orange",
+    "cyan",
+    "blue"
+   ],
+   "seed": 8503186,
+   "objective": {
+    "type": "collect_color",
+    "target": 18,
+    "color": "purple"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 650,
+    "threeStars": 1100
+   },
+   "board": [
+    ". . . . p y p . . . .",
+    ". . p y p p y p . .",
+    ". . p y y c y y p . .",
+    "p p p c c c c p p p",
+    ". p p B y c y b * p .",
+    ". . p b o o b * . .",
+    ". . . . b B b . . . .",
+    ". . . . b b . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_004",
+   "worldId": 85,
+   "levelNumber": 4,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 21,
+   "colors": [
+    "pink",
+    "blue",
+    "green",
+    "yellow",
+    "cyan"
+   ],
+   "seed": 8504163,
+   "objective": {
+    "type": "free_obstacles"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 750,
+    "threeStars": 1200
+   },
+   "board": [
+    "b k k k k y k k k k b",
+    "c y S c b b c c y c",
+    "c G . . b b . . . y S",
+    "c * . . b b . . * G",
+    "c k . . g b . . . * c",
+    "b k . . g g . . * G",
+    "k . . . g y . . . b k"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_005",
+   "worldId": 85,
+   "levelNumber": 5,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 12,
+   "colors": [
+    "purple",
+    "red",
+    "orange",
+    "cyan",
+    "pink"
+   ],
+   "seed": 8505140,
+   "objective": {
+    "type": "drop_count",
+    "target": 16
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 650,
+    "threeStars": 1100
+   },
+   "board": [
+    "p p p p r r k o o k r",
+    ". p c p p k o o k .",
+    ". . k p p c k p p . .",
+    ". . . p Lo c c . . .",
+    ". . . . k k k . . . .",
+    ". . . c c k r . . .",
+    ". . o k c k k k c . .",
+    ". * c c p Lo * k * .",
+    "c Lr r r c c c k c p o"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_006",
+   "worldId": 85,
+   "levelNumber": 6,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 22,
+   "colors": [
+    "green",
+    "red",
+    "yellow",
+    "blue",
+    "orange"
+   ],
+   "seed": 8506117,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 850,
+    "threeStars": 1350
+   },
+   "board": [
+    "g g g r b b b r g g g",
+    "g o g b r r b g o/y g",
+    ". . o o b r b o o r g",
+    ". . . o r r o/b g o g",
+    ". . . . . r/b r b o o g",
+    ". . . . . . r y/b y g",
+    ". . . . . . . . y r r",
+    ". . . . . . . . . y"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_007",
+   "worldId": 85,
+   "levelNumber": 7,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 14,
+   "colors": [
+    "blue",
+    "red",
+    "cyan",
+    "pink",
+    "orange"
+   ],
+   "seed": 8507094,
+   "objective": {
+    "type": "pop_count",
+    "target": 54
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 900,
+    "threeStars": 1500
+   },
+   "board": [
+    "r o c c c c b b r k k",
+    "r r . . * r . . r o",
+    "o o . . c r c . . B o",
+    "o o o b c b b c c b",
+    "o k k o o o b b c * o",
+    "k k . . B c . . b *",
+    "k k . . c r o . . B k",
+    "k k r c o B o o o r"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_008",
+   "worldId": 85,
+   "levelNumber": 8,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 23,
+   "colors": [
+    "purple",
+    "orange",
+    "blue",
+    "green",
+    "red"
+   ],
+   "seed": 8508071,
+   "objective": {
+    "type": "collect_color",
+    "target": 14,
+    "color": "orange"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 750,
+    "threeStars": 1200
+   },
+   "board": [
+    "o b r r p o p r r b o",
+    "r r r G g S o r r Lr",
+    ". . Lg o o r o o g . .",
+    ". . b Lo o o S b . .",
+    ". . . S p g p p . . .",
+    ". . . p G b p . . .",
+    ". . . . o p o . . . .",
+    ". . . . G o . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_009",
+   "worldId": 85,
+   "levelNumber": 9,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 27,
+   "colors": [
+    "red",
+    "blue",
+    "orange",
+    "purple",
+    "yellow"
+   ],
+   "seed": 8509050,
+   "objective": {
+    "type": "clear_special",
+    "target": 3,
+    "special": "rainbow"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1050,
+    "threeStars": 1700
+   },
+   "board": [
+    "y r r o o o o o r r y",
+    "* b o o o o * o b y",
+    "y y o o o y o o o y y",
+    "y . o . b b . o . y",
+    "b . r r . y . r r . b",
+    "y . Fb . y y . b . y",
+    "y . p r . y . r Fp . y",
+    "Fy . * . o o . y . y",
+    "p . y r . o . r y . p"
+   ],
+   "allowedBoosters": [
+    "fireball"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_010",
+   "worldId": 85,
+   "levelNumber": 10,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 17,
+   "colors": [
+    "green",
+    "red",
+    "purple",
+    "cyan",
+    "orange"
+   ],
+   "seed": 8510025,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 850,
+    "threeStars": 1450
+   },
+   "board": [
+    "g g g c c o c c g g g",
+    ". . c c o o c c . .",
+    ". . G g p o p g o . .",
+    ". . B c o G B g . .",
+    ". . g c o p o c g . .",
+    ". . g o o o o g . .",
+    ". . g g B r r g g . .",
+    ". . G B g g g r . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_011",
+   "worldId": 85,
+   "levelNumber": 11,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 27,
+   "colors": [
+    "red",
+    "orange",
+    "pink",
+    "green",
+    "yellow"
+   ],
+   "seed": 8511002,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1050,
+    "threeStars": 1750
+   },
+   "board": [
+    "y y . . o o o . . y y",
+    "y * . k o o k . y y",
+    "r g g g g o g g g g r",
+    "g r g * y y g g r g",
+    ". . g g . . . g g . .",
+    "k k g r r r r g k k",
+    "r y k r r * r r k y r",
+    "y y . * k k y . y y",
+    "y g . . k y k . . g y"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_012",
+   "worldId": 85,
+   "levelNumber": 12,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 17,
+   "colors": [
+    "blue",
+    "cyan",
+    "orange",
+    "yellow",
+    "purple"
+   ],
+   "seed": 8511979,
+   "objective": {
+    "type": "pop_count",
+    "target": 41
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 650,
+    "threeStars": 1050
+   },
+   "board": [
+    "y y y y y p p p b y o",
+    "y b Fy y c p c Lc Lb Lp",
+    ". c b y o . p c o b .",
+    ". c c Fo . . p o p .",
+    ". . S c . . . p o . .",
+    ". c c o . . p p p .",
+    ". . S c . . . y p . .",
+    ". . b . . . . p . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_013",
+   "worldId": 85,
+   "levelNumber": 13,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 23,
+   "colors": [
+    "cyan",
+    "yellow",
+    "blue",
+    "red",
+    "purple"
+   ],
+   "seed": 8512957,
+   "objective": {
+    "type": "collect_color",
+    "target": 14,
+    "color": "cyan"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 450,
+    "threeStars": 750
+   },
+   "board": [
+    "c r y b c c c y c c c",
+    "c c y * y y * y S c",
+    ". . r S p p p p p . .",
+    ". . y b S b p p . .",
+    ". . . b b r r r . . .",
+    ". . . b r c r . . .",
+    ". . . . p c c . . . .",
+    ". . . . c y . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_014",
+   "worldId": 85,
+   "levelNumber": 14,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 15,
+   "colors": [
+    "green",
+    "yellow",
+    "red",
+    "purple",
+    "cyan"
+   ],
+   "seed": 8513933,
+   "objective": {
+    "type": "clear_special",
+    "target": 2,
+    "special": "frozen"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 250,
+    "threeStars": 450
+   },
+   "board": [
+    "r r r p y r y p r r r",
+    "r p r g r r g r p r",
+    "r/y y p g . . . g p y r",
+    "y y y c . . c y y y",
+    "y r p y . . . y p Fr y",
+    "Fr r p/g y . . y p r r",
+    "r p r y . . . y r p r",
+    "r p g/r y . . y g p r",
+    "r p g c . . . c g p r"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_015",
+   "worldId": 85,
+   "levelNumber": 15,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 25,
+   "colors": [
+    "cyan",
+    "pink",
+    "green",
+    "blue",
+    "purple"
+   ],
+   "seed": 8514910,
+   "objective": {
+    "type": "drop_count",
+    "target": 18
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1050,
+    "threeStars": 1750
+   },
+   "board": [
+    "g p p b b b b b p p g",
+    "g c b b b b b b c g",
+    "p c b b b g * b b c p",
+    "p . b . b b . b/g . p",
+    "p . b p . c . p b . p/c",
+    "p . b . c c . b . p",
+    "p . * b . c . b * . p",
+    "c . c . c c . c . c",
+    "c . b c . b . c b . c"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_016",
+   "worldId": 85,
+   "levelNumber": 16,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 21,
+   "colors": [
+    "orange",
+    "cyan",
+    "pink",
+    "green",
+    "purple"
+   ],
+   "seed": 8515887,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 750,
+    "threeStars": 1200
+   },
+   "board": [
+    "k k k k p p p p k k o",
+    "p g o p g g p c k p",
+    "o k o k k o o . p p o",
+    "p o k k S c . . S o",
+    ". o g k k g . . . c p",
+    ". p p o k . . . . p",
+    ". . c c o . . . . . p"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_017",
+   "worldId": 85,
+   "levelNumber": 17,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 19,
+   "colors": [
+    "green",
+    "yellow",
+    "purple",
+    "cyan",
+    "orange",
+    "red"
+   ],
+   "seed": 8516864,
+   "objective": {
+    "type": "pop_count",
+    "target": 42
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 550,
+    "threeStars": 900
+   },
+   "board": [
+    ". . . . p y p . . . .",
+    ". p G p Lp g p p p .",
+    ". c G p . . . p p r .",
+    "c c o . . . . y y Lr",
+    "c c c . . . . . g p Lo",
+    "c p g . . . . g g g",
+    ". o o g . . . Lg c c .",
+    ". o c p g r g c y .",
+    ". . . . G g r . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_018",
+   "worldId": 85,
+   "levelNumber": 18,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 19,
+   "colors": [
+    "green",
+    "blue",
+    "red",
+    "pink",
+    "yellow",
+    "purple"
+   ],
+   "seed": 8517841,
+   "objective": {
+    "type": "collect_color",
+    "target": 17,
+    "color": "green"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 850,
+    "threeStars": 1400
+   },
+   "board": [
+    "g g g k k b b p p b b",
+    "g g p B k k g p k y",
+    "k p g g k . g p p p y",
+    "p g k g . . r p Fp y",
+    "p B g y . . . r p k k",
+    "b g y . . . . Fr y b",
+    "b g g . . . . . y y p",
+    "g g . . . . . . y p",
+    "b b . . . . . . . b p"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_019",
+   "worldId": 85,
+   "levelNumber": 19,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 35,
+   "colors": [
+    "red",
+    "purple",
+    "pink",
+    "orange",
+    "cyan",
+    "blue"
+   ],
+   "seed": 8518819,
+   "objective": {
+    "type": "clear_special",
+    "target": 2,
+    "special": "twoColor"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 900,
+    "threeStars": 1500
+   },
+   "board": [
+    "c b b p r r r r r r k",
+    "b o k p/b p * b r r o",
+    "b o c k . . . k p o c",
+    "b k/o k * . . p k c k",
+    "b b p b . . . k k p r",
+    "b b b c . . k o p o",
+    "* o o p . . . k o o o",
+    "o p b b . . k o r k"
+   ],
+   "allowedBoosters": [
+    "fireball"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_020",
+   "worldId": 85,
+   "levelNumber": 20,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 30,
+   "colors": [
+    "orange",
+    "yellow",
+    "green",
+    "red",
+    "blue",
+    "cyan"
+   ],
+   "seed": 8519795,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 900,
+    "threeStars": 1450
+   },
+   "board": [
+    "g g g o g g g g g c g",
+    "g y B Fg g y g y y y",
+    "S o . . c g . . c r .",
+    "r . . c g . . . Fo r",
+    "r c . . g o . . o y .",
+    "Fc . . o S . . . B c",
+    "g . . . S b . . r c .",
+    ". . . g y . . . g r"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 102
+   }
+  },
+  {
+   "id": "world_85_level_021",
+   "worldId": 85,
+   "levelNumber": 21,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 30,
+   "colors": [
+    "red",
+    "pink",
+    "orange",
+    "green",
+    "purple"
+   ],
+   "seed": 8520772,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1000,
+    "threeStars": 1600
+   },
+   "board": [
+    "p o o o o p p k g g o",
+    ". r o o g p g g g .",
+    ". . o o r p g g o . .",
+    ". . . r r p G . . .",
+    ". . . . k r r . . . .",
+    ". . k k G k k r . .",
+    ". p k r o o p G k k .",
+    "p p r o r g o r g g"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_022",
+   "worldId": 85,
+   "levelNumber": 22,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 21,
+   "colors": [
+    "purple",
+    "cyan",
+    "green",
+    "blue",
+    "yellow",
+    "red"
+   ],
+   "seed": 8521749,
+   "objective": {
+    "type": "pop_count",
+    "target": 46
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 700,
+    "threeStars": 1200
+   },
+   "board": [
+    "y g p p r y r p r p y",
+    "y y r r r r B r r g",
+    ". . c c g r r b r g g",
+    ". . c/r g/y g y y r r y",
+    ". . . . c y p g r r b",
+    ". . . . . p B y r r/c",
+    ". . . . . . . y g r/c r",
+    ". . . . . . . . b r",
+    ". . . . . . . . . . y"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_023",
+   "worldId": 85,
+   "levelNumber": 23,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 23,
+   "colors": [
+    "purple",
+    "cyan",
+    "green",
+    "yellow",
+    "red",
+    "pink"
+   ],
+   "seed": 8522727,
+   "objective": {
+    "type": "collect_color",
+    "target": 28,
+    "color": "green"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 800,
+    "threeStars": 1350
+   },
+   "board": [
+    "y y y g p g y g y c r",
+    "B Fg g c c g r y g k",
+    "g k g g p . g g g y y",
+    "g g g g . . y y c g",
+    "Fg g g g . . . g c g g",
+    "g r c . . . . c g g",
+    "k k r . . . . . k k B",
+    "k c . . . . . . k y"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_024",
+   "worldId": 85,
+   "levelNumber": 24,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 31,
+   "colors": [
+    "green",
+    "yellow",
+    "purple",
+    "cyan",
+    "red",
+    "orange"
+   ],
+   "seed": 8523703,
+   "objective": {
+    "type": "free_obstacles"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 850,
+    "threeStars": 1400
+   },
+   "board": [
+    "p y g g o o p r r g g",
+    "y g o p o c S y c g",
+    ". g g o r r o p o g .",
+    ". Fg c o o o o S g .",
+    ". . y r o o/r o S p/o . .",
+    ". . . y y Fo o . . .",
+    ". . . . o/y p r . . . .",
+    ". . . . o r . . . .",
+    ". . . . . r . . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_025",
+   "worldId": 85,
+   "levelNumber": 25,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 13,
+   "colors": [
+    "blue",
+    "purple",
+    "cyan",
+    "red",
+    "orange",
+    "green"
+   ],
+   "seed": 8524680,
+   "objective": {
+    "type": "drop_count",
+    "target": 15
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 550,
+    "threeStars": 950
+   },
+   "board": [
+    "c c p b c c c p g c c",
+    ". b b . . c p p g .",
+    "p p . . o o o . . G g/c",
+    "p o . . g/p p . . o g/c",
+    ". r r . . . p o . . g",
+    ". G r . . b r g/p g .",
+    "b o . . g b b . . g g",
+    "p p . . c c . . g G",
+    ". p p . . . c p . . G"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_026",
+   "worldId": 85,
+   "levelNumber": 26,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 32,
+   "colors": [
+    "yellow",
+    "green",
+    "pink",
+    "red",
+    "purple"
+   ],
+   "seed": 8525657,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 900,
+    "threeStars": 1500
+   },
+   "board": [
+    "p p y k p y p k y p p",
+    ". . k p r r p k . .",
+    ". . p k r p r Fk p . .",
+    ". . p k g g k p . .",
+    ". . p k r p r k p . .",
+    ". . y y Fr r y y . .",
+    ". . y k r y r k y . .",
+    ". . y p y y p y . .",
+    ". . y r y p y r y . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_027",
+   "worldId": 85,
+   "levelNumber": 27,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 15,
+   "colors": [
+    "green",
+    "pink",
+    "cyan",
+    "red",
+    "purple",
+    "orange"
+   ],
+   "seed": 8526634,
+   "objective": {
+    "type": "pop_count",
+    "target": 52
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 950,
+    "threeStars": 1550
+   },
+   "board": [
+    "g g . . p p p . . g g",
+    "g g . p g g p . g g",
+    "g g k p o o o p k S g",
+    ". k r p . . p r k .",
+    ". c r p p . p p r c .",
+    "g S B o B o o o r g",
+    "g B S g o r o B g g g",
+    "g . . . p S . . . g"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_028",
+   "worldId": 85,
+   "levelNumber": 28,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 15,
+   "colors": [
+    "purple",
+    "orange",
+    "green",
+    "cyan",
+    "yellow",
+    "blue"
+   ],
+   "seed": 8527613,
+   "objective": {
+    "type": "collect_color",
+    "target": 19,
+    "color": "yellow"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 650,
+    "threeStars": 1050
+   },
+   "board": [
+    "c c c b b y y c c c c",
+    "Lc G p o g/b y Lc y/g b b",
+    "c c c Lp g . y y y y b",
+    "o c c b/p . . p p y y",
+    "y y o G . . . o p y y",
+    "g Ly o . . . . o p p",
+    "y/g b b . . . . . G p o",
+    "b b . . . . . . p y",
+    "c c . . . . . . . y y"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_029",
+   "worldId": 85,
+   "levelNumber": 29,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 26,
+   "colors": [
+    "orange",
+    "cyan",
+    "blue",
+    "purple",
+    "yellow",
+    "pink"
+   ],
+   "seed": 8528591,
+   "objective": {
+    "type": "clear_special",
+    "target": 4,
+    "special": "frozen"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 650,
+    "threeStars": 1050
+   },
+   "board": [
+    "k c c k y y y k c c k",
+    "c o k o o o o k o c",
+    "c o o k . . . k o o Fc",
+    "o k Lk b . . b k Lk o",
+    "o Fk o b . . . b o k o",
+    "Lc p c c . . c c p c",
+    "c b p c . . . c Lp b Fc",
+    "k p o c . . c o Fp k",
+    "k p o b . . . b o p k"
+   ],
+   "allowedBoosters": [
+    "fireball"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_030",
+   "worldId": 85,
+   "levelNumber": 30,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 46,
+   "colors": [
+    "yellow",
+    "red",
+    "purple",
+    "green",
+    "pink",
+    "cyan"
+   ],
+   "seed": 8529565,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1250,
+    "threeStars": 2050
+   },
+   "board": [
+    "k k c g c k k k y r g",
+    "c c c k c c y c c g",
+    "c c c g . . . r c c B",
+    "c c c g . . r r g g",
+    "k B y c . . . r c g r",
+    "p c B g/k . . r c g g",
+    "k c g g . . . k k/p y c",
+    "p g r r . . y y y y",
+    "p p r r . . . y y y c"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_031",
+   "worldId": 85,
+   "levelNumber": 31,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 26,
+   "colors": [
+    "red",
+    "pink",
+    "orange",
+    "purple",
+    "yellow"
+   ],
+   "seed": 8530542,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1050,
+    "threeStars": 1700
+   },
+   "board": [
+    "k k k k k k k k k k k",
+    "r r k k k k k k r r",
+    "* r r o k y k o r r r",
+    "r . o . y y . o . r",
+    "k . o p . y . p o . k",
+    "k . p . * r . p . k",
+    "k . p p . r . p * . k",
+    "p . o . r r . o . p"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_032",
+   "worldId": 85,
+   "levelNumber": 32,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 19,
+   "colors": [
+    "red",
+    "pink",
+    "blue",
+    "green",
+    "cyan",
+    "orange"
+   ],
+   "seed": 8531519,
+   "objective": {
+    "type": "pop_count",
+    "target": 42
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 550,
+    "threeStars": 900
+   },
+   "board": [
+    "b r o c r r b o k k k",
+    "Lr o r o k * b Lo c b",
+    "r g k k g g * b c * .",
+    "g . . c Fb b Fb b r .",
+    "r . . . b b c * o . .",
+    ". . . . b c Lc k . .",
+    ". . . . . k r r . . .",
+    ". . . . . k r . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_033",
+   "worldId": 85,
+   "levelNumber": 33,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 13,
+   "colors": [
+    "pink",
+    "blue",
+    "red",
+    "purple",
+    "cyan",
+    "yellow"
+   ],
+   "seed": 8532496,
+   "objective": {
+    "type": "collect_color",
+    "target": 14,
+    "color": "purple"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 500,
+    "threeStars": 850
+   },
+   "board": [
+    ". . . . c p p . . . .",
+    ". Fy y r c b p b b .",
+    ". Fk k r . . . p Lb b .",
+    "b k p . . . . r b b",
+    "k c y . . . . . p c k",
+    "c p r . . . . p c p",
+    ". c c c . . . Fp y p .",
+    ". c y p y b Lp y Lp .",
+    ". . . . c Lr r . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_034",
+   "worldId": 85,
+   "levelNumber": 34,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 13,
+   "colors": [
+    "green",
+    "purple",
+    "yellow",
+    "orange",
+    "cyan",
+    "blue"
+   ],
+   "seed": 8533473,
+   "objective": {
+    "type": "free_obstacles"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 450,
+    "threeStars": 800
+   },
+   "board": [
+    "b o o o c g c o o o b",
+    "p o c g c c g c o p",
+    "p o o o g . g S o o *",
+    "p g c g . . g c g p",
+    "p * b c . . . c b g S",
+    "p p b . . . . b p p",
+    "p p b . . . . . b S p",
+    "p p . . . . . . * p",
+    "y p . . . . . . . p y"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_035",
+   "worldId": 85,
+   "levelNumber": 35,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 12,
+   "colors": [
+    "cyan",
+    "purple",
+    "blue",
+    "red",
+    "green",
+    "yellow"
+   ],
+   "seed": 8534450,
+   "objective": {
+    "type": "drop_count",
+    "target": 13
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 700,
+    "threeStars": 1150
+   },
+   "board": [
+    ". . . . b r p . . . .",
+    ". . . G b p g . . .",
+    ". . p/y c b p g b b . .",
+    "g g p p p p g b b/r b/g",
+    ". p b p p c b b b G .",
+    ". b g g c c b b p .",
+    ". . . G G c b b . . .",
+    ". . . b c/y g g . . .",
+    ". . . . . g . . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_036",
+   "worldId": 85,
+   "levelNumber": 36,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 14,
+   "colors": [
+    "pink",
+    "cyan",
+    "blue",
+    "purple",
+    "orange"
+   ],
+   "seed": 8535427,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 750,
+    "threeStars": 1200
+   },
+   "board": [
+    "b b b b b p b b b b b",
+    "b b p b b b b p b b",
+    "p . . p p . . p o . .",
+    "k . . B p . . o o .",
+    "k . . p o . . p b . .",
+    "k . . b o . . k o .",
+    "k . . o . . . o c . .",
+    ". . . . . . . B . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_037",
+   "worldId": 85,
+   "levelNumber": 37,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 29,
+   "colors": [
+    "orange",
+    "yellow",
+    "blue",
+    "cyan",
+    "red",
+    "pink"
+   ],
+   "seed": 8536404,
+   "objective": {
+    "type": "pop_count",
+    "target": 50
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 900,
+    "threeStars": 1500
+   },
+   "board": [
+    "y y b b b b b b b y y",
+    ". y o b b b b o y .",
+    ". . o/b b k k k b o . .",
+    ". . . b y y b . . .",
+    ". . . . o b/y o . . . .",
+    ". . . c Fk k c . . .",
+    ". . y c b y/r b c y . .",
+    ". b b y b Fb y b b .",
+    "o Fb o o y b y o o b o"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_038",
+   "worldId": 85,
+   "levelNumber": 38,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 31,
+   "colors": [
+    "red",
+    "purple",
+    "cyan",
+    "yellow",
+    "blue",
+    "pink"
+   ],
+   "seed": 8537381,
+   "objective": {
+    "type": "collect_color",
+    "target": 13,
+    "color": "red"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 600,
+    "threeStars": 1000
+   },
+   "board": [
+    "b r p p p r y b y y b",
+    "r c S r p p b p c c",
+    "r k r r r p S r k . .",
+    "p r r k S k b k . .",
+    "c c r r y G c . . . .",
+    "k c c y G . . . . .",
+    "y p c y . . . . . . .",
+    "k k . . . . . . . .",
+    "G . . . . . . . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_039",
+   "worldId": 85,
+   "levelNumber": 39,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 38,
+   "colors": [
+    "orange",
+    "blue",
+    "cyan",
+    "yellow",
+    "green",
+    "pink"
+   ],
+   "seed": 8538359,
+   "objective": {
+    "type": "free_obstacles"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1000,
+    "threeStars": 1650
+   },
+   "board": [
+    "o g c k k b k k o o b",
+    "c b b y y o k k k b",
+    "c b Lc y y . k k b b b",
+    "c o Lc g . . k o S c",
+    "c c S g . . . c o b y",
+    "c g y . . . . c k g",
+    "c o Lg . . . . . b y y",
+    "c g . . . . . . o k",
+    "y k . . . . . . . c c"
+   ],
+   "allowedBoosters": [
+    "fireball"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_040",
+   "worldId": 85,
+   "levelNumber": 40,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 36,
+   "colors": [
+    "purple",
+    "red",
+    "blue",
+    "green",
+    "orange",
+    "yellow"
+   ],
+   "seed": 8539335,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 900,
+    "threeStars": 1500
+   },
+   "board": [
+    "y y p p b b b b g b b",
+    "y g p r r r b/g b S p",
+    ". r r o y r p y b b .",
+    ". b G g p r o p p .",
+    ". . S G r r b S y . .",
+    ". . . g/r g b o . . .",
+    ". . . . S g b . . . .",
+    ". . . . g/o g . . . .",
+    ". . . . . g . . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_041",
+   "worldId": 85,
+   "levelNumber": 41,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 35,
+   "colors": [
+    "blue",
+    "yellow",
+    "red",
+    "pink",
+    "green",
+    "purple"
+   ],
+   "seed": 8540312,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 900,
+    "threeStars": 1450
+   },
+   "board": [
+    "y k k g g g g g k r k",
+    "k . k p p . . g k .",
+    "y y . . r y p . . k y",
+    "p y . . g k . . k g",
+    "r . . y * . . . r g .",
+    "r . p p r . . p * .",
+    "g g . . p y y . . k k",
+    "p y . . k g . . k g",
+    "p . . g y . . . k g ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_042",
+   "worldId": 85,
+   "levelNumber": 42,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 15,
+   "colors": [
+    "cyan",
+    "yellow",
+    "orange",
+    "blue",
+    "green",
+    "pink"
+   ],
+   "seed": 8541289,
+   "objective": {
+    "type": "pop_count",
+    "target": 50
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 750,
+    "threeStars": 1250
+   },
+   "board": [
+    "y y c b b b b b c y y",
+    ". . c o/y c c G c . .",
+    ". . o c b b b c o . .",
+    ". . b c c c c b . .",
+    ". . b c c G c c b/y . .",
+    ". . c y G c y c . .",
+    ". . c c c o c c c . .",
+    ". . y b c c b y . .",
+    ". . y y c c c y y/b . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_043",
+   "worldId": 85,
+   "levelNumber": 43,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 15,
+   "colors": [
+    "green",
+    "yellow",
+    "red",
+    "purple",
+    "pink",
+    "blue"
+   ],
+   "seed": 8542266,
+   "objective": {
+    "type": "collect_color",
+    "target": 32,
+    "color": "blue"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1050,
+    "threeStars": 1750
+   },
+   "board": [
+    "k k . . g g g . . k k",
+    "b k . b b b b . k b",
+    "b g p b b k b b p g b",
+    "b S B b b b b b g b",
+    ". . b y . . . y b . .",
+    "y b S g g g g B b y",
+    "y b k p y g y p k b y",
+    "b b . b p p b . b b",
+    "B r . . p y p . . r b"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_044",
+   "worldId": 85,
+   "levelNumber": 44,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 20,
+   "colors": [
+    "red",
+    "pink",
+    "green",
+    "yellow",
+    "purple",
+    "blue"
+   ],
+   "seed": 8543243,
+   "objective": {
+    "type": "clear_special",
+    "target": 2,
+    "special": "twoColor"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 550,
+    "threeStars": 950
+   },
+   "board": [
+    "y y k k k k k k k y y",
+    "p p Fp b Lp p Fb p/r p p",
+    ". y y b y . y b Ly y .",
+    ". y y k . . k y y .",
+    ". . k y . . . y k . .",
+    ". k b b . . b b/p k .",
+    ". . k b . . . b k . .",
+    ". . k . . . . k . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_045",
+   "worldId": 85,
+   "levelNumber": 45,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 17,
+   "colors": [
+    "cyan",
+    "purple",
+    "blue",
+    "orange",
+    "yellow",
+    "red"
+   ],
+   "seed": 8544222,
+   "objective": {
+    "type": "drop_count",
+    "target": 13
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 800,
+    "threeStars": 1300
+   },
+   "board": [
+    ". . . . c c y . . . .",
+    ". . . c o y b . . .",
+    ". . p p r o/b o b b . .",
+    "y p B b b r r r b b",
+    ". b/y p p c r y y o b .",
+    ". r y c c y/r y r B .",
+    ". . . B c r r r . . .",
+    ". . . o r y c/p . . .",
+    ". . . . . r . . . . ."
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_046",
+   "worldId": 85,
+   "levelNumber": 46,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 28,
+   "colors": [
+    "blue",
+    "yellow",
+    "green",
+    "cyan",
+    "purple",
+    "pink"
+   ],
+   "seed": 8545197,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1100,
+    "threeStars": 1850
+   },
+   "board": [
+    "p g g g c c c g g g k",
+    "g g y b c k g g g k",
+    "g c y y . . . y g g c",
+    "g y y k . . g y y c",
+    "g g p k . . . y y p c",
+    "g y G b . . k k y c",
+    "c g k c . . . b y p G",
+    "G y p p . . p k k k",
+    "p g y p . . . p b c k"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_047",
+   "worldId": 85,
+   "levelNumber": 47,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 11,
+   "colors": [
+    "blue",
+    "green",
+    "yellow",
+    "red",
+    "orange",
+    "pink"
+   ],
+   "seed": 8546174,
+   "objective": {
+    "type": "pop_count",
+    "target": 57
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1000,
+    "threeStars": 1600
+   },
+   "board": [
+    "y y y y y y y y y y y",
+    "y y k k k k k k y y",
+    "g g b y g k * y b g g",
+    "r . k . k k . Fk . r",
+    "r . k k . k . k k . Fr",
+    "g . * . k k . k . g",
+    "k . o k . k . k o . k",
+    "k . k . k k . k . k",
+    "r . r k . g . k r . r"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_048",
+   "worldId": 85,
+   "levelNumber": 48,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 44,
+   "colors": [
+    "blue",
+    "red",
+    "green",
+    "yellow",
+    "purple",
+    "cyan"
+   ],
+   "seed": 8547151,
+   "objective": {
+    "type": "collect_color",
+    "target": 15,
+    "color": "green"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1000,
+    "threeStars": 1650
+   },
+   "board": [
+    "c r c b c c c b c r c",
+    "p g c r c/y G r c g p",
+    "b g c r B . p r c g b",
+    "G c r g . . g r c g",
+    "r b y B . . . r y b/y r",
+    "g b b . . . . B b g",
+    "g g/p r . . . . . r g g",
+    "g y . . . . . . G g"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_049",
+   "worldId": 85,
+   "levelNumber": 49,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 15,
+   "colors": [
+    "cyan",
+    "pink",
+    "red",
+    "green",
+    "blue",
+    "yellow"
+   ],
+   "seed": 8548128,
+   "objective": {
+    "type": "free_obstacles"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 600,
+    "threeStars": 1050
+   },
+   "board": [
+    ". . . . y r y . . . .",
+    ". g g r y k k y y .",
+    ". g k g . . . r r r .",
+    "g S r . . . . b b r",
+    "g g c . . . . . k Fk r",
+    "c c c . . . . c S b",
+    ". S c k . . . c Fc g .",
+    ". Fc c b c k Fk k y .",
+    ". . . . b c c . . . ."
+   ],
+   "allowedBoosters": [
+    "fireball"
+   ],
+   "reward": {
+    "coins": 52
+   }
+  },
+  {
+   "id": "world_85_level_050",
+   "worldId": 85,
+   "levelNumber": 50,
+   "mode": "campaign",
+   "difficulty": "hard",
+   "shots": 55,
+   "colors": [
+    "green",
+    "pink",
+    "yellow",
+    "red",
+    "blue",
+    "purple"
+   ],
+   "seed": 8549105,
+   "objective": {
+    "type": "clear_board"
+   },
+   "starTargets": {
+    "oneStar": 0,
+    "twoStars": 1200,
+    "threeStars": 2000
+   },
+   "board": [
+    "k k y y y b y y y k k",
+    "k p y k G S k y p k",
+    "S S r b S . b b r G k",
+    "r r b y . . y b r r",
+    "r r k y . . . y k r r",
+    "p r k . . . . k r p",
+    "y r r . . . . . r r y",
+    "p r . . . . . . r p",
+    "p p . . . . . . . p p"
+   ],
+   "allowedBoosters": [
+    "bomb",
+    "fireball",
+    "extraShots",
+    "rainbow"
+   ],
+   "reward": {
+    "coins": 102
+   }
+  }
+ ]
+}
