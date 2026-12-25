@@ -4,7 +4,6 @@
   leaderboards are `select`ed from it, never copied.
 - `shooterProvider` (auto-dispose): the authoritative `ShooterState` plus the last `ShotOutcome` for animation.
 - The aim angle and its `Trajectory` are ephemeral view state in `BoardAnimator`, computed by the engine.
-- There is no Color Rush provider: its screen owns an engine driven by its ticker, and reports a result once.
 - `contentProvider`: parsed content.
 - `audioProvider`, `stringsProvider`: follow settings.
 

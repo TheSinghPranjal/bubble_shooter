@@ -9,8 +9,7 @@ Routes are defined only in `lib/app/app_router.dart`.
 | `/home` | home |
 | `/worlds`, `/worlds/:id` | world map, level selection |
 | `/play` | shooter gameplay (campaign, daily, classic, arcade) |
-| `/classic`, `/arcade`, `/rush` | mode entries |
-| `/rush/play` | Color Rush |
+| `/classic`, `/arcade` | mode entries |
 | `/shop`, `/daily`, `/missions`, `/achievements`, `/leaderboard` | progression |
 | `/settings` | settings |
 

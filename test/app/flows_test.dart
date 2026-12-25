@@ -303,32 +303,11 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Color Rush runs from count-in to a recorded result', (tester) async {
+  testWidgets('colour-blind symbols switched on while paused appear on the board at once', (tester) async {
     final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true));
-    c.read(routerProvider).go('/rush/play');
+    c.read(routerProvider).go('/play?mode=classic&difficulty=easy');
     await settle(tester);
-    final area = tester.getRect(find.bySemanticsLabel('Color Rush').first);
-    // Sweeps blind taps over the lanes: right and wrong hits both happen, so the run scores and ends.
-    for (var i = 0; i < 1500 && find.text('Play again').evaluate().isEmpty; i++) {
-      await tester.pump(const Duration(milliseconds: 33));
-      if (i == 200) await shot(tester, 'flow_8_rush');
-      if (i > 210 && i % 12 == 0) await tester.tapAt(area.topLeft + Offset(area.width * (.1 + .2 * (i ~/ 12 % 5)), area.height * .45));
-    }
-    await settle(tester);
-    expect(find.text('Game over'), findsOneWidget);
-    await shot(tester, 'flow_9_rush_result');
-    expect(c.read(saveProvider).stats['games'], 1);
-    await tester.tap(find.text('Play again'));
-    await settle(tester);
-    expect(find.text('Game over'), findsNothing);
-    await tester.pumpWidget(const SizedBox());
-  });
-
-  testWidgets('colour-blind symbols switched on while paused appear in Color Rush at once', (tester) async {
-    final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true));
-    c.read(routerProvider).go('/rush/play');
-    await settle(tester);
-    bool marks() => (tester.widget<CustomPaint>(find.byKey(const ValueKey('rush_board'))).painter as dynamic).sprites.marks as bool;
+    bool marks() => tester.widgetList<CustomPaint>(find.byType(CustomPaint)).map((w) => w.painter).whereType<BubbleBoardPainter>().single.sprites.marks;
     expect(marks(), isFalse);
     await tester.tap(find.bySemanticsLabel('Pause').first);
     await settle(tester);

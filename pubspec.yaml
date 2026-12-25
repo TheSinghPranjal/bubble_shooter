@@ -67,7 +67,6 @@ flutter:
     - assets/images/ui/
     - assets/images/boosters/
     - assets/images/obstacles/
-    - assets/images/color_rush/
     - assets/images/rewards/
     - assets/images/illustrations/
     - assets/audio/music/

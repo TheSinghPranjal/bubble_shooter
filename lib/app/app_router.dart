@@ -5,12 +5,10 @@ import '../application/providers.dart';
 import '../application/shooter_notifier.dart';
 import '../features/campaign/level_select_screen.dart';
 import '../features/campaign/world_map_screen.dart';
-import '../features/color_rush/color_rush_screen.dart';
 import '../features/gameplay/gameplay_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/modes/arcade_entry_screen.dart';
 import '../features/modes/classic_entry_screen.dart';
-import '../features/modes/rush_entry_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/progression/daily_screen.dart';
 import '../features/progression/goals_screens.dart';
@@ -42,8 +40,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       page('/play', (s) => GameplayScreen(PlayRequest.fromQuery(s.uri.queryParameters), key: ValueKey(s.uri.toString()))),
       page('/classic', (_) => const ClassicEntryScreen()),
       page('/arcade', (_) => const ArcadeEntryScreen()),
-      page('/rush', (_) => const RushEntryScreen()),
-      page('/rush/play', (_) => const ColorRushScreen()),
       page('/shop', (_) => const ShopScreen()),
       page('/daily', (_) => const DailyScreen()),
       page('/missions', (_) => const MissionsScreen()),

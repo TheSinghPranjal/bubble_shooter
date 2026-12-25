@@ -126,7 +126,7 @@ class ArcadeResultDialog extends ConsumerWidget {
       StatTable([
         ('ui/dock_event', t('best_score'), '${r.best}'),
         if (s.rules.endlessStages) ('ui/dock_stats', t('stage'), '${s.stage}'),
-        ('ui/mode_rush', t('best_streak'), '${s.stats.bestCombo}'),
+        ('ui/stat_streak', t('best_streak'), '${s.stats.bestCombo}'),
         ('ui/stat_popped', t('popped'), '${s.stats.popped}'),
         ('ui/stat_dropped', t('dropped'), '${s.stats.dropped}'),
         ('ui/stat_target', t('bubbles_left'), '${s.board.count()}'),

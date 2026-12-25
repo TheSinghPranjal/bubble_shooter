@@ -4,11 +4,9 @@ import '../core/config/app_config.dart';
 import '../data/models/content.dart';
 import '../data/models/game_save.dart';
 import '../game_engine/boosters/booster.dart';
-import '../game_engine/color_rush/color_rush_engine.dart';
 import '../game_engine/models/level.dart';
 import '../game_engine/modes/shooter_engine.dart';
 import '../game_engine/modes/shooter_state.dart';
-import '../game_engine/rules/mode_rules.dart';
 import '../game_engine/scoring/scoring.dart';
 import 'providers.dart';
 
@@ -140,18 +138,9 @@ class SaveNotifier extends Notifier<GameSave> {
     return RunResult(score: s.score, best: math.max(oldBest, s.score), isNewBest: s.score > oldBest && (won || level == null), coins: coins, stars: stars, unlockedWorld: unlocked);
   }
 
-  RunResult finishColorRush(ColorRushEngine e) {
-    final key = GameMode.colorRush.name, old = state.best(key), coins = math.min(150, e.score ~/ 60);
-    _record(
-      gains: {'rush_correct': e.correct, 'arcade_games': 1}, lifetime: {'games': 1},
-      records: {'rush_combo': e.bestCombo, 'best_score': e.score}, coins: coins, board: (key, e.score), keepSession: true,
-    );
-    return RunResult(score: e.score, best: math.max(old, e.score), isNewBest: e.score > old, coins: coins);
-  }
-
   void _record({
     required Map<String, int> gains, required Map<String, int> lifetime, required Map<String, int> records, required int coins,
-    Map<String, LevelProgress>? levels, (String, int)? board, int? challengeDone, bool keepSession = false,
+    Map<String, LevelProgress>? levels, (String, int)? board, int? challengeDone,
   }) {
     final stats = {...state.stats};
     for (final e in [...gains.entries, ...lifetime.entries]) {
@@ -164,7 +153,7 @@ class SaveNotifier extends Notifier<GameSave> {
       boards = {...boards, board.$1: list.take(10).toList()};
     }
     _set(state.copyWith(
-      coins: state.coins + coins, stats: stats, boards: boards, levels: levels, clearSession: !keepSession,
+      coins: state.coins + coins, stats: stats, boards: boards, levels: levels, clearSession: true,
       challengeDay: challengeDone == null ? null : math.max(state.challengeDay, challengeDone),
       missions: missions.add(gains),
     ));

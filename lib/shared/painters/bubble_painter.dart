@@ -114,24 +114,6 @@ void paintGlow(Canvas canvas, Offset c, double r, Color color, [double strength 
     ..shader = ui.Gradient.radial(c, r, [color.withValues(alpha: k), color.withValues(alpha: k * .32), color.withValues(alpha: 0)], const [0, .45, 1]));
 }
 
-/// Planar reflection: draws [scene] mirrored below [floorY], fading with depth.
-void paintReflection(Canvas canvas, double floorY, double width, double depth, VoidCallback scene, {double strength = .45}) {
-  final area = Rect.fromLTWH(0, floorY, width, depth);
-  canvas.save();
-  canvas.clipRect(area);
-  canvas.saveLayer(area, Paint());
-  canvas.save();
-  canvas.translate(0, floorY * 2);
-  canvas.scale(1, -1);
-  scene();
-  canvas.restore();
-  canvas.drawRect(area, Paint()
-    ..blendMode = BlendMode.dstIn
-    ..shader = ui.Gradient.linear(area.topLeft, area.bottomLeft, [Color.fromRGBO(0, 0, 0, strength), const Color(0x00000000)]));
-  canvas.restore();
-  canvas.restore();
-}
-
 /// Bubbles rasterised once per look and size, then blitted.
 class BubbleSprites {
   BubbleSprites(this.images, {required this.marks});

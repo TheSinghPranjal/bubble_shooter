@@ -1,7 +1,7 @@
 import '../boosters/booster.dart';
 import '../models/bubble.dart';
 
-enum GameMode { campaign, daily, classic, arcade, colorRush }
+enum GameMode { campaign, daily, classic, arcade }
 
 enum Difficulty { easy, normal, hard }
 

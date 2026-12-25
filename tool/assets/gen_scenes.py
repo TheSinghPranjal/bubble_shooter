@@ -1,4 +1,4 @@
-"""Draws the 28 original backgrounds and 16 world medallions as SVG, exports WebP.
+"""Draws the 26 original backgrounds and 16 world medallions as SVG, exports WebP.
 Usage: python3 tool/assets/gen_scenes.py [name ...]   (no names = all)"""
 import io, math, os, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -217,27 +217,6 @@ def arcade_entry(s):
     for w, o in [(12, .22), (4, .95)]:
         for i in range(-14, 15): s.line(f'M{540+i*62} {top}L{540+i*225} {H+10}', g, w, o)
         for i in range(1, 9): y = top + (H - top) * (i / 8.4) ** 1.8; s.path(f'M0 {y-w/2:.1f}H{W}V{y+w/2:.1f}H0Z', g, o)
-def rush(s):
-    s.sky('#ff6b4a', '#ff4f93', '#5b2fc0'); s.glow(540, 300, 700, '#ffe05c', .5)
-    for i in range(26): x, y, l = s.r.uniform(0, W), s.r.uniform(-100, 1700), s.r.uniform(120, 420); s.add(f'<rect x="{x}" y="{y}" width="{s.r.choice([6,10,16])}" height="{l}" rx="8" fill="#fff" opacity="{s.r.uniform(.08,.25)}"/>')
-    s.hill(1690, 24, '#42209c', '#22105c', 1.4)
-def rush_entry(s):
-    """Sunburst over clouds. The cannon of rush_entry_screen.dart stands in them, at .471 of the height."""
-    hy = H * .471; cx, cy = 540, 330
-    s.sky('#ff7a2e', '#ff6a4a', '#fb3f94', '#c43ae0', '#b348ee', '#a044ec', '#8a3ce0'); s.glow(cx, cy, 620, '#ffd98a', .75)
-    ray = s.grad([(0, '#fff', .3), (1, '#fff', 0)], True, f'gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="860"')
-    for i in range(22):
-        a, w = i * math.pi / 11 + s.r.uniform(-.06, .06), s.r.uniform(.03, .07); s.poly([(cx, cy), (cx + 1000*math.cos(a-w), cy + 1000*math.sin(a-w)), (cx + 1000*math.cos(a+w), cy + 1000*math.sin(a+w))], ray)
-    for i in range(20):
-        a, d, l = [.15, 2.2][i % 2] + s.r.uniform(0, .8), s.r.uniform(330, 720), s.r.uniform(60, 170); x, y, u, v = cx + d*math.cos(a), cy + d*math.sin(a), math.cos(a), math.sin(a)
-        s.line(f'M{x:.0f} {y:.0f}L{x+u*l:.0f} {y+v*l:.0f}', '#fff', s.r.choice([7, 11, 15]), s.r.uniform(.2, .5))
-    for f in (1, -1):
-        g = s.grad([(0, '#f0a8ff', 1), (1, '#c050f0', 1)], attrs=f'gradientUnits="userSpaceOnUse" x1="0" y1="{hy-170}" x2="0" y2="{hy+30}"')
-        for x, y, r in [(80, 0, 95), (212, 70, 92), (320, 20, 70), (420, 0, 60)]: s.circ(x if f > 0 else W - x, hy - y, r, g, .85)
-    s.add(f'<rect y="{hy-6}" width="{W}" height="330" fill="{s.grad([(0, "#e48cff", .9), (1, "#b348ee", 0)])}"/>')
-    s.hill(1690, 26, '#5a30d8', '#3a18a8', 1.2, 2.2)
-    for i, (x, y, r, c) in enumerate([(120, 1800, 105, ('#ff9aa8', '#f51a3c', '#a30f28')), (950, 1808, 105, ('#fff0a0', '#ffb51a', '#d97800')), (400, 1896, 98, ('#fff0a0', '#ffb51a', '#d97800')), (540, 1950, 80, ('#ff9aa8', '#f51a3c', '#a30f28')), (250, 1890, 112, ('#a8dcff', '#1f8cf5', '#0f4fb0')), (690, 1886, 108, ('#f0b0ff', '#c02cf0', '#7a10b0')), (855, 1896, 116, ('#a8f5a0', '#1fb52c', '#0c7018'))]):
-        s.glow(x, y, r * 1.35, '#ff9af0', .55); s.circ(x, y, r + 5, '#ffe0f8'); s.circ(x, y, r, s.grad([(0, c[0], 1), (.45, c[1], 1), (1, c[2], 1)], True, 'cx=".36" cy=".3" r=".8"')); s.ell(x - r*.36, y - r*.5, r*.25, r*.14, '#fff', .85, -32)
 def shop(s):
     """Wooden wall of the stall. The awning, window and shelf are drawn by the shop screen."""
     s.add(f'<rect width="{W}" height="{H}" fill="{s.grad([(0, "#a8622e", 1), (.7, "#9a5526", 1), (1, "#7d421c", 1)])}"/>')
@@ -258,7 +237,7 @@ def result(s):
 
 WORLDS = [('bubble_garden', garden), ('candy_valley', candy), ('ocean_splash', ocean), ('crystal_cave', cave), ('rainbow_hills', rainbow_hills), ('cloud_kingdom', clouds), ('magic_forest', forest), ('frozen_lake', frozen), ('starry_sky', starry), ('lava_lagoon', lava), ('golden_desert', desert), ('emerald_jungle', jungle), ('moonlight_bay', moonlight), ('aurora_peak', aurora), ('dreamland', dreamland), ('cosmic_adventure', cosmic)]
 # campaign_home and achievements are painted: see gen_meadow.py; world_map is drawn by gen_islands.py
-SCREENS = [('classic', classic), ('arcade', arcade), ('arcade_entry', arcade_entry), ('color_rush', rush), ('rush_entry', rush_entry), ('shop', shop), ('daily', daily), ('result', result)]
+SCREENS = [('classic', classic), ('arcade', arcade), ('arcade_entry', arcade_entry), ('shop', shop), ('daily', daily), ('result', result)]
 
 def render(svg, path, w, h):
     png = subprocess.run(['rsvg-convert', '-w', str(w), '-h', str(h)], input=svg.encode(), capture_output=True, check=True).stdout

@@ -10,7 +10,7 @@ GAMEPLAY                          HOME                              LEVEL SELECT
 | bubbles              |          Pip | cannon | sign -> world map  each: number, 0-3 stars / lock
 | aim path, ghost      |          [ Continue ] if a game is saved
 |---- danger line -----|          [ Campaign: world, level ]        WORLD MAP
-| shots (cannon) next  |          Classic | Arcade | Color Rush     winding path of 100 islands  
+| shots (cannon) next  |          Classic | Arcade                  winding path of 100 islands  
 +----------------------+          challenge rewards                 locked until the world below is finished
 [bomb][rainbow][fire][+5]         achievements map       
 ```
@@ -24,7 +24,7 @@ Settings: `_Section` panels with slanted tabs; `WoodenSign` title, shared with t
 
 Shop: a market stall. Awning, window and shelf are laid out by `_Stall` in `shop_screen.dart`; the wall is `background_shop`.
 
-Classic, Arcade and Color Rush entry: `ModeLobby` (`mode_lobby.dart`) with a `stage` laid out in mockup pixels, standing on the `horizon` of its background: `background_campaign_home`, `background_arcade_entry` or `background_rush_entry`. Classic passes `actions`, a button for each difficulty. Play itself keeps `background_classic`, `background_arcade` and `background_color_rush`.
+Classic and Arcade entry: `ModeLobby` (`mode_lobby.dart`) with a `stage` laid out in mockup pixels, standing on the `horizon` of its background: `background_campaign_home` or `background_arcade_entry`. Classic passes `actions`, a button for each difficulty. Play itself keeps `background_classic` and `background_arcade`.
 
 App icon: every size is made by `gen_sprites.py` from `tool/assets/reference/app_icon.png`.
 
@@ -38,10 +38,8 @@ Missions open from Rewards; leaderboards from each mode's entry screen.
 | Campaign | level preview + booster choice, pause, victory + stars + reward, failure + extra shots, world completion | dialogs |
 | Classic, Arcade | entry with difficulty and best score, gameplay | pages |
 | Classic, Arcade | pause, results, game over | dialogs |
-| Color Rush | entry, gameplay | pages |
-| Color Rush | pause, results | dialogs |
 | Shop | boosters, inventory, coins (free ways to earn) | tabs on one page |
-| Progression | daily rewards, daily challenge, missions, achievements, leaderboard (4 modes) | pages |
+| Progression | daily rewards, daily challenge, missions, achievements, leaderboard (3 modes) | pages |
 | Settings | sound, music, vibration, aim style, colour-blind, motion, language | one page |
 | Settings | privacy, about | dialogs |
 

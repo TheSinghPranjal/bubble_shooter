@@ -52,8 +52,8 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
       background: 'assets/images/backgrounds/background_achievements.webp', title: t('leaderboard'),
       child: Column(children: [
         Padding(padding: const EdgeInsets.symmetric(horizontal: 13), child: Tabs(
-          values: const [GameMode.classic, GameMode.arcade, GameMode.colorRush, GameMode.daily], selected: _mode,
-          label: (m) => t(m == GameMode.colorRush ? 'rush' : m == GameMode.daily ? 'daily' : m.name), onSelect: (m) => setState(() => _mode = m),
+          values: const [GameMode.classic, GameMode.arcade, GameMode.daily], selected: _mode,
+          label: (m) => t(m.name), onSelect: (m) => setState(() => _mode = m),
         )),
         Expanded(
           child: entries.isEmpty

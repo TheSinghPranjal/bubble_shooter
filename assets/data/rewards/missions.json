@@ -15,12 +15,6 @@
    "coins": 50
   },
   {
-   "id": "rush_60",
-   "metric": "rush_correct",
-   "target": 60,
-   "coins": 40
-  },
-  {
    "id": "drop_40",
    "metric": "dropped",
    "target": 40,

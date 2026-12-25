@@ -6,7 +6,6 @@ import 'package:bubble_shooter/data/models/game_save.dart';
 import 'package:bubble_shooter/data/repositories/save_repository.dart';
 import 'package:bubble_shooter/game_engine/board/bubble_board.dart';
 import 'package:bubble_shooter/game_engine/boosters/booster.dart';
-import 'package:bubble_shooter/game_engine/color_rush/color_rush_engine.dart';
 import 'package:bubble_shooter/game_engine/modes/shooter_engine.dart';
 import 'package:bubble_shooter/game_engine/modes/shooter_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -295,16 +294,5 @@ void main() {
     expect(data().coins, 50);
     expect(save().buyBooster(BoosterType.fireball), isFalse);
     expect(data().coins, 50);
-  });
-  test('Color Rush records a ranked score without touching a saved shooter game', () {
-    save().storeSession(ShooterEngine.startArcade(1));
-    final r = save().finishColorRush(ColorRushEngine(1)..score = 900..bestCombo = 12);
-    expect([r.isNewBest, r.coins, data().best('colorRush')], [true, 15, 900]);
-    expect(data().session, isNotNull);
-    for (var i = 0; i < 15; i++) {
-      save().finishColorRush(ColorRushEngine(1)..score = 100 * i);
-    }
-    expect(data().boards['colorRush']!.length, 10);
-    expect(data().best('colorRush'), 1400);
   });
 }

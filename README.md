@@ -1,6 +1,6 @@
 # Bubble Pop Quest
 
-An original offline bubble shooter in Flutter: a 5,000-level campaign (100 worlds of 50), Classic, Arcade, Color Rush and a daily challenge.
+An original offline bubble shooter in Flutter: a 5,000-level campaign (100 worlds of 50), Classic, Arcade and a daily challenge.
 
 - Plan and status: `PROJECT_MASTER_PLAN.md`
 - Architecture: `docs/architecture/overview.md`

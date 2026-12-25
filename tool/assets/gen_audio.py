@@ -26,7 +26,7 @@ SFX = {
  'fall': lambda: sweep(900, 220, .42, .2), 'bomb': lambda: mix((0, 1.2*sweep(160, 38, .8, .25, 'x')), (0, noise(.8, .18, .08))), 'fireball': lambda: mix((0, noise(.9, .35, .12, .15)), (0, .6*sweep(120, 420, .8, .4, 'x', .1))),
  'booster_select': lambda: seq([72, 79], .07), 'charge_ready': lambda: seq([67, 72, 76, 84], .07), 'level_complete': lambda: mix((0, seq([60, 64, 67, 72], .11, .3, .9)), (.44, note(76, 1.2, .5)), (.44, note(79, 1.2, .5)), (.44, note(84, 1.2, .5))),
  'level_failed': lambda: seq([67, 65, 62, 57], .2, .3, .8), 'star': lambda: seq([79, 84, 91], .06, .25, .6), 'coin': lambda: seq([88, 93], .06, .12, .3), 'button': lambda: sweep(640, 860, .06, .025), 'daily_reward': lambda: seq([72, 76, 79, 84, 88, 91], .08, .3, .8),
- 'wrong': lambda: sweep(220, 130, .28, .12, 'x'), 'shatter': lambda: mix((0, noise(.25, .06, .9)), *[(i*.02, .4*note(96+i*3, .2, .05)) for i in range(5)]), 'unlock': lambda: mix((0, .5*noise(.05, .01, .7)), (.06, seq([76, 83], .06))), 'danger': lambda: mix((0, sweep(330, 300, .16, .1)), (.2, sweep(330, 300, .16, .1)))}
+ 'shatter': lambda: mix((0, noise(.25, .06, .9)), *[(i*.02, .4*note(96+i*3, .2, .05)) for i in range(5)]), 'unlock': lambda: mix((0, .5*noise(.05, .01, .7)), (.06, seq([76, 83], .06))), 'danger': lambda: mix((0, sweep(330, 300, .16, .1)), (.2, sweep(330, 300, .16, .1)))}
 def music(root, prog, bpm, bars, lead, minor=False, drums=0, seed=1, soft=False):
     r = np.random.default_rng(seed); b = 60/bpm; n = int(SR*b*4*bars); y = np.zeros(n+SR*3)
     def put(at, x, g): i = int(at*SR); y[i:i+len(x)] += x*g
@@ -46,7 +46,7 @@ def music(root, prog, bpm, bars, lead, minor=False, drums=0, seed=1, soft=False)
     y[:len(y)-n] += y[n:]  # wrap the tail so the loop is seamless
     return y[:n]
 M, m = 4, 3
-MUSIC = {'theme_main': (60, [(0, M), (9, m), (5, M), (7, M)], 104, 16, .62, False, 1, 3), 'music_campaign': (62, [(0, M), (5, M), (9, m), (7, M)], 96, 16, .5, False, 1, 11), 'ambience_classic': (57, [(0, M), (4, m), (5, M), (5, M)], 72, 12, .32, False, 0, 5, True), 'music_arcade': (57, [(0, m), (8, M), (3, M), (10, M)], 126, 20, .66, True, 2, 21), 'music_color_rush': (64, [(0, m), (5, m), (8, M), (10, M)], 140, 24, .72, True, 2, 34)}
+MUSIC = {'theme_main': (60, [(0, M), (9, m), (5, M), (7, M)], 104, 16, .62, False, 1, 3), 'music_campaign': (62, [(0, M), (5, M), (9, m), (7, M)], 96, 16, .5, False, 1, 11), 'ambience_classic': (57, [(0, M), (4, m), (5, M), (5, M)], 72, 12, .32, False, 0, 5, True), 'music_arcade': (57, [(0, m), (8, M), (3, M), (10, M)], 126, 20, .66, True, 2, 21)}
 os.makedirs(f'{ROOT}/sfx', exist_ok=True); os.makedirs(f'{ROOT}/music', exist_ok=True)
 for k, f in SFX.items(): wav(f'{ROOT}/sfx/{k}.wav', f(), .7)
 tr = {k: music(*a) for k, a in MUSIC.items()}

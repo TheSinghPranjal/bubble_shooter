@@ -11,7 +11,6 @@ class GameImages {
   static const _files = [
     'obstacles/obstacle_stone', 'obstacles/obstacle_glass', 'obstacles/obstacle_lock', 'obstacles/obstacle_ice', 'obstacles/obstacle_bomb',
     'boosters/booster_bomb', 'boosters/booster_fireball', 'ui/cannon_barrel', 'ui/cannon_base', 'ui/cannon_stand', 'ui/icon_swap',
-    'color_rush/rush_spike', 'color_rush/rush_barrel', 'color_rush/rush_base',
   ];
 
   static Future<GameImages> load() async {

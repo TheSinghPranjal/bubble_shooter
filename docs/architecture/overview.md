@@ -10,7 +10,6 @@ Hard rules, enforced by `test/architecture_test.dart`:
 - `lib/game_engine/**` imports only `dart:` libraries and other engine files. No Flutter, no Riverpod, no IO.
 - Painters and widgets never decide a match, a landing cell, a score or an objective. They render results.
 - There is one shooter engine. Campaign, Classic, Arcade and Daily Challenge differ only in `ModeRules`.
-- Color Rush is a separate engine, sharing only RNG, colours and UI components.
 
 | Layer | Folder | Responsibility |
 |---|---|---|

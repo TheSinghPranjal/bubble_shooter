@@ -7,10 +7,8 @@ import '../../shared/widgets/popup.dart';
 
 enum PauseChoice { resume, restart, quit }
 
-/// Used by the shooter and by Color Rush.
 class PauseDialog extends ConsumerWidget {
-  const PauseDialog({super.key, this.savesGame = true});
-  final bool savesGame;
+  const PauseDialog({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(stringsProvider), s = ref.watch(settingsProvider), save = ref.read(saveProvider.notifier);
@@ -30,7 +28,7 @@ class PauseDialog extends ConsumerWidget {
       const SizedBox(height: 8),
       PopupButton(t('quit'), icon: 'home', tone: PopupTone.pink, onTap: () => close(PauseChoice.quit)),
       const SizedBox(height: 8),
-      Text(t(savesGame ? 'quit_saved' : 'quit_lost'), textAlign: TextAlign.center, style: context.labelStyle),
+      Text(t('quit_saved'), textAlign: TextAlign.center, style: context.labelStyle),
     ]);
   }
 }

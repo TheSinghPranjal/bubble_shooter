@@ -140,18 +140,6 @@
    "coins": 10000
   },
   {
-   "id": "rush_combo_20",
-   "metric": "rush_combo",
-   "target": 20,
-   "coins": 80
-  },
-  {
-   "id": "rush_combo_60",
-   "metric": "rush_combo",
-   "target": 60,
-   "coins": 300
-  },
-  {
    "id": "high_score_10000",
    "metric": "best_score",
    "target": 10000,

@@ -11,7 +11,6 @@ Last updated 2026-12-23.
 | 4 Boosters and special bubbles | done, tested |
 | 5 Campaign | done, tested |
 | 6 Classic and Arcade | done; rules tested, difficulty not yet play-tested by people |
-| 7 Color Rush | done, tested; difficulty not yet play-tested by people |
 | 8 UI | done; laid out at 320x568, 393x852 and 820x1180 in English and Hindi |
 | 9 Content | done: 16 worlds, 800 levels (50 each), 31 daily boards, all solver-won |
 | 10 QA and release | **open**, see below |
@@ -27,7 +26,7 @@ The Play Store pages of the two reference games returned no readable text, so th
 
 ## Tests run
 - `dart analyze`: no issues. `flutter test`: 109 passed.
-- Covers grid, physics (guide equals shot on 400 random boards), matching, scoring, boosters, objectives, Color Rush, save migration and corruption,
+- Covers grid, physics (guide equals shot on 400 random boards), matching, scoring, boosters, objectives, save migration and corruption,
   rewards, themes (contrast, persistence, instant switching), every screen in light and dark, a level won by touch then relaunch, paid continue.
 - Level validation: the solver's winning shots are replayed for all 831 boards, with at least 4 shots to spare and three stars, no boosters.
 - On-device play-through (`integration_test/app_test.dart`): see "Release audit" below.

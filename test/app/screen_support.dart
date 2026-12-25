@@ -72,7 +72,7 @@ Future<void> shot(WidgetTester tester, String name) async {
 }
 
 
-const _routes = ['/home', '/worlds', '/worlds/2', '/play?mode=level&id=world_02_level_007', '/classic', '/arcade', '/rush', '/rush/play', '/shop', '/daily', '/missions', '/achievements', '/leaderboard', '/settings', '/play?mode=arcade', '/play?mode=level&id=daily_05'];
+const _routes = ['/home', '/worlds', '/worlds/2', '/play?mode=level&id=world_02_level_007', '/classic', '/arcade', '/shop', '/daily', '/missions', '/achievements', '/leaderboard', '/settings', '/play?mode=arcade', '/play?mode=level&id=daily_05'];
 
 /// Opens every route at one size and fails on any layout error.
 void screenTests(String device, Size size) {

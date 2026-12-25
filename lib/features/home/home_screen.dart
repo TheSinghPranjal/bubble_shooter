@@ -53,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
                     _CampaignButton(place: '${t('world_${content.worlds[level.worldId - 1].key}')} · ${level.levelNumber}', height: tile, onTap: () => showLevelPreview(context, ref, level)),
                     const SizedBox(height: 8),
                     Row(children: [
-                      for (final (i, (key, color, rim)) in const [('classic', Color(0xFF1488F5), Color(0xFF9ADCFF)), ('arcade', Color(0xFFFF7A14), Color(0xFFFFD9A0)), ('rush', Color(0xFF9A35EA), Color(0xFFE0B8FF))].indexed) ...[
+                      for (final (i, (key, color, rim)) in const [('classic', Color(0xFF1488F5), Color(0xFF9ADCFF)), ('arcade', Color(0xFFFF7A14), Color(0xFFFFD9A0))].indexed) ...[
                         if (i > 0) const SizedBox(width: 10),
                         Expanded(child: _ModeTile(art: 'ui/mode_$key', label: t(key), color: color, rim: rim, height: tile, onTap: () => context.push('/$key'))),
                       ],
@@ -144,7 +144,7 @@ class _Scene extends ConsumerWidget {
     final lines = [
       t('worlds_count', {'n': worlds.length}),
       t('levels_count', {'n': grouped(worlds.length * AppConfig.levelsPerWorld)}),
-      t('modes_count', {'n': 4}),
+      t('modes_count', {'n': 3}),
     ];
     return SizedBox(
       height: height, width: double.infinity,

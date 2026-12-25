@@ -48,7 +48,6 @@ The brief's `assets/animations/` tree is therefore not used: procedural effects 
 | procedural noise, normal map, roughness map, GGX, subsurface scattering, Fresnel rim, ACES tone mapping | `shaders/bubble.frag` |
 | water caustics, light shafts, vignette | `shaders/caustics.frag`, over every `GameBackground`; 30 fps, still with reduced motion |
 | soft directional shadows, contact ambient occlusion | `BubbleSprites.drawShadows`, `drawContacts` |
-| planar reflection | `paintReflection`: Color Rush danger zone |
 | emissive bloom | `paintGlow`: projectile, guide, pops, blasts, armed booster |
 
 ## Boosters
@@ -61,7 +60,6 @@ Line Bomb, Extra Moves and Special Power are drawn but reserved for future boost
 | theme_main | menus | | launch, bounce, attach, pop, multi_pop, fall |
 | music_campaign | campaign, daily | | bomb, fireball, shatter, unlock, booster_select, charge_ready |
 | ambience_classic | Classic | | level_complete, level_failed, star, coin, daily_reward |
-| music_arcade | Arcade | | button, wrong, danger |
-| music_color_rush | Color Rush | | |
+| music_arcade | Arcade | | button, danger |
 
 The verified file list is in `ASSET_INVENTORY.md`.

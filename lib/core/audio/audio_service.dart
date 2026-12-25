@@ -6,14 +6,14 @@ import '../../data/models/game_save.dart';
 enum Sfx {
   launch('launch'), bounce('bounce'), attach('attach'), pop('pop'), multiPop('multi_pop'), fall('fall'), bomb('bomb'), fireball('fireball'),
   boosterSelect('booster_select'), chargeReady('charge_ready'), levelComplete('level_complete'), levelFailed('level_failed'), star('star'),
-  coin('coin'), button('button'), dailyReward('daily_reward'), wrong('wrong'), shatter('shatter'), unlock('unlock'), danger('danger');
+  coin('coin'), button('button'), dailyReward('daily_reward'), shatter('shatter'), unlock('unlock'), danger('danger');
 
   const Sfx(this.file);
   final String file;
 }
 
 enum Music {
-  menu('theme_main'), campaign('music_campaign'), classic('ambience_classic'), arcade('music_arcade'), colorRush('music_color_rush');
+  menu('theme_main'), campaign('music_campaign'), classic('ambience_classic'), arcade('music_arcade');
 
   const Music(this.file);
   final String file;
