@@ -107,7 +107,7 @@ class _Counter extends StatelessWidget {
             height: 32, margin: const EdgeInsets.only(left: 12), padding: EdgeInsets.fromLTRB(30, 0, plus ? 5 : 16, 0),
             decoration: BoxDecoration(color: const Color(0xE6123A6E), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0x8078B8F0), width: 1.5)),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Text(text, style: Type.onDark.copyWith(fontSize: 18)),
+              MidText(text, style: Type.onDark.copyWith(fontSize: 18)),
               if (plus) ...[
                 const SizedBox(width: 8),
                 Container(

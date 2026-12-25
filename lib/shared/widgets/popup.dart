@@ -8,7 +8,7 @@ import 'components.dart';
 
 /// The body of every popup: ribbon title, gold-edged panel with corner flowers, and a mascot peeking over the ribbon.
 class DialogPanel extends StatelessWidget {
-  const DialogPanel({super.key, required this.title, required this.children, this.onClose, this.mascot});
+  const DialogPanel({super.key, required this.title, required this.children, this.onClose, this.mascot, this.emblem});
   final String title;
   final List<Widget> children;
   final VoidCallback? onClose;
@@ -16,13 +16,19 @@ class DialogPanel extends StatelessWidget {
   /// Illustration name, such as `pip_cheer`.
   final String? mascot;
 
+  /// Picture hanging below the ribbon, such as `ui/popup_calendar`; the ribbon then wears a crown.
+  final String? emblem;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, c) {
         const overhang = 12.0, pip = 124.0;
+        final low = MediaQuery.sizeOf(context).height < 640, crown = low ? 38.0 : 50.0, emblemSize = low ? 48.0 : 68.0;
         final ribbonWidth = c.maxWidth + overhang * 2, ribbon = ribbonWidth * 190 / 700;
-        final ribbonTop = mascot == null ? 0.0 : pip * .74, panelTop = ribbonTop + ribbon * .42;
+        final ribbonTop = mascot != null ? pip * .74 : emblem != null ? crown * .84 : 0.0, panelTop = ribbonTop + ribbon * .42;
         final dark = context.colors.backdrop != null, surface = context.colors.surface;
+        Widget pic(String name, {double? width, double? height}) => Image.asset(img(name), width: width, height: height, excludeFromSemantics: true, filterQuality: FilterQuality.medium);
         return Stack(clipBehavior: Clip.none, children: [
+          if (emblem != null) Positioned(left: 20, right: 20, top: ribbonTop - crown * 1.7, height: crown * 3, child: const LightRays(color: Color(0x99FFE08A))),
           if (mascot != null) Positioned(left: 0, right: 0, top: ribbonTop - pip * .9, height: pip * 1.9, child: const LightRays(color: Color(0x80FFE08A))),
           Container(
             margin: EdgeInsets.only(top: panelTop), padding: const EdgeInsets.all(3.5),
@@ -32,12 +38,22 @@ class DialogPanel extends StatelessWidget {
               boxShadow: const [BoxShadow(color: Color(0x80140A3A), offset: Offset(0, 12), blurRadius: 24)],
             ),
             child: Container(
-              padding: EdgeInsets.fromLTRB(18, ribbon * .58, 18, 22),
+              padding: EdgeInsets.fromLTRB(18, ribbon * (emblem == null ? .58 : .23), 18, 22),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(31), border: Border.all(color: dark ? const Color(0x33FFFFFF) : const Color(0xCCFFFFFF), width: 2),
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: dark ? [surface, surface] : const [Color(0xFFFFF9EC), Color(0xFFFFE8D2)]),
               ),
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (emblem != null)
+                  SizedBox(
+                    height: emblemSize,
+                    child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
+                      const Positioned(left: 30, right: 30, top: -34, bottom: -34, child: LightRays(color: Color(0xB3FFE27A))),
+                      pic(emblem!, height: emblemSize),
+                    ]),
+                  ),
+                ...children,
+              ]),
             ),
           ),
           for (final left in const [true, false])
@@ -46,12 +62,20 @@ class DialogPanel extends StatelessWidget {
               child: IgnorePointer(child: Transform.flip(flipX: !left, child: Image.asset(img('ui/popup_flower'), excludeFromSemantics: true, filterQuality: FilterQuality.medium))),
             ),
           if (mascot != null) Positioned(left: 0, right: 0, top: 0, height: pip, child: Image.asset(img('illustrations/$mascot'), excludeFromSemantics: true, filterQuality: FilterQuality.medium)),
+          if (emblem != null) ...[
+            for (final left in const [true, false]) ...[
+              Positioned(left: left ? c.maxWidth / 2 - 100 : null, right: left ? null : c.maxWidth / 2 - 100, top: ribbonTop - 34, child: Transform.flip(flipX: !left, child: pic('ui/popup_sprig', width: 66))),
+              for (final (x, y, size) in const [(120.0, -14.0, 17.0), (112.0, -34.0, 11.0)])
+                Positioned(left: left ? c.maxWidth / 2 - x - size : null, right: left ? null : c.maxWidth / 2 - x - size, top: ribbonTop + y, child: pic('ui/star_full', width: size)),
+            ],
+            Positioned(left: 0, right: 0, top: 0, child: Center(child: pic('ui/popup_crown', height: crown))),
+          ],
           Positioned(
             left: -overhang, top: ribbonTop, width: ribbonWidth, height: ribbon,
             child: Stack(fit: StackFit.expand, children: [
               Image.asset(img('ui/popup_ribbon'), excludeFromSemantics: true, filterQuality: FilterQuality.medium),
               Padding(
-                padding: EdgeInsets.fromLTRB(ribbonWidth * .16, ribbon * .13, ribbonWidth * .16, ribbon * .4),
+                padding: EdgeInsets.fromLTRB(ribbonWidth * (onClose == null ? .16 : .2), ribbon * .13, ribbonWidth * (onClose == null ? .16 : .2), ribbon * .4),
                 child: FittedBox(fit: BoxFit.scaleDown, child: Text(title, style: Type.display.copyWith(fontSize: 31, height: 1.2, shadows: const [Shadow(color: Color(0xFF2E0458), offset: Offset(0, 2.5)), Shadow(color: Color(0x802E0458), blurRadius: 5, offset: Offset(0, 3))]))),
               ),
             ]),
@@ -59,7 +83,7 @@ class DialogPanel extends StatelessWidget {
           if (onClose != null)
             Positioned(
               right: -8, top: panelTop - 26,
-              child: Consumer(builder: (_, ref, _) => GameIconButton('cross', size: 44, round: true, color: Palette.pink, label: ref.watch(stringsProvider)('close'), onTap: onClose)),
+              child: Consumer(builder: (_, ref, _) => GameIconButton('cross', size: 44, round: true, color: const Color(0xFFE8202E), label: ref.watch(stringsProvider)('close'), onTap: onClose)),
             ),
         ]);
       });

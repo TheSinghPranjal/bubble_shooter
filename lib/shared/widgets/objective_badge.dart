@@ -40,12 +40,13 @@ class _Cluster extends StatelessWidget {
 
 /// Objective as a full line, for previews and results.
 class ObjectiveLine extends ConsumerWidget {
-  const ObjectiveLine(this.objective, this.target, {super.key});
+  const ObjectiveLine(this.objective, this.target, {super.key, this.size = 30});
   final LevelObjective objective;
   final int target;
+  final double size;
   @override
   Widget build(BuildContext context, WidgetRef ref) => Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        _objectiveIcon(objective, 30),
+        _objectiveIcon(objective, size),
         const SizedBox(width: 10),
         Flexible(child: Text(objectiveText(ref.watch(stringsProvider), objective, target), style: context.strongStyle.copyWith(fontSize: 18))),
       ]);

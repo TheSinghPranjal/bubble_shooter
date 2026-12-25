@@ -15,10 +15,18 @@ GAMEPLAY                          HOME                              LEVEL SELECT
 [bomb][rainbow][fire][+5]         achievements map       
 ```
 
-Every popup is a `DialogPanel` (`lib/shared/widgets/popup.dart`): ribbon title, optional mascot, gold-edged panel with corner flowers.
+Every popup is a `DialogPanel` (`lib/shared/widgets/popup.dart`): ribbon title, optional mascot, gold-edged panel with corner flowers. The Daily Challenge passes `emblem`, which adds a crown and sprigs above the ribbon and a calendar below it.
 Level select: leafy plank title; tiles are cream (open), gold and glowing (next) or slate (locked).
 
 Achievements and daily rewards: `RibbonBanner` title (`GameScaffold.banner`). Daily cards are violet ahead, golden when claimable, green once claimed; day 7 is crowned. Goal cards, shared with missions, are cream with a golden edge.
+
+Settings: `_Section` panels with slanted tabs; `WoodenSign` title, shared with the shop. Numbers beside coins and stars use `MidText`, which centres digits.
+
+Shop: a market stall. Awning, window and shelf are laid out by `_Stall` in `shop_screen.dart`; the wall is `background_shop`.
+
+Classic, Arcade and Color Rush entry: `ModeLobby` (`mode_lobby.dart`) with a `stage` laid out in mockup pixels, standing on the `horizon` of its background: `background_campaign_home`, `background_arcade_entry` or `background_rush_entry`. Classic passes `actions`, a button for each difficulty. Play itself keeps `background_classic`, `background_arcade` and `background_color_rush`.
+
+App icon: every size is made by `gen_sprites.py` from `tool/assets/reference/app_icon.png`.
 
 Missions open from Rewards; leaderboards from each mode's entry screen.
 

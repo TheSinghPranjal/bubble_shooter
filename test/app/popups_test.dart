@@ -10,6 +10,7 @@ import 'package:bubble_shooter/game_engine/boosters/booster.dart';
 import 'package:bubble_shooter/game_engine/modes/shooter_engine.dart';
 import 'package:bubble_shooter/game_engine/modes/shooter_state.dart';
 import 'package:bubble_shooter/shared/widgets/components.dart';
+import 'package:bubble_shooter/shared/widgets/popup.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'screen_support.dart';
@@ -33,7 +34,7 @@ void main() {
       final popups = <String, Widget>{
         'victory': VictoryDialog(played.copyWith(status: SessionStatus.won), best), 'victory_usual': VictoryDialog(played.copyWith(status: SessionStatus.won), usual),
         'failed': FailedDialog(played.copyWith(shotsLeft: 0, status: SessionStatus.outOfShots)), 'overflow': FailedDialog(played.copyWith(status: SessionStatus.overflowed)),
-        'arcade': ArcadeResultDialog(arcade, best), 'world': const WorldCompleteDialog(3), 'pause': const PauseDialog(), 'preview': LevelPreviewDialog(level),
+        'arcade': ArcadeResultDialog(arcade, best), 'world': const WorldCompleteDialog(3), 'pause': const PauseDialog(), 'preview': LevelPreviewDialog(level), 'challenge': LevelPreviewDialog(c.read(contentProvider).dailyLevel(c.read(saveProvider.notifier).today)),
         'reward': const RewardPopup(DailyReward(coins: 250, booster: BoosterType.fireball, count: 1)),
       };
       for (final MapEntry(key: id, value: popup) in popups.entries) {
@@ -42,6 +43,7 @@ void main() {
         await settle(tester);
         await tester.pump(const Duration(milliseconds: 1500));
         expect(tester.takeException(), isNull, reason: '$name $id');
+        if (popup is LevelPreviewDialog) expect(tester.getRect(find.byType(PopupButton)).bottom, lessThanOrEqualTo(size.height), reason: '$name $id: Play is in view');
         await shot(tester, 'popup_${name}_$id');
         Navigator.of(tester.element(find.byWidget(popup))).pop();
         await settle(tester);

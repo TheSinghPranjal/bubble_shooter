@@ -1,4 +1,4 @@
-"""Draws the 26 original backgrounds and 16 world medallions as SVG, exports WebP.
+"""Draws the 28 original backgrounds and 16 world medallions as SVG, exports WebP.
 Usage: python3 tool/assets/gen_scenes.py [name ...]   (no names = all)"""
 import io, math, os, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -201,13 +201,56 @@ def arcade(s):
     s.sky('#1a0b3d', '#4a1470', '#c22d8a'); s.circ(540, 1080, 300, s.grad([(0, '#ffe05c', 1), (1, '#ff4f93', 1)])); [s.add(f'<rect x="200" y="{1060+i*48}" width="680" height="{8+i*5}" fill="#8a1f7d"/>') for i in range(7)]
     s.stars(80, 900); s.add(f'<rect y="1350" width="{W}" height="600" fill="#1d0b42"/>'); [s.line(f'M540 1350L{x} 1920', '#ff5dc8', 4, .7) for x in range(-1800, 2900, 220)]; [s.line(f'M0 {1350+i*i*11}H{W}', '#5ce0ff', 4, .7) for i in range(8)]
     s.poly([(0, 1350), (0, 1190), (140, 1080), (260, 1230), (330, 1350)], '#2b1058'); s.poly([(1080, 1350), (1080, 1150), (930, 1060), (820, 1240), (760, 1350)], '#2b1058')
+def arcade_entry(s):
+    """Night over a neon grid. The horizon is at .471 of the height; arcade_entry_screen.dart stands the machine on it."""
+    hy = H * .471
+    s.sky('#0c0440', '#22085f', '#4a1296', '#3a0f88', '#2a0a6e'); s.glow(540, hy, 640, '#ff4fc0', .4)
+    for _ in range(90): s.circ(s.r.uniform(0, W), s.r.uniform(0, hy - 60), s.r.choice([1.5, 2, 2.5, 4]), s.r.choice(['#fff', '#ff9ae8', '#a8b4ff']), s.r.uniform(.35, .9))
+    for x, y, l, c in [(150, 590, 95, '#d86aff'), (868, 505, 105, '#ff7a3c')]:
+        s.path(f'M{x-5} {y-7}L{x+l} {y-l*.72}L{x+6} {y+7}Z', s.grad([(0, c, .95), (1, c, 0)], attrs='x1="0" y1="1" x2="1" y2="0"')); s.glow(x, y, 32, c, .9); s.circ(x, y, 8, '#fff3e0')
+    for f in (1, -1):
+        for d, top, bot, o in [(0, '#d05cff', '#7a24d0', 1), (46, '#a83cf0', '#5a18b4', 1)]:
+            g = s.grad([(0, top, 1), (1, bot, 1)], attrs=f'gradientUnits="userSpaceOnUse" x1="0" y1="{hy-190}" x2="0" y2="{hy}"')
+            for x, y, r in [(-10, 85, 105), (75, 50, 72), (150, 25, 55), (215, 6, 38)]: x -= d; s.circ(x if f > 0 else W - x, hy - y + d * .6, r, g, o)
+    s.add(f'<rect y="{hy}" width="{W}" height="{H-hy}" fill="{s.grad([(0, "#6a1fc0", 1), (.3, "#3c1090", 1), (.75, "#3a14a0", 1), (1, "#5a12a8", 1)])}"/><rect y="{hy-2}" width="{W}" height="4" fill="#ff7ae8"/>')
+    top = 1580; g = s.grad([(0, '#4d7dff', 0), (.25, '#6a7dff', .8), (1, '#ff5ae0', 1)], attrs=f'gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{H}"')
+    for w, o in [(12, .22), (4, .95)]:
+        for i in range(-14, 15): s.line(f'M{540+i*62} {top}L{540+i*225} {H+10}', g, w, o)
+        for i in range(1, 9): y = top + (H - top) * (i / 8.4) ** 1.8; s.path(f'M0 {y-w/2:.1f}H{W}V{y+w/2:.1f}H0Z', g, o)
 def rush(s):
     s.sky('#ff6b4a', '#ff4f93', '#5b2fc0'); s.glow(540, 300, 700, '#ffe05c', .5)
     for i in range(26): x, y, l = s.r.uniform(0, W), s.r.uniform(-100, 1700), s.r.uniform(120, 420); s.add(f'<rect x="{x}" y="{y}" width="{s.r.choice([6,10,16])}" height="{l}" rx="8" fill="#fff" opacity="{s.r.uniform(.08,.25)}"/>')
     s.hill(1690, 24, '#42209c', '#22105c', 1.4)
+def rush_entry(s):
+    """Sunburst over clouds. The cannon of rush_entry_screen.dart stands in them, at .471 of the height."""
+    hy = H * .471; cx, cy = 540, 330
+    s.sky('#ff7a2e', '#ff6a4a', '#fb3f94', '#c43ae0', '#b348ee', '#a044ec', '#8a3ce0'); s.glow(cx, cy, 620, '#ffd98a', .75)
+    ray = s.grad([(0, '#fff', .3), (1, '#fff', 0)], True, f'gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="860"')
+    for i in range(22):
+        a, w = i * math.pi / 11 + s.r.uniform(-.06, .06), s.r.uniform(.03, .07); s.poly([(cx, cy), (cx + 1000*math.cos(a-w), cy + 1000*math.sin(a-w)), (cx + 1000*math.cos(a+w), cy + 1000*math.sin(a+w))], ray)
+    for i in range(20):
+        a, d, l = [.15, 2.2][i % 2] + s.r.uniform(0, .8), s.r.uniform(330, 720), s.r.uniform(60, 170); x, y, u, v = cx + d*math.cos(a), cy + d*math.sin(a), math.cos(a), math.sin(a)
+        s.line(f'M{x:.0f} {y:.0f}L{x+u*l:.0f} {y+v*l:.0f}', '#fff', s.r.choice([7, 11, 15]), s.r.uniform(.2, .5))
+    for f in (1, -1):
+        g = s.grad([(0, '#f0a8ff', 1), (1, '#c050f0', 1)], attrs=f'gradientUnits="userSpaceOnUse" x1="0" y1="{hy-170}" x2="0" y2="{hy+30}"')
+        for x, y, r in [(80, 0, 95), (212, 70, 92), (320, 20, 70), (420, 0, 60)]: s.circ(x if f > 0 else W - x, hy - y, r, g, .85)
+    s.add(f'<rect y="{hy-6}" width="{W}" height="330" fill="{s.grad([(0, "#e48cff", .9), (1, "#b348ee", 0)])}"/>')
+    s.hill(1690, 26, '#5a30d8', '#3a18a8', 1.2, 2.2)
+    for i, (x, y, r, c) in enumerate([(120, 1800, 105, ('#ff9aa8', '#f51a3c', '#a30f28')), (950, 1808, 105, ('#fff0a0', '#ffb51a', '#d97800')), (400, 1896, 98, ('#fff0a0', '#ffb51a', '#d97800')), (540, 1950, 80, ('#ff9aa8', '#f51a3c', '#a30f28')), (250, 1890, 112, ('#a8dcff', '#1f8cf5', '#0f4fb0')), (690, 1886, 108, ('#f0b0ff', '#c02cf0', '#7a10b0')), (855, 1896, 116, ('#a8f5a0', '#1fb52c', '#0c7018'))]):
+        s.glow(x, y, r * 1.35, '#ff9af0', .55); s.circ(x, y, r + 5, '#ffe0f8'); s.circ(x, y, r, s.grad([(0, c[0], 1), (.45, c[1], 1), (1, c[2], 1)], True, 'cx=".36" cy=".3" r=".8"')); s.ell(x - r*.36, y - r*.5, r*.25, r*.14, '#fff', .85, -32)
 def shop(s):
-    s.sky('#ffcf7a', '#ffe9bd', '#fff6e2'); [s.poly([(x, 0), (x+90, 0), (x+90, 210), (x, 210)], '#ff6b6b' if (x//90) % 2 else '#fff') or s.circ(x+45, 210, 45, '#ff6b6b' if (x//90) % 2 else '#fff') for x in range(0, W, 90)]
-    for y in (1420, 1700): s.add(f'<rect y="{y}" width="{W}" height="40" fill="#b9733f"/><rect y="{y+40}" width="{W}" height="14" fill="#8a4f28"/>'); [s.circ(x, y-52, 52, s.r.choice(['#ff6b8f', '#5cc8ff', '#ffc93c', '#8f6bff', '#4fcf8a'])) or s.ell(x-18, y-74, 14, 9, '#fff', .8, -35) for x in range(90, 1080, 150)]
+    """Wooden wall of the stall. The awning, window and shelf are drawn by the shop screen."""
+    s.add(f'<rect width="{W}" height="{H}" fill="{s.grad([(0, "#a8622e", 1), (.7, "#9a5526", 1), (1, "#7d421c", 1)])}"/>')
+    for x in range(0, W, 135):
+        s.add(f'<rect x="{x}" width="5" height="{H}" fill="#5f2f12" opacity=".55"/><rect x="{x+5}" width="4" height="{H}" fill="#d99455" opacity=".4"/>')
+        for _ in range(9): y = s.r.uniform(0, H); a = x + s.r.uniform(25, 110); s.line(f'M{a:.0f} {y:.0f}q{s.r.uniform(-9, 9):.0f} {s.r.uniform(40, 90):.0f} 0 {s.r.uniform(110, 190):.0f}', '#6e3817', 4, .3)
+    s.add(f'<rect y="1905" width="{W}" height="15" fill="#5f2f12"/>')
+    for x, y, r, c in [(120, 1850, 92, ('#ff9aa8', '#f0283c', '#a30f28')), (258, 1872, 72, ('#fff0a0', '#ffb51a', '#d97800')), (372, 1898, 46, ('#a8dcff', '#1f8cf5', '#0f4fb0')), (960, 1846, 98, ('#e0b8ff', '#9a3ce8', '#5a14a0')), (812, 1862, 84, ('#a8dcff', '#1f8cf5', '#0f4fb0')), (706, 1896, 48, ('#ffc0e4', '#f53fa0', '#b01468'))]:
+        s.ell(x, 1912, r * .95, 12, '#3a1a08', .45); s.circ(x, y, r, s.grad([(0, c[0], 1), (.45, c[1], 1), (1, c[2], 1)], True, 'cx=".36" cy=".3" r=".8"')); s.ell(x - r * .36, y - r * .44, r * .27, r * .16, '#fff', .85, -35)
+    lf = s.grad([(0, '#a4ec3a', 1), (1, '#2a9a1e', 1)])
+    for x, y, f in [(70, 1940, 1), (1010, 1940, -1)]:
+        for a, k in [(-150, 1.1), (-118, 1.45), (-88, 1.6), (-58, 1.5), (-28, 1.35), (-5, 1.2)]:
+            s.add(f'<g transform="translate({x} {y}) scale({f} 1) rotate({a}) scale({k})"><path d="M0 0Q34 -52 128 -8Q56 42 0 0Z" fill="{lf}" stroke="#1c6e14" stroke-width="3"/><path d="M8 -2Q60 -14 112 -7" fill="none" stroke="#e0ff9a" stroke-width="4" opacity=".7"/></g>')
 def daily(s):
     s.sky('#ffb35c', '#ffd98a', '#fff3cf'); s.glow(540, 420, 520, '#fff', .8); [s.poly([(540, 420), (540+1800*math.cos(a), 420+1800*math.sin(a)), (540+1800*math.cos(a+.13), 420+1800*math.sin(a+.13))], '#fff', .3) for a in [i*math.pi/12 for i in range(24)]]; s.hill(1600, 40, '#ff9a5c', '#f06b4a')
 def result(s):
@@ -215,7 +258,7 @@ def result(s):
 
 WORLDS = [('bubble_garden', garden), ('candy_valley', candy), ('ocean_splash', ocean), ('crystal_cave', cave), ('rainbow_hills', rainbow_hills), ('cloud_kingdom', clouds), ('magic_forest', forest), ('frozen_lake', frozen), ('starry_sky', starry), ('lava_lagoon', lava), ('golden_desert', desert), ('emerald_jungle', jungle), ('moonlight_bay', moonlight), ('aurora_peak', aurora), ('dreamland', dreamland), ('cosmic_adventure', cosmic)]
 # campaign_home and achievements are painted: see gen_meadow.py; world_map is drawn by gen_islands.py
-SCREENS = [('classic', classic), ('arcade', arcade), ('color_rush', rush), ('shop', shop), ('daily', daily), ('result', result)]
+SCREENS = [('classic', classic), ('arcade', arcade), ('arcade_entry', arcade_entry), ('color_rush', rush), ('rush_entry', rush_entry), ('shop', shop), ('daily', daily), ('result', result)]
 
 def render(svg, path, w, h):
     png = subprocess.run(['rsvg-convert', '-w', str(w), '-h', str(h)], input=svg.encode(), capture_output=True, check=True).stdout

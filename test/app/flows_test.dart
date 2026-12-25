@@ -9,6 +9,8 @@ import 'package:bubble_shooter/shared/theme/theme.dart';
 import 'package:bubble_shooter/shared/widgets/components.dart';
 import 'package:flutter/widgets.dart';
 import 'package:bubble_shooter/game_engine/rules/mode_rules.dart';
+import 'package:bubble_shooter/game_engine/boosters/booster.dart';
+import 'package:bubble_shooter/features/settings/settings_screen.dart';
 import 'package:bubble_shooter/game_engine/modes/shooter_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bubble_shooter/data/repositories/save_repository.dart';
@@ -106,6 +108,49 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
   });
+
+  testWidgets('daily challenge: opens from home, loads the chosen booster and starts today\'s board', (tester) async {
+    final c = await launch(tester, const Size(393, 852), richSave('en'));
+    final level = c.read(contentProvider).dailyLevel(c.read(saveProvider.notifier).today);
+    await tester.tap(find.bySemanticsLabel('Daily Challenge').first);
+    await settle(tester);
+    await shot(tester, 'challenge_open');
+    expect(find.text(grouped(level.starTargets.threeStars)), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Bomb')));
+    await settle(tester);
+    await shot(tester, 'challenge_armed');
+    await tester.tap(find.text('Play'));
+    await settle(tester);
+    expect(c.read(shooterProvider)!.levelId, level.id);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final (name, size, locale) in [('phone', const Size(393, 852), 'en'), ('small', const Size(320, 568), 'hi'), ('tablet', const Size(820, 1180), 'en')]) {
+    testWidgets('shop: buying takes the shown price until coins run short; the coins tab leads to rewards: $name', (tester) async {
+      final c = await launch(tester, size, richSave(locale).copyWith(coins: 250)), t = c.read(stringsProvider);
+      c.read(routerProvider).go('/shop');
+      await settle(tester);
+      expect(find.text(t('owned', {'n': 2})), findsWidgets);
+      await tester.tap(find.text('120'));
+      await settle(tester);
+      expect([c.read(saveProvider).coins, c.read(saveProvider).boosters[BoosterType.bomb]], [130, 3]);
+      await tester.tap(find.text('120'));
+      await settle(tester);
+      await tester.tap(find.text('120'));
+      await settle(tester);
+      expect([c.read(saveProvider).coins, c.read(saveProvider).boosters[BoosterType.bomb]], [10, 4], reason: 'the third tap cannot be paid');
+      await shot(tester, 'shop_${name}_poor');
+      await tester.tap(find.text(t('coins')).first);
+      await settle(tester);
+      await shot(tester, 'shop_${name}_coins');
+      await tester.tap(find.text(t('daily_rewards')));
+      await settle(tester);
+      expect(find.text(t('day', {'n': 1})), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   testWidgets('home: the sign opens the map, rewards lead to missions', (tester) async {
     final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true));
@@ -325,7 +370,7 @@ void main() {
     final store = MemorySaveStore();
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     final c = await launch(tester, const Size(393, 852), richSave('en', AppThemeMode.system), store: store);
-    GameColors shown() => tester.element(find.byType(GamePanel).first).colors;
+    GameColors shown() => tester.element(find.byType(SettingsScreen)).colors;
     c.read(routerProvider).go('/settings');
     await settle(tester);
     expect(shown(), GameColors.light);
@@ -352,6 +397,20 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     final again = await launch(tester, const Size(393, 852), null, store: store);
     expect(again.read(settingsProvider).theme, AppThemeMode.dark);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('coin and star numbers sit level with their pictures on the home screen', (tester) async {
+    await launch(tester, const Size(393, 852), richSave('en'));
+    for (final (art, text) in [('ui/coin', '1,840'), ('ui/star_full', '54')]) {
+      final number = find.text(text).first, style = tester.widget<Text>(number).style!;
+      final line = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr)..layout();
+      // Digits of this typeface are about .62 em tall and stand on the baseline.
+      final middle = tester.getTopLeft(number).dy + line.computeDistanceToActualBaseline(TextBaseline.alphabetic) - style.fontSize! * .31;
+      final picture = tester.getCenter(find.image(AssetImage('assets/images/$art.png')).first).dy;
+      expect(middle, closeTo(picture, .75), reason: text);
+      line.dispose();
+    }
     await tester.pumpWidget(const SizedBox());
   });
 

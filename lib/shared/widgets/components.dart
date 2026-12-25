@@ -218,6 +218,40 @@ class Pill extends StatelessWidget {
       Container(padding: padding, decoration: BoxDecoration(color: const Color(0xE6231F6B), borderRadius: BorderRadius.circular(24), border: Border.all(color: const Color(0x596A5AD8), width: 1.5)), child: child);
 }
 
+/// Digits or capitals centred on the line's middle. The typeface keeps room for Hindi signs, so plain [Text] sits too high beside a picture.
+class MidText extends StatelessWidget {
+  const MidText(this.text, {super.key, required this.style});
+  final String text;
+  final TextStyle style;
+  // Half the cap height, and how far the baseline lies below the middle of a line of height 1.
+  static const _halfCap = 0.301, _baseline = 0.173;
+  @override
+  Widget build(BuildContext context) => Transform.translate(offset: Offset(0, style.fontSize! * (_halfCap - style.height! * _baseline)), child: Text(text, style: style));
+}
+
+/// Leafy wooden board carrying a screen's title.
+class WoodenSign extends StatelessWidget {
+  const WoodenSign(this.title, {super.key, required this.art, required this.height});
+  final String title, art;
+  final double height;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        height: height,
+        child: FittedBox(
+          child: SizedBox(
+            width: 520, height: 200,
+            child: Stack(fit: StackFit.expand, children: [
+              Image.asset(img(art), excludeFromSemantics: true, filterQuality: FilterQuality.medium),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(100, 52, 100, 42),
+                child: FittedBox(child: Text(title, style: Type.display.copyWith(fontSize: 80, height: 1.15, color: const Color(0xFFFFF6E0), shadows: const [Shadow(color: Color(0xFF3E1404), offset: Offset(0, 6))]))),
+              ),
+            ]),
+          ),
+        ),
+      );
+}
+
 class CoinAmount extends StatelessWidget {
   const CoinAmount(this.amount, {super.key, this.style, this.prefix = ''});
   final int amount;
@@ -229,7 +263,7 @@ class CoinAmount extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Image.asset(img('ui/coin'), width: s.fontSize! * 1.3, excludeFromSemantics: true),
       const SizedBox(width: 5),
-      Text('$prefix${grouped(amount)}', style: s),
+      MidText('$prefix${grouped(amount)}', style: s),
     ]);
   }
 }
@@ -254,7 +288,7 @@ class StarCount extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = style ?? Type.onDark;
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      Image.asset(img('ui/star_full'), width: s.fontSize! * 1.3, excludeFromSemantics: true), const SizedBox(width: 4), Text(text, style: s),
+      Image.asset(img('ui/star_full'), width: s.fontSize! * 1.3, excludeFromSemantics: true), const SizedBox(width: 4), MidText(text, style: s),
     ]);
   }
 }
@@ -332,7 +366,7 @@ class GameBackground extends StatelessWidget {
   final List<double>? recolor;
 
   /// The castle stands right of the middle; narrow screens keep it whole.
-  Alignment get _alignment => asset.endsWith('campaign_home.webp') ? const Alignment(.7, 0) : Alignment.center;
+  Alignment get _alignment => asset.endsWith('campaign_home.webp') ? const Alignment(.7, 0) : asset.endsWith('shop.webp') ? Alignment.bottomCenter : Alignment.center;
 
   /// Strength of the moving light and vignette.
   final double light;
@@ -400,7 +434,7 @@ class _CausticsPainter extends CustomPainter {
 
 /// Full-screen art, safe area, width limit for tablets and an optional title bar.
 class GameScaffold extends StatelessWidget {
-  const GameScaffold({super.key, required this.background, required this.child, this.title, this.trailing, this.onBack, this.wooden = false, this.banner, this.recolor});
+  const GameScaffold({super.key, required this.background, required this.child, this.title, this.trailing, this.onBack, this.wooden = false, this.banner, this.recolor, this.backdrop, this.light = 1});
   final String background;
   final List<double>? recolor;
   final Widget child;
@@ -411,11 +445,18 @@ class GameScaffold extends StatelessWidget {
   /// Title on a leafy plank.
   final bool wooden;
 
+  /// Strength of the moving light over the background.
+  final double light;
+
+  /// Full-screen art between the background and the content.
+  final Widget? backdrop;
+
   /// Replaces the title text; it may reach below the buttons on either side.
   final Widget? banner;
   @override
   Widget build(BuildContext context) => Stack(fit: StackFit.expand, children: [
-        GameBackground(background, recolor: recolor),
+        GameBackground(background, recolor: recolor, light: light),
+        ?backdrop,
         SafeArea(
           child: Center(
             child: ConstrainedBox(
