@@ -41,8 +41,10 @@ app.*.map.json
 
 # Signing keys and credentials: never commit these.
 key.properties
+android/key.properties
 *.jks
 *.keystore
+android/app/keystore/
 *.p12
 *.p8
 *.pem

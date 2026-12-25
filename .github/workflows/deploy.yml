@@ -1,0 +1,329 @@
+name: Production Deploy
+
+# Manual production ship. No inputs: every run checks out main, bumps the
+# pubspec build number, and uploads a completed release to Play production.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One production ship at a time. A later run waits; it is not cancelled mid-upload.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and ship production
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Pinned to 3.50.4, not 3.41.9. This repo already uses Gradle 9.5.0,
+      # AGP 9.3.1, and Kotlin 2.4.20, which are the Flutter 3.50 template
+      # defaults. Flutter 3.41.9 does not support AGP 9. pubspec.yaml asks
+      # for Dart SDK ^3.11.3, and pubspec.lock requires Dart >=3.13.0 and
+      # Flutter >=3.47.0; 3.50.4 ships Dart 3.14.4 and is the current 3.50
+      # stable.
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.4"
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run tests
+        run: flutter test
+
+      # flutter pub get on the runner rewrites the tracked pubspec.lock even when
+      # resolution did not change. Commit only pubspec.yaml. The clean-tree check
+      # below ignores pubspec.lock and other pub-get artifacts so that rewrite
+      # does not fail the job before the build.
+      - name: Bump pubspec build number and push
+        run: |
+          # BEGIN bump
+          set -euo pipefail
+
+          line=$(awk '/^version:/{ print; exit }' pubspec.yaml)
+          if [ -z "$line" ]; then
+            echo "error: pubspec.yaml has no version: line."
+            exit 1
+          fi
+          raw=$(printf '%s' "$line" | tr -d '\r' | sed -E 's/^version:[[:space:]]*//; s/[[:space:]]+$//')
+          if [[ "$raw" == \"*\" && "$raw" == *\" ]]; then
+            raw=${raw#\"}
+            raw=${raw%\"}
+          elif [[ "$raw" == \'*\' && "$raw" == *\' ]]; then
+            raw=${raw#\'}
+            raw=${raw%\'}
+          fi
+          if [[ "$raw" != *"+"* || "$raw" == *"+"*"+"* ]]; then
+            echo "error: pubspec version '${raw}' is missing the +build number (expected name+build, for example 1.0.1+3)."
+            exit 1
+          fi
+          name=${raw%+*}
+          build=${raw##*+}
+          if [ -z "$name" ] || [[ ! "$build" =~ ^[1-9][0-9]*$ ]]; then
+            echo "error: pubspec build number '${build}' is missing or not a positive integer (version is '${raw}')."
+            exit 1
+          fi
+          new_build=$((10#$build + 1))
+          new_version="${name}+${new_build}"
+
+          awk -v ver="$new_version" '
+            BEGIN { done = 0 }
+            !done && /^version:/ { print "version: " ver; done = 1; next }
+            { print }
+            END { if (!done) exit 1 }
+          ' pubspec.yaml > pubspec.yaml.tmp
+          mv pubspec.yaml.tmp pubspec.yaml
+
+          if [ -n "${GITHUB_ENV:-}" ]; then
+            {
+              echo "BUILD_NAME=${name}"
+              echo "BUILD_NUMBER=${new_build}"
+              echo "FULL_VERSION=${new_version}"
+            } >> "$GITHUB_ENV"
+          fi
+
+          git add -- pubspec.yaml
+          staged=$(git diff --cached --name-only)
+          if [ "$staged" != "pubspec.yaml" ]; then
+            echo "error: refusing to commit. The version bump must stage only pubspec.yaml."
+            echo "staged files:"
+            printf '%s\n' "${staged:-<none>}"
+            exit 1
+          fi
+
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "chore: bump version to ${new_version}"
+          git push origin HEAD:main
+
+          # Ignore pubspec.lock (the sibling failure was ` M pubspec.lock`) and
+          # other files flutter pub get rewrites. Any other change still fails.
+          python3 - << 'PY'
+          import subprocess
+          import sys
+
+          raw = subprocess.check_output(
+              ["git", "status", "--porcelain", "-z", "--untracked-files=all"]
+          )
+          tokens = [token for token in raw.split(b"\0") if token]
+          index = 0
+          unexpected = []
+          ignored = []
+          while index < len(tokens):
+              entry = tokens[index]
+              if len(entry) < 4 or entry[2:3] != b" ":
+                  print(f"error: unexpected git status record: {entry!r}", file=sys.stderr)
+                  sys.exit(1)
+              status = entry[:2].decode()
+              path = entry[3:].decode()
+              index += 1
+              if status[0] in {"R", "C"}:
+                  if index >= len(tokens):
+                      print(f"error: rename record missing destination for {path}", file=sys.stderr)
+                      sys.exit(1)
+                  path = tokens[index].decode()
+                  index += 1
+              pub_get = path in {
+                  "pubspec.lock",
+                  ".packages",
+                  ".flutter-plugins",
+                  ".flutter-plugins-dependencies",
+              } or path.startswith((".dart_tool/", ".pub/", ".pub-cache/"))
+              rendered = f"{status} {path}"
+              if pub_get:
+                  ignored.append(rendered)
+              else:
+                  unexpected.append(rendered)
+          if unexpected:
+              print(
+                  "error: working tree is not clean after the version bump.",
+                  file=sys.stderr,
+              )
+              print(
+                  "pubspec.lock and other pub-get artifacts are ignored; these are not:",
+                  file=sys.stderr,
+              )
+              print("\n".join(unexpected), file=sys.stderr)
+              sys.exit(1)
+          if ignored:
+              print("Ignoring pub-get artifacts:")
+              print("\n".join(ignored))
+          else:
+              print("Working tree is clean.")
+          PY
+          # END bump
+
+      # ubuntu-latest does not have room for the -Xmx8G and
+      # -XX:MaxMetaspaceSize=4G values in android/gradle.properties. This edit
+      # is job-local and stays uncommitted. It runs after the clean-tree check
+      # on purpose.
+      - name: Fit Gradle to the hosted runner
+        run: |
+          set -euo pipefail
+          awk '
+            /^org\.gradle\.jvmargs=/ || /^org\.gradle\.java\.home=/ { next }
+            { print }
+            END {
+              print "org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m -XX:ReservedCodeCacheSize=256m -XX:+HeapDumpOnOutOfMemoryError"
+            }
+          ' android/gradle.properties > android/gradle.properties.tmp
+          mv android/gradle.properties.tmp android/gradle.properties
+
+      - name: Restore upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64}" ]; then
+            echo "error: KEYSTORE_BASE64 is empty."
+            exit 1
+          fi
+          mkdir -p android/app/keystore
+          printf '%s' "${KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 --decode > android/app/keystore/upload-keystore.jks
+          if [ ! -s android/app/keystore/upload-keystore.jks ]; then
+            echo "error: KEYSTORE_BASE64 decoded to an empty keystore."
+            exit 1
+          fi
+
+      - name: Write android/key.properties
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_PASSWORD KEY_PASSWORD KEY_ALIAS; do
+            if [ -z "${!name}" ]; then
+              echo "error: ${name} is empty."
+              exit 1
+            fi
+          done
+          python3 - << 'PY'
+          import os
+          from pathlib import Path
+
+          def prop(value: str) -> str:
+              return (
+                  value.replace("\\", "\\\\")
+                  .replace("\n", "\\n")
+                  .replace("\r", "\\r")
+                  .replace("\t", "\\t")
+              )
+
+          store = os.environ["GITHUB_WORKSPACE"] + "/android/app/keystore/upload-keystore.jks"
+          lines = [
+              f"storePassword={prop(os.environ['KEYSTORE_PASSWORD'])}",
+              f"keyPassword={prop(os.environ['KEY_PASSWORD'])}",
+              f"keyAlias={prop(os.environ['KEY_ALIAS'])}",
+              f"storeFile={prop(store)}",
+              "",
+          ]
+          Path("android/key.properties").write_text("\n".join(lines))
+          PY
+
+      - name: Build release app bundle
+        run: |
+          set -euo pipefail
+          if [ -z "${BUILD_NAME:-}" ] || [ -z "${BUILD_NUMBER:-}" ]; then
+            echo "error: bumped build name or number was not exported."
+            exit 1
+          fi
+          # Obfuscate Dart symbols; keep the map for crash symbolication.
+          flutter build appbundle --release \
+            --obfuscate \
+            --split-debug-info=build/symbols/appbundle \
+            --build-name "$BUILD_NAME" \
+            --build-number "$BUILD_NUMBER"
+
+      - name: Keep Dart debug symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: dart-symbols-${{ env.FULL_VERSION }}
+          path: build/symbols/appbundle
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Verify bundle version and signing
+        run: |
+          set -euo pipefail
+          aab=build/app/outputs/bundle/release/app-release.aab
+          if [ ! -s "$aab" ]; then
+            echo "error: release app bundle was not produced at ${aab}."
+            exit 1
+          fi
+          curl -fsSL -o bundletool.jar \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          version_code=$(java -jar bundletool.jar dump manifest --bundle="$aab" --xpath /manifest/@android:versionCode)
+          version_name=$(java -jar bundletool.jar dump manifest --bundle="$aab" --xpath /manifest/@android:versionName)
+          package_name=$(java -jar bundletool.jar dump manifest --bundle="$aab" --xpath /manifest/@package)
+          version_code=$(printf '%s' "$version_code" | tr -d '[:space:]')
+          version_name=$(printf '%s' "$version_name" | tr -d '[:space:]')
+          package_name=$(printf '%s' "$package_name" | tr -d '[:space:]')
+          echo "manifest package=${package_name} versionName=${version_name} versionCode=${version_code}"
+          if [ "$version_code" != "$BUILD_NUMBER" ] || [ "$version_name" != "$BUILD_NAME" ]; then
+            echo "error: bundle manifest ${version_name}+${version_code} does not match bumped ${BUILD_NAME}+${BUILD_NUMBER}."
+            exit 1
+          fi
+          if [ "$package_name" != "com.the_lazy_bear_club.bubble_shooter" ]; then
+            echo "error: bundle package is ${package_name}, expected com.the_lazy_bear_club.bubble_shooter."
+            exit 1
+          fi
+          # Do not use `jarsigner -verify -verbose` on an AAB. It prints
+          # "jar verified." and then a long, normal warning list about
+          # JarFile vs JarInputStream (AAB zip layout). Checking that
+          # output with `grep -q` under `set -o pipefail` exits 141
+          # (SIGPIPE) once grep closes the pipe, so the job fails even
+          # though the bundle is signed. keytool -printcert reads the
+          # signer the same way the learn_angular deploy workflow does.
+          set +e
+          certs=$(keytool -printcert -jarfile "$aab" 2>&1)
+          kt_status=$?
+          set -e
+          printf '%s\n' "$certs"
+          if [ "$kt_status" -ne 0 ]; then
+            echo "error: keytool could not read the bundle signature."
+            exit 1
+          fi
+          if ! grep -qiE "^Owner:" <<<"$certs"; then
+            echo "error: keytool did not report a signer certificate."
+            exit 1
+          fi
+          if grep -qE "CN=Android Debug" <<<"$certs"; then
+            echo "error: app bundle is debug-signed."
+            exit 1
+          fi
+
+      - name: Upload to Play production
+        id: play
+        uses: r0adkll/upload-google-play@v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          packageName: com.the_lazy_bear_club.bubble_shooter
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: production
+          status: completed
+
+      # Do not blame a duplicate version code alone. Permission and version-code
+      # collisions both surface as an upload failure.
+      - name: Explain a Play upload failure
+        if: failure() && steps.play.outcome == 'failure'
+        run: |
+          echo '::error::An upload failure can mean either (a) "The caller does not have permission": the Play service account has not been granted release access to this app in Play Console under Users and permissions, or (b) a version code already on Play, in which case run again.'
