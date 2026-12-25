@@ -81,6 +81,32 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('daily rewards: claiming pays, marks the day and waits for tomorrow; the seventh day can be claimed', (tester) async {
+    for (final (streak, name, coins) in [(3, 'day4', 100), (6, 'day7', 250)]) {
+      final save = richSave('en').copyWith(dailyStreak: streak);
+      final c = await launch(tester, const Size(393, 852), save);
+      c.read(routerProvider).go('/daily');
+      await settle(tester);
+      await shot(tester, 'daily_${name}_ready');
+      expect(find.text('Day streak: $streak'), findsOneWidget);
+      await tester.tap(find.text('Claim'));
+      await settle(tester);
+      await shot(tester, 'daily_${name}_popup');
+      expect(c.read(saveProvider).coins, 1840 + coins);
+      await tester.tap(find.text('Collect'));
+      await settle(tester);
+      expect(find.text('Day streak: ${streak + 1}'), findsOneWidget);
+      await shot(tester, 'daily_${name}_claimed');
+      await tester.tap(find.text('Come back tomorrow'));
+      await settle(tester);
+      expect(c.read(saveProvider).coins, 1840 + coins);
+      await tester.tap(find.text('Daily Missions'));
+      await settle(tester);
+      expect(find.text('New missions every day'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('home: the sign opens the map, rewards lead to missions', (tester) async {
     final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true));
     await tester.tap(find.bySemanticsLabel('World Map'));

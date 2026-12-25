@@ -147,7 +147,7 @@ class AchievementsScreen extends ConsumerWidget {
     int rank(g) => n.canClaimAchievement(g) ? 0 : save.achievements.contains(g.id) ? 2 : 1;
     final goals = [...ref.watch(contentProvider).achievements]..sort((a, b) => rank(a).compareTo(rank(b)));
     return GameScaffold(
-      background: 'assets/images/backgrounds/background_achievements.webp', title: t('achievements'), banner: _TrophyBanner(t('achievements')),
+      background: 'assets/images/backgrounds/background_achievements.webp', title: t('achievements'), banner: RibbonBanner(t('achievements'), art: 'ui/trophy', side: 'ui/popup_laurel', stars: true),
       child: ListView.builder(
         padding: const EdgeInsets.all(16), itemCount: goals.length,
         itemBuilder: (_, i) {
@@ -158,43 +158,3 @@ class AchievementsScreen extends ConsumerWidget {
     );
   }
 }
-
-/// Trophy between laurels, standing on the title ribbon.
-class _TrophyBanner extends StatelessWidget {
-  const _TrophyBanner(this.title);
-  final String title;
-  @override
-  Widget build(BuildContext context) {
-    final screen = MediaQuery.sizeOf(context), narrow = screen.width < 360, k = narrow || screen.height < 640 ? .72 : 1.0;
-    final width = narrow ? 214.0 : 268 * k, ribbon = width * 190 / 700, cup = 74 * k;
-    Widget laurel(bool flip) => Transform.flip(flipX: flip, child: Image.asset(img('ui/popup_laurel'), height: 46 * k, excludeFromSemantics: true, filterQuality: FilterQuality.medium));
-    Widget star = Image.asset(img('ui/star_full'), width: 21 * k, excludeFromSemantics: true, filterQuality: FilterQuality.medium);
-    // On narrow screens the coin counter needs the stars' place.
-    Widget side(bool flip) => Column(mainAxisSize: MainAxisSize.min, children: [if (!narrow) star, laurel(flip)]);
-    return SizedBox(
-      width: width, height: cup + ribbon * .9,
-      child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
-        Positioned(left: 20, right: 20, top: -cup * .55, height: cup * 2.1, child: const LightRays(color: Color(0x8CFFF3C0))),
-        Positioned(
-          top: 0, height: cup + 6,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            side(false),
-            Image.asset(img('ui/trophy'), height: cup + 6, excludeFromSemantics: true, filterQuality: FilterQuality.medium),
-            side(true),
-          ]),
-        ),
-        Positioned(
-          left: 0, top: cup - ribbon * .1, width: width, height: ribbon,
-          child: Stack(fit: StackFit.expand, children: [
-            Image.asset(img('ui/popup_ribbon'), excludeFromSemantics: true, filterQuality: FilterQuality.medium),
-            Padding(
-              padding: EdgeInsets.fromLTRB(width * .19, ribbon * .14, width * .19, ribbon * .34),
-              child: FittedBox(child: Text(title, style: Type.display.copyWith(fontSize: 31, height: 1.15, shadows: const [Shadow(color: Color(0xFF2E0458), offset: Offset(0, 2.5))]))),
-            ),
-          ]),
-        ),
-      ]),
-    );
-  }
-}
-

@@ -18,7 +18,7 @@ GAMEPLAY                          HOME                              LEVEL SELECT
 Every popup is a `DialogPanel` (`lib/shared/widgets/popup.dart`): ribbon title, optional mascot, gold-edged panel with corner flowers.
 Level select: leafy plank title; tiles are cream (open), gold and glowing (next) or slate (locked).
 
-Achievements: trophy and ribbon title (`GameScaffold.banner`). Goal cards, shared with missions, are cream with a golden edge.
+Achievements and daily rewards: `RibbonBanner` title (`GameScaffold.banner`). Daily cards are violet ahead, golden when claimable, green once claimed; day 7 is crowned. Goal cards, shared with missions, are cream with a golden edge.
 
 Missions open from Rewards; leaderboards from each mode's entry screen.
 

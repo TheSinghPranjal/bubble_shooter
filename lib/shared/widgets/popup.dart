@@ -66,7 +66,7 @@ class DialogPanel extends StatelessWidget {
 }
 
 enum PopupTone {
-  primary(Color(0xFF35A80E), Color(0xFFFFDF70)), violet(Color(0xFF8A35E0), Color(0xFFEBD4FF)), blue(Color(0xFF1470EE), Color(0xFFC4E4FF)), pink(Color(0xFFE82A72), Color(0xFFFFCFE0)), orange(Color(0xFFF57C10), Color(0xFFFFE3B0));
+  primary(Color(0xFF35A80E), Color(0xFFFFDF70)), violet(Color(0xFF8A35E0), Color(0xFFEBD4FF)), blue(Color(0xFF1470EE), Color(0xFFC4E4FF)), pink(Color(0xFFE82A72), Color(0xFFFFCFE0)), orange(Color(0xFFF57C10), Color(0xFFFFE3B0)), royal(Color(0xFF7A22D8), Color(0xFFFFC94D));
 
   const PopupTone(this.color, this.rim);
   final Color color, rim;
@@ -229,4 +229,39 @@ class _RaysPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RaysPainter old) => old.color != color;
+}
+
+/// Screen title on a ribbon, with [art] standing on it between two copies of [side].
+class RibbonBanner extends StatelessWidget {
+  const RibbonBanner(this.title, {super.key, required this.art, required this.side, this.stars = false, this.leaves = false});
+  final String title, art, side;
+  final bool stars, leaves;
+  @override
+  Widget build(BuildContext context) {
+    final screen = MediaQuery.sizeOf(context), narrow = screen.width < 360, k = narrow || screen.height < 640 ? .72 : 1.0;
+    final width = narrow ? 214.0 : 268 * k, ribbon = width * 190 / 700, tall = 74 * k;
+    Widget pic(String name, {double? width, double? height}) => Image.asset(img(name), width: width, height: height, excludeFromSemantics: true, filterQuality: FilterQuality.medium);
+    // On narrow screens the coin counter needs the stars' place.
+    Widget beside(bool flip) => Column(mainAxisSize: MainAxisSize.min, children: [if (stars && !narrow) pic('ui/star_full', width: 21 * k), Transform.flip(flipX: flip, child: pic(side, height: 46 * k))]);
+    return SizedBox(
+      width: width, height: tall + ribbon * .9,
+      child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+        Positioned(left: 20, right: 20, top: -tall * .55, height: tall * 2.1, child: const LightRays(color: Color(0x8CFFF3C0))),
+        if (leaves)
+          for (final flip in const [false, true])
+            Positioned(left: flip ? null : -14 * k, right: flip ? -14 * k : null, top: tall - ribbon * .1, child: Transform.flip(flipX: flip, child: pic('ui/ribbon_leaves', height: ribbon * 1.05))),
+        Positioned(top: 0, height: tall + 6, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [beside(false), pic(art, height: tall + 6), beside(true)])),
+        Positioned(
+          left: 0, top: tall - ribbon * .1, width: width, height: ribbon,
+          child: Stack(fit: StackFit.expand, children: [
+            pic('ui/popup_ribbon'),
+            Padding(
+              padding: EdgeInsets.fromLTRB(width * .19, ribbon * .14, width * .19, ribbon * .34),
+              child: FittedBox(child: Text(title, style: Type.display.copyWith(fontSize: 31, height: 1.15, shadows: const [Shadow(color: Color(0xFF2E0458), offset: Offset(0, 2.5))]))),
+            ),
+          ]),
+        ),
+      ]),
+    );
+  }
 }
