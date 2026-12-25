@@ -102,6 +102,29 @@ void main() {
       final b = boardOf({(0, 5): 'r', (0, 6): 'r'});
       expect(ShooterEngine.shoot(stateOf(b, shots: 1, objective: clear), at(b, 1, 5))!.after.status, SessionStatus.won);
     });
+    test('an empty board wins whatever the objective', () {
+      final b = boardOf({(0, 5): 'r', (0, 6): 'r'});
+      for (final o in const [
+        LevelObjective(ObjectiveType.dropCount, target: 6), LevelObjective(ObjectiveType.popCount, target: 9),
+        LevelObjective(ObjectiveType.collectColor, target: 9, color: BubbleColor.blue),
+        LevelObjective(ObjectiveType.clearSpecial, target: 1, special: BubbleType.glass),
+      ]) {
+        final after = ShooterEngine.shoot(stateOf(b, objective: o, shots: 5), at(b, 1, 5))!.after;
+        expect(after.status, SessionStatus.won, reason: o.type.id);
+        expect(after.score, 30 + 4 * 50, reason: o.type.id);
+        expect(ShooterEngine.shoot(stateOf(b, objective: o, shots: 1), at(b, 1, 5))!.after.status, SessionStatus.won);
+      }
+    });
+    test('an unmet objective keeps going while bubbles remain', () {
+      final o = ShooterEngine.shoot(stateOf(trio, objective: const LevelObjective(ObjectiveType.dropCount, target: 6)), at(trio, 1, 5))!;
+      expect(o.after.status, SessionStatus.playing);
+    });
+    test('a lock opened and popped by the same shot counts as cleared', () {
+      final b = boardOf({(0, 5): 'Lr', (0, 6): 'r', (0, 0): 'b'});
+      final o = ShooterEngine.shoot(stateOf(b, objective: const LevelObjective(ObjectiveType.clearSpecial, target: 1, special: BubbleType.locked)), 0)!;
+      expect(o.after.progress!.current, 1);
+      expect(o.after.status, SessionStatus.won);
+    });
     test('crossing the danger line ends the run', () {
       final b = boardOf({for (var r = 0; r < Grid.dangerRow; r++) (r, 5): r.isEven ? 'b' : 'g'});
       expect(ShooterEngine.shoot(stateOf(b, shots: null), 0)!.after.status, SessionStatus.overflowed);

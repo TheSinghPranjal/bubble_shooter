@@ -7,7 +7,7 @@ abstract final class Palette {
   static const scrim = Color(0xB31A0F40);
 
   static const _bubbles = [
-    Color(0xFFFF4D5E), Color(0xFF2F8CFF), Color(0xFF2FC46A), Color(0xFFFFC21F), Color(0xFF9A55F2), Color(0xFF25D3E6), Color(0xFFFF8A2B), Color(0xFFFF7EC2),
+    Color(0xFFFF1F26), Color(0xFF1F6BFF), Color(0xFF22C43C), Color(0xFFFFC814), Color(0xFF8E35F5), Color(0xFF0FDDF2), Color(0xFFFF8412), Color(0xFFFF55C0),
   ];
   static Color bubble(BubbleColor c) => _bubbles[c.index];
   static Color darker(Color c, [double k = .28]) => Color.lerp(c, const Color(0xFF14083A), k)!;

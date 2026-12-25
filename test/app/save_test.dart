@@ -4,6 +4,7 @@ import 'package:bubble_shooter/application/shooter_notifier.dart';
 import 'package:bubble_shooter/core/config/app_config.dart';
 import 'package:bubble_shooter/data/models/game_save.dart';
 import 'package:bubble_shooter/data/repositories/save_repository.dart';
+import 'package:bubble_shooter/game_engine/board/bubble_board.dart';
 import 'package:bubble_shooter/game_engine/boosters/booster.dart';
 import 'package:bubble_shooter/game_engine/color_rush/color_rush_engine.dart';
 import 'package:bubble_shooter/game_engine/modes/shooter_engine.dart';
@@ -61,6 +62,10 @@ void main() {
       await SaveRepository(store).save(const GameSave(coins: -5));
       expect(SaveRepository(store).load().coins, 200);
     });
+    test('a save made while weekly events existed still loads', () {
+      final old = {...const GameSave(coins: 77).toJson(), 'event': {'period': 3, 'counters': {'popped': 5}, 'claimed': ['pop_festival_0']}};
+      expect(GameSave.fromJson(jsonDecode(jsonEncode(old)) as Map<String, dynamic>).coins, 77);
+    });
     test('older versions migrate step by step', () async {
       await SaveRepository(store).save(const GameSave(coins: 10));
       final v3 = SaveRepository(store, version: 3, migrations: {1: (d) => {...d, 'coins': (d['coins'] as int) + 1}, 2: (d) => {...d, 'coins': (d['coins'] as int) * 2}});
@@ -106,6 +111,32 @@ void main() {
       expect(save().metric('worlds'), 1);
       expect(save().finishShooter(won(50)).unlockedWorld, isNull);
     });
+    test('a player who has finished everything: totals, last world, and saving stay right and quick', () {
+      final content = c.read(contentProvider);
+      c.dispose();
+      final all = {for (final w in content.worlds) for (var n = 1; n <= 50; n++) w.levelId(n): const LevelProgress(3, 98765)};
+      final text = jsonEncode(GameSave(levels: {...all}..remove('world_100_level_050')).toJson());
+      final clock = Stopwatch()..start();
+      final back = GameSave.fromJson(jsonDecode(jsonEncode(jsonDecode(text))) as Map<String, dynamic>);
+      SaveRepository.checksum(text);
+      expect(clock.elapsedMilliseconds, lessThan(400));
+      expect([back.levels.length, back.totalStars, back.starsIn(10), back.starsIn(100)], [4999, 14997, 150, 147]);
+    });
+    test('the hundredth world opens after the ninety-ninth and ends the campaign', () async {
+      c.dispose();
+      final ids = [for (var w = 1; w <= 99; w++) for (var n = 1; n <= 50; n++) 'world_${'$w'.padLeft(2, '0')}_level_${'$n'.padLeft(3, '0')}'];
+      await SaveRepository(store).save(GameSave(levels: {for (final id in ids.take(ids.length - 1)) id: const LevelProgress(1, 1)}));
+      await open();
+      final content = c.read(contentProvider);
+      ShooterState win(String id) => ShooterEngine.startLevel(content.level(id)!).copyWith(status: SessionStatus.won, score: 1);
+      expect([save().isWorldUnlocked(100), save().currentLevel.id], [false, 'world_99_level_050']);
+      expect(save().finishShooter(win('world_99_level_050')).unlockedWorld, 100);
+      expect([save().isWorldUnlocked(100), save().currentLevel.id, save().metric('worlds')], [true, 'world_100_level_001', 99]);
+      for (var n = 1; n <= 50; n++) {
+        expect(save().finishShooter(win(content.worlds.last.levelId(n))).unlockedWorld, isNull);
+      }
+      expect([save().metric('worlds'), save().metric('levels'), save().currentLevel.id], [100, 5000, 'world_100_level_050']);
+    });
     test('a world already played in stays open when an earlier one gains levels', () {
       final content = c.read(contentProvider), second = content.worlds[1].levels;
       final s = won(1);
@@ -144,6 +175,24 @@ void main() {
       await open();
       sub = c.listen(shooterProvider, (_, _) {});
       expect(c.read(shooterProvider.notifier).start(const PlayRequest.resume()), isFalse);
+      expect(data().session, isNull);
+      sub.close();
+    });
+    test('a stored level stuck on an empty board resumes as a win', () {
+      final sub = c.listen(shooterProvider, (_, _) {});
+      final level = c.read(contentProvider).level('world_01_level_004')!;
+      save().storeSession(ShooterEngine.startLevel(level).copyWith(board: BubbleBoard.empty(), score: 1090, shotsLeft: 11));
+      expect(c.read(shooterProvider.notifier).start(const PlayRequest.resume()), isTrue);
+      expect(c.read(shooterProvider)!.status, SessionStatus.won);
+      expect(c.read(shooterProvider)!.score, 1090 + 11 * 50);
+      sub.close();
+    });
+    test('starting another game keeps a stored level that was already won', () {
+      final sub = c.listen(shooterProvider, (_, _) {});
+      final level = c.read(contentProvider).level('world_01_level_004')!;
+      save().storeSession(ShooterEngine.startLevel(level).copyWith(board: BubbleBoard.empty(), score: 1090, shotsLeft: 11));
+      save().closeStoredSession();
+      expect(data().levels[level.id]!.best, 1090 + 11 * 50);
       expect(data().session, isNull);
       sub.close();
     });
@@ -210,15 +259,36 @@ void main() {
     expect(save().missions.counters, isEmpty);
     expect(save().canClaimMission(m), isFalse);
   });
-  test('event tiers and achievements pay once', () {
+  test('only new stars count towards star goals', () {
+    int counted() => save().missions.counters['stars_won'] ?? 0;
+    save().finishShooter(won(1, score: 0));
+    expect(counted(), 1);
+    save().finishShooter(won(1, score: 99999));
+    expect(counted(), 3);
+    save().finishShooter(won(1, score: 99999));
+    expect(counted(), 3, reason: 'replaying a three-star level earns nothing new');
+    expect([data().totalStars, data().stats['stars_won']], [3, 3]);
+  });
+  test('the daily challenge pays once a day, and a win after midnight counts for its own day', () {
+    ShooterState daily(int day) => ShooterEngine.startLevel(c.read(contentProvider).dailyLevel(day)).copyWith(status: SessionStatus.won, score: 99999);
+    final first = save().today;
+    expect(save().finishShooter(daily(first)).coins, 100);
+    expect(save().finishShooter(daily(first)).coins, 0);
+    expect(save().missions.counters['stars_won'], 3);
+    clock.now = clock.now.add(const Duration(days: 2));
+    expect(save().finishShooter(daily(first + 1)).coins, 100, reason: 'started before midnight');
+    expect(save().finishShooter(daily(first + 1)).coins, 0);
+    expect(save().challengeAvailable, isTrue);
+    expect(save().finishShooter(daily(first + 2)).coins, 100);
+    expect(save().challengeAvailable, isFalse);
+    expect(data().totalStars, 0, reason: 'the star total is for campaign levels');
+  });
+  test('achievements pay once', () {
     save().finishShooter(won(1).copyWith(stats: const SessionStats(popped: 5000, dropped: 5000, bestCombo: 9)));
     final a = c.read(contentProvider).achievements.firstWhere((a) => a.id == 'streak_7'), before = data().coins;
     expect(save().claimAchievement(a), isTrue);
     expect(save().claimAchievement(a), isFalse);
     expect(data().coins, before + a.coins);
-    final e = c.read(contentProvider).events.firstWhere((e) => e.metric == 'dropped');
-    expect(save().claimTier(e, 0), isTrue);
-    expect(save().claimTier(e, 0), isFalse);
   });
   test('the shop never overdraws', () {
     expect(save().buyBooster(BoosterType.fireball), isTrue);

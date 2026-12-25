@@ -46,7 +46,7 @@ class LeaderboardEntry {
   final int score, day;
 }
 
-/// Counters for a period (a day of missions, a week of an event).
+/// Counters for a period (a day of missions).
 class PeriodProgress {
   const PeriodProgress({this.period = 0, this.counters = const {}, this.claimed = const {}});
   final int period;
@@ -66,7 +66,7 @@ class GameSave {
   const GameSave({
     this.coins = 200, this.boosters = const {BoosterType.bomb: 2, BoosterType.rainbow: 2, BoosterType.fireball: 1, BoosterType.extraShots: 2},
     this.levels = const {}, this.settings = const GameSettings(), this.stats = const {}, this.boards = const {}, this.achievements = const {},
-    this.dailyDay = 0, this.dailyStreak = 0, this.challengeDay = 0, this.missions = const PeriodProgress(), this.event = const PeriodProgress(),
+    this.dailyDay = 0, this.dailyStreak = 0, this.challengeDay = 0, this.missions = const PeriodProgress(),
     this.onboarded = false, this.tutorialDone = false, this.session,
   });
   final int coins;
@@ -81,7 +81,7 @@ class GameSave {
   final Map<String, List<LeaderboardEntry>> boards;
   final Set<String> achievements;
   final int dailyDay, dailyStreak, challengeDay;
-  final PeriodProgress missions, event;
+  final PeriodProgress missions;
   final bool onboarded, tutorialDone;
 
   /// A shooter game in progress, as engine JSON.
@@ -94,11 +94,11 @@ class GameSave {
   GameSave copyWith({
     int? coins, Map<BoosterType, int>? boosters, Map<String, LevelProgress>? levels, GameSettings? settings, Map<String, int>? stats,
     Map<String, List<LeaderboardEntry>>? boards, Set<String>? achievements, int? dailyDay, int? dailyStreak, int? challengeDay, PeriodProgress? missions,
-    PeriodProgress? event, bool? onboarded, bool? tutorialDone, Map<String, dynamic>? session, bool clearSession = false,
+    bool? onboarded, bool? tutorialDone, Map<String, dynamic>? session, bool clearSession = false,
   }) => GameSave(
         coins: coins ?? this.coins, boosters: boosters ?? this.boosters, levels: levels ?? this.levels, settings: settings ?? this.settings,
         stats: stats ?? this.stats, boards: boards ?? this.boards, achievements: achievements ?? this.achievements, dailyDay: dailyDay ?? this.dailyDay,
-        dailyStreak: dailyStreak ?? this.dailyStreak, challengeDay: challengeDay ?? this.challengeDay, missions: missions ?? this.missions, event: event ?? this.event,
+        dailyStreak: dailyStreak ?? this.dailyStreak, challengeDay: challengeDay ?? this.challengeDay, missions: missions ?? this.missions,
         onboarded: onboarded ?? this.onboarded, tutorialDone: tutorialDone ?? this.tutorialDone, session: clearSession ? null : session ?? this.session,
       );
 
@@ -106,7 +106,7 @@ class GameSave {
         'coins': coins, 'boosters': {for (final e in boosters.entries) e.key.name: e.value},
         'levels': {for (final e in levels.entries) e.key: [e.value.stars, e.value.best]}, 'settings': settings.toJson(), 'stats': stats,
         'boards': {for (final e in boards.entries) e.key: [for (final x in e.value) [x.score, x.day]]}, 'achievements': achievements.toList(),
-        'dailyDay': dailyDay, 'dailyStreak': dailyStreak, 'challengeDay': challengeDay, 'missions': missions.toJson(), 'event': event.toJson(),
+        'dailyDay': dailyDay, 'dailyStreak': dailyStreak, 'challengeDay': challengeDay, 'missions': missions.toJson(),
         'onboarded': onboarded, 'tutorialDone': tutorialDone, 'session': session,
       };
 
@@ -117,7 +117,7 @@ class GameSave {
       settings: GameSettings.fromJson((j['settings'] as Map).cast()), stats: (j['stats'] as Map).cast<String, int>(),
       boards: {for (final e in (j['boards'] as Map).entries) e.key as String: [for (final x in e.value as List) LeaderboardEntry((x as List)[0] as int, x[1] as int)]},
       achievements: (j['achievements'] as List).cast<String>().toSet(), dailyDay: j['dailyDay'] as int, dailyStreak: j['dailyStreak'] as int,
-      challengeDay: j['challengeDay'] as int, missions: PeriodProgress.fromJson((j['missions'] as Map).cast()), event: PeriodProgress.fromJson((j['event'] as Map).cast()),
+      challengeDay: j['challengeDay'] as int, missions: PeriodProgress.fromJson((j['missions'] as Map).cast()),
       onboarded: j['onboarded'] as bool, tutorialDone: j['tutorialDone'] as bool, session: (j['session'] as Map?)?.cast<String, dynamic>(),
     );
     if (save.coins < 0 || save.boosters.values.any((n) => n < 0) || save.levels.values.any((l) => l.stars < 1 || l.stars > 3)) {

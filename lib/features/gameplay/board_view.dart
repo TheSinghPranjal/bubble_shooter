@@ -16,7 +16,8 @@ import 'board_animator.dart';
 /// The one mapping between world units and pixels, for drawing and for input.
 class BoardViewport {
   BoardViewport(Size size) : scale = math.min(size.width / Grid.width, size.height / Grid.height) {
-    offset = Offset((size.width - Grid.width * scale) / 2, (size.height - Grid.height * scale) / 2);
+    // Spare height goes below the cannon, so the bubbles hang from the top bar.
+    offset = Offset((size.width - Grid.width * scale) / 2, (size.height - Grid.height * scale) * .15);
   }
   final double scale;
   late final Offset offset;
@@ -28,7 +29,10 @@ class BoardViewport {
   }
 }
 
-const nextBubblePosition = Offset(6.2, 30.4);
+const nextBubblePosition = Offset(17.5, 29.6);
+
+/// Radii of the waiting and the loaded bubble.
+const _nextRadius = .92, _loadedRadius = 1.12;
 
 class BoardView extends StatefulWidget {
   const BoardView({super.key, required this.animator, required this.sprites, required this.settings, required this.predict, required this.onShoot, required this.onSwap, required this.label});
@@ -147,24 +151,36 @@ class BubbleBoardPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     v.apply(canvas);
     final frame = RRect.fromRectAndRadius(const Rect.fromLTWH(0, -.25, Grid.width, Grid.height), const Radius.circular(.9));
-    canvas.drawRRect(frame, Paint()..color = const Color(0x8C1A0F40));
+    // Deep sky behind the bubbles, clearing towards the scenery.
+    canvas.drawRRect(frame, Paint()..shader = ui.Gradient.linear(frame.outerRect.topCenter, frame.outerRect.bottomCenter, const [Color(0xB3002C78), Color(0x73003A92), Color(0x00104AA0)], const [0, .3, .6]));
     canvas.save();
     canvas.clipRRect(frame);
     final low = a.board.lowestRow >= Grid.dangerRow - 3;
-    final danger = Paint()..color = low ? const Color(0xFFFF5D6E) : const Color(0x59FFFFFF);
-    for (var x = .3; x < Grid.width; x += 1.1) {
-      canvas.drawRRect(RRect.fromLTRBR(x, Grid.dangerY - .07, x + .6, Grid.dangerY + .07, const Radius.circular(.07)), danger);
+    final danger = Paint()..color = low ? const Color(0xFFFF5D6E) : const Color(0xEBFFFFFF);
+    // A dark edge keeps the white dashes readable over snow and clouds.
+    final edge = Paint()..color = const Color(0x4D1A2A6B);
+    for (var x = .2; x < Grid.width; x += 1.1) {
+      canvas.drawRRect(RRect.fromLTRBR(x - .07, Grid.dangerY - .17, x + .77, Grid.dangerY + .17, const Radius.circular(.17)), edge);
+      canvas.drawRRect(RRect.fromLTRBR(x, Grid.dangerY - .1, x + .7, Grid.dangerY + .1, const Radius.circular(.1)), danger);
     }
     canvas.translate(0, -(1 - Curves.easeOut.transform(a.slide)) * Grid.rowHeight);
+    final parity = a.board.parity, centers = <int, Offset>{};
     for (final i in a.board.occupied) {
-      final p = Grid.center(i, a.board.parity);
-      sprites.draw(canvas, Offset(p.x, p.y), .97, a.board[i]!);
+      final p = Grid.center(i, parity);
+      centers[i] = Offset(p.x, p.y);
     }
+    sprites.drawShadows(canvas, [...centers.values], .97);
+    centers.forEach((i, c) => sprites.draw(canvas, c, .97, a.board[i]!));
+    sprites.drawContacts(canvas, [
+      for (final MapEntry(key: i, value: c) in centers.entries)
+        for (final n in Grid.neighbours(i, parity))
+          if (n > i && centers.containsKey(n)) (c + centers[n]!) / 2,
+    ], .97);
     canvas.restore();
     canvas.drawRRect(frame, Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = .16
-      ..color = const Color(0x66FFFFFF));
+      ..strokeWidth = .18
+      ..shader = ui.Gradient.linear(frame.outerRect.topCenter, frame.outerRect.bottomCenter, const [Color(0xB3BFE4FF), Color(0x4DBFE4FF), Color(0x00BFE4FF)], const [0, .1, .7]));
   }
 
   @override
@@ -187,19 +203,44 @@ class ActionPainter extends CustomPainter {
     v.apply(canvas);
     if (a.shake > 0) canvas.translate(math.sin(a.time * 90) * a.shake * .5, math.cos(a.time * 77) * a.shake * .4);
     if (a.aim != null && settings.aimGuide) _guide(canvas, a.aim!);
+    _groundShadow(canvas, const Offset(Grid.width / 2, 32.4), 3.4);
+    if (_hasNext) _groundShadow(canvas, Offset(nextBubblePosition.dx, nextBubblePosition.dy + 2.7), 2.4);
     _cannon(canvas);
     final p = a.flyingAt;
-    if (p != null) _projectile(canvas, Offset(p.x, p.y), 1, a.flying!);
+    if (p != null) {
+      final c = Offset(p.x, p.y);
+      sprites.drawShadows(canvas, [c], 1);
+      paintGlow(canvas, c, 2.1, _glowOf(a.flying!), .55);
+      _projectile(canvas, c, 1, a.flying!);
+    }
     for (final e in a.effects) {
       e.paint(canvas, sprites);
     }
   }
 
+  bool get _hasNext => a.queueState.shotsLeft == null || a.queueState.shotsLeft! > 1;
+
+  /// Soft contact shadow on the ground under the cannon and the stand.
+  static void _groundShadow(Canvas canvas, Offset c, double r) {
+    canvas.save();
+    canvas.translate(c.dx, c.dy);
+    canvas.scale(1, .2);
+    canvas.drawCircle(Offset.zero, r, Paint()..shader = ui.Gradient.radial(Offset.zero, r, const [Color(0x8C0A2A10), Color(0x590A2A10), Color(0x000A2A10)], const [0, .6, 1]));
+    canvas.restore();
+  }
+
+  static Color _glowOf(Projectile p) => switch (p.kind) {
+        ProjectileKind.fireball => Palette.tangerine,
+        ProjectileKind.bubble => Palette.bubble(p.bubble!.color ?? BubbleColor.yellow),
+        _ => Palette.gold,
+      };
+
   Color get _guideColor => switch (a.armed) {
         BoosterType.fireball => Palette.tangerine,
         BoosterType.bomb => Palette.white,
         BoosterType.rainbow => Palette.gold,
-        _ => Color.lerp(Palette.bubble(a.queueState.queue.current.color ?? BubbleColor.yellow), Palette.white, .35)!,
+        // The dots show the loaded colour.
+        _ => a.queueState.queue.current.color == null || settings.aimStyle != AimStyle.dotted ? const Color(0xD9FFFFFF) : Palette.bubble(a.queueState.queue.current.color!),
       };
 
   void _guide(Canvas canvas, Aim aim) {
@@ -229,12 +270,18 @@ class ActionPainter extends CustomPainter {
       }
     } else {
       var phase = settings.reducedMotion ? 0.0 : (a.time * 3.2) % 1.15;
-      final dot = Paint()..color = color;
+      final dot = Paint()..color = color, edge = Paint()..color = const Color(0xF2FFFFFF);
       for (var i = 1; i < points.length; i++) {
         final d = points[i] - points[i - 1], length = d.distance;
         var s = phase;
         for (; s < length; s += 1.15) {
-          canvas.drawCircle(points[i - 1] + d * (s / length), .2, dot);
+          final c = points[i - 1] + d * (s / length);
+          // Beads shrink with distance from the cannon, and none show through it.
+          final from = (c - points[0]).distance;
+          if (from < 4.2) continue;
+          final r = ui.lerpDouble(.38, .24, ((from - 4.2) / 14).clamp(0, 1))!;
+          canvas.drawCircle(c, r + .1, edge);
+          canvas.drawCircle(c, r, dot);
         }
         phase = s - length;
       }
@@ -242,39 +289,48 @@ class ActionPainter extends CustomPainter {
     if (!complete || _limited || aim.landing == null) return;
     final cell = Grid.center(aim.landing!, a.board.parity), c = Offset(cell.x, cell.y);
     final ghost = a.armed == null ? a.queueState.queue.current : a.armed == BoosterType.rainbow ? Bubble.rainbow : null;
-    if (ghost != null) sprites.draw(canvas, c, .95, ghost, opacity: .4);
+    if (ghost != null) sprites.draw(canvas, c, .95, ghost, opacity: .55);
+    paintGlow(canvas, c, 1.9, ghost?.color == null ? color : Palette.bubble(ghost!.color!), .4);
     canvas.drawCircle(c, .95, Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = .14
       ..color = Palette.white);
   }
 
+  /// The vase around its pivot, the middle of the gold ring. 46 art pixels to a world unit.
+  static const _barrel = Rect.fromLTWH(-100 / 46, -190 / 46, 200 / 46, 296 / 46);
+
   void _cannon(Canvas canvas) {
     const s = Offset(Grid.width / 2, 29.4);
-    final barrel = sprites.images['ui/cannon_barrel'], base = sprites.images['ui/cannon_base'];
+    final barrel = sprites.images['ui/cannon_barrel'], base = sprites.images['ui/cannon_base'], stand = sprites.images['ui/cannon_stand'];
     final paint = Paint()..filterQuality = FilterQuality.medium;
     Rect full(ui.Image i) => Rect.fromLTWH(0, 0, i.width.toDouble(), i.height.toDouble());
     final kick = a.isFlying ? (1 - a.reload) * .5 : 0.0;
     canvas.save();
     canvas.translate(s.dx, s.dy);
     canvas.rotate(a.cannonAngle);
-    canvas.drawImageRect(barrel, full(barrel), Rect.fromLTWH(-1.7, -2.75 + kick, 3.4, 4.08), paint);
+    canvas.drawImageRect(barrel, full(barrel), _barrel.translate(0, kick), paint);
     canvas.restore();
-    canvas.drawImageRect(base, full(base), const Rect.fromLTWH(Grid.width / 2 - 2.5, 30, 5, 2.73), paint);
+    canvas.drawImageRect(base, full(base), const Rect.fromLTWH(Grid.width / 2 - 2.45, 31.2, 4.9, 1.36), paint);
+    if (_hasNext) {
+      canvas.drawImageRect(stand, full(stand), Rect.fromCenter(center: nextBubblePosition.translate(0, 1.7), width: 3.8, height: 2.28), paint);
+      final swap = sprites.images['ui/icon_swap'];
+      if (a.shown.rules.allowSwap) canvas.drawImageRect(swap, full(swap), Rect.fromCenter(center: nextBubblePosition.translate(0, 2.08), width: 1.35, height: 1.35), paint);
+    }
 
     final q = a.queueState, k = Curves.easeOutBack.transform(a.reload);
     final armed = a.armed;
     final loaded = Offset.lerp(nextBubblePosition, s, k)!;
     if (armed != null) {
       final pulse = settings.reducedMotion ? 1.0 : 1 + .06 * math.sin(a.time * 8);
+      paintGlow(canvas, s, 2.6 * pulse, _glowOf(armed.projectile!), .8);
       canvas.drawCircle(s, 1.35 * pulse, Paint()..color = Palette.gold.withValues(alpha: .6));
       _projectile(canvas, s, 1.05 * pulse, armed.projectile!);
     } else if (q.shotsLeft != 0) {
-      sprites.draw(canvas, loaded, .72 + .28 * a.reload, q.queue.current);
+      sprites.draw(canvas, loaded, ui.lerpDouble(_nextRadius, _loadedRadius, a.reload)!, q.queue.current);
     }
-    if (q.shotsLeft == null || q.shotsLeft! > 1) {
-      canvas.drawCircle(nextBubblePosition, 1.05, Paint()..color = const Color(0x59FFFFFF));
-      sprites.draw(canvas, nextBubblePosition, .72 * a.reload.clamp(.01, 1), q.queue.next);
+    if (_hasNext) {
+      sprites.draw(canvas, nextBubblePosition, _nextRadius * a.reload.clamp(.01, 1), q.queue.next);
     }
   }
 

@@ -11,7 +11,7 @@ Routes are defined only in `lib/app/app_router.dart`.
 | `/play` | shooter gameplay (campaign, daily, classic, arcade) |
 | `/classic`, `/arcade`, `/rush` | mode entries |
 | `/rush/play` | Color Rush |
-| `/shop`, `/daily`, `/missions`, `/achievements`, `/leaderboard`, `/profile`, `/event` | progression |
+| `/shop`, `/daily`, `/missions`, `/achievements`, `/leaderboard` | progression |
 | `/settings` | settings |
 
 Dialogs and sheets: level preview and booster choice, tutorial, pause, victory, failure with extra shots, reward,

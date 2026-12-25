@@ -6,6 +6,7 @@ import '../data/models/game_save.dart';
 import '../game_engine/boosters/booster.dart';
 import '../game_engine/color_rush/color_rush_engine.dart';
 import '../game_engine/models/level.dart';
+import '../game_engine/modes/shooter_engine.dart';
 import '../game_engine/modes/shooter_state.dart';
 import '../game_engine/rules/mode_rules.dart';
 import '../game_engine/scoring/scoring.dart';
@@ -38,9 +39,6 @@ class SaveNotifier extends Notifier<GameSave> {
     return DateTime.utc(n.year, n.month, n.day).millisecondsSinceEpoch ~/ 86400000;
   }
 
-  /// Weeks start on Monday (day 0 was a Thursday).
-  int get week => (today + 3) ~/ 7;
-
   void updateSettings(GameSettings Function(GameSettings s) change) => _set(state.copyWith(settings: change(state.settings)));
   void finishOnboarding() => _set(state.copyWith(onboarded: true));
   void finishTutorial() => _set(state.copyWith(tutorialDone: true));
@@ -48,15 +46,18 @@ class SaveNotifier extends Notifier<GameSave> {
   // ---- Campaign progress ----
   /// A world already played in stays open, so adding levels to earlier worlds never locks a player out.
   bool isWorldUnlocked(int world) =>
-      world == 1 || state.levels.containsKey(_content.worlds[world - 2].levels.last.id) || _content.worlds[world - 1].levels.any((l) => state.levels.containsKey(l.id));
+      world == 1 || _done(world - 1, AppConfig.levelsPerWorld) || Iterable<int>.generate(AppConfig.levelsPerWorld, (i) => i + 1).any((n) => _done(world, n));
+
+  /// Asks by id, so no world's levels are read just to look at progress.
+  bool _done(int world, int number) => state.levels.containsKey(_content.worlds[world - 1].levelId(number));
   bool isLevelUnlocked(LevelDefinition l) =>
-      isWorldUnlocked(l.worldId) && (l.levelNumber == 1 || state.levels.containsKey(_content.worlds[l.worldId - 1].levels[l.levelNumber - 2].id));
+      isWorldUnlocked(l.worldId) && (l.levelNumber == 1 || _done(l.worldId, l.levelNumber - 1));
 
   /// First unlocked level not completed yet, or the last one.
   LevelDefinition get currentLevel {
     for (final w in _content.worlds) {
-      for (final l in w.levels) {
-        if (!state.levels.containsKey(l.id)) return l;
+      for (var n = 1; n <= AppConfig.levelsPerWorld; n++) {
+        if (!_done(w.id, n)) return w.levels[n - 1];
       }
     }
     return _content.worlds.last.levels.last;
@@ -75,7 +76,7 @@ class SaveNotifier extends Notifier<GameSave> {
     final j = state.session;
     if (j == null) return null;
     try {
-      final s = ShooterState.fromJson(j);
+      final s = ShooterEngine.settle(ShooterState.fromJson(j));
       if (s.levelId != null && _content.level(s.levelId!) == null) throw const FormatException('Unknown level');
       return s;
     } catch (_) {
@@ -84,11 +85,12 @@ class SaveNotifier extends Notifier<GameSave> {
     }
   }
 
-  /// Ends the stored game before another replaces it, so an unfinished Classic or Arcade score still counts.
+  /// Ends the stored game before another replaces it. An unfinished Classic or Arcade score still counts, and so does
+  /// a level that was won but closed before its result was shown.
   void closeStoredSession() {
     final s = restoreSession();
     if (s == null) return;
-    s.levelId == null ? finishShooter(s) : discardSession();
+    s.levelId == null || s.status == SessionStatus.won ? finishShooter(s) : discardSession();
   }
 
   void discardSession() => _set(state.copyWith(clearSession: true));
@@ -98,26 +100,32 @@ class SaveNotifier extends Notifier<GameSave> {
     final won = s.status == SessionStatus.won, st = s.stats;
     final level = s.levelId == null ? null : _content.level(s.levelId!);
     final key = s.rules.mode.name;
-    var coins = 0, stars = 0;
+    var coins = 0, stars = 0, newStars = 0;
     var levels = state.levels;
     final oldBest = level?.worldId == 0 || level == null ? state.best(key) : levels[level.id]?.best ?? 0;
     var firstClear = false;
+    // Yesterday's board won after midnight counts for yesterday, leaving today's still to play.
+    final challenge = level?.worldId == 0 && level!.id != _content.dailyLevel(today).id ? today - 1 : today;
 
     if (level != null && won) {
       stars = StarCalculator.stars(completed: true, score: s.score, shotsLeft: s.shotsLeft ?? 0, targets: level.starTargets);
       if (level.worldId == 0) {
-        if (state.challengeDay < today) coins = level.rewardCoins;
+        if (state.challengeDay < challenge) {
+          coins = level.rewardCoins;
+          newStars = stars;
+        }
       } else {
         final old = levels[level.id];
         firstClear = old == null;
-        coins = (firstClear ? level.rewardCoins : 5) + math.max(0, stars - (old?.stars ?? 0)) * 10;
+        newStars = math.max(0, stars - (old?.stars ?? 0));
+        coins = (firstClear ? level.rewardCoins : 5) + newStars * 10;
         levels = {...levels, level.id: LevelProgress(math.max(stars, old?.stars ?? 0), math.max(s.score, old?.best ?? 0))};
       }
     } else if (level == null) {
       coins = math.min(150, s.score ~/ 200);
     }
     final gains = {
-      'popped': st.popped, 'dropped': st.dropped, if (won && level != null) 'levels_won': 1, 'stars_won': stars, if (level == null) 'arcade_games': 1,
+      'popped': st.popped, 'dropped': st.dropped, if (won && level != null) 'levels_won': 1, 'stars_won': newStars, if (level == null) 'arcade_games': 1,
     };
     _record(
       gains: gains,
@@ -126,7 +134,7 @@ class SaveNotifier extends Notifier<GameSave> {
       coins: coins,
       levels: levels,
       board: level == null || (won && level.worldId == 0) ? (key, s.score) : null,
-      challengeDone: won && level?.worldId == 0,
+      challengeDone: won && level?.worldId == 0 ? challenge : null,
     );
     final unlocked = firstClear && level!.levelNumber == AppConfig.levelsPerWorld && level.worldId < _content.worlds.length ? level.worldId + 1 : null;
     return RunResult(score: s.score, best: math.max(oldBest, s.score), isNewBest: s.score > oldBest && (won || level == null), coins: coins, stars: stars, unlockedWorld: unlocked);
@@ -143,7 +151,7 @@ class SaveNotifier extends Notifier<GameSave> {
 
   void _record({
     required Map<String, int> gains, required Map<String, int> lifetime, required Map<String, int> records, required int coins,
-    Map<String, LevelProgress>? levels, (String, int)? board, bool challengeDone = false, bool keepSession = false,
+    Map<String, LevelProgress>? levels, (String, int)? board, int? challengeDone, bool keepSession = false,
   }) {
     final stats = {...state.stats};
     for (final e in [...gains.entries, ...lifetime.entries]) {
@@ -157,8 +165,8 @@ class SaveNotifier extends Notifier<GameSave> {
     }
     _set(state.copyWith(
       coins: state.coins + coins, stats: stats, boards: boards, levels: levels, clearSession: !keepSession,
-      challengeDay: challengeDone ? math.max(state.challengeDay, today) : null,
-      missions: missions.add(gains), event: event.add(gains),
+      challengeDay: challengeDone == null ? null : math.max(state.challengeDay, challengeDone),
+      missions: missions.add(gains),
     ));
   }
 
@@ -199,12 +207,11 @@ class SaveNotifier extends Notifier<GameSave> {
 
   // ---- Goals ----
   PeriodProgress get missions => state.missions.forPeriod(today);
-  PeriodProgress get event => state.event.forPeriod(week);
 
   int metric(String name) => switch (name) {
         'levels' => state.levels.length,
         'three_stars' => state.levels.values.where((l) => l.stars == 3).length,
-        'worlds' => _content.worlds.where((w) => w.levels.every((l) => state.levels.containsKey(l.id))).length,
+        'worlds' => _content.worlds.where((w) => Iterable<int>.generate(AppConfig.levelsPerWorld, (i) => i + 1).every((n) => _done(w.id, n))).length,
         _ => state.stats[name] ?? 0,
       };
 
@@ -219,13 +226,6 @@ class SaveNotifier extends Notifier<GameSave> {
   bool claimMission(Goal g) {
     if (!canClaimMission(g)) return false;
     _set(state.copyWith(missions: missions.claim(g.id), coins: state.coins + g.coins));
-    return true;
-  }
-
-  bool canClaimTier(GameEvent e, int tier) => !event.claimed.contains('${e.id}_$tier') && (event.counters[e.metric] ?? 0) >= e.tiers[tier].target;
-  bool claimTier(GameEvent e, int tier) {
-    if (!canClaimTier(e, tier)) return false;
-    _set(state.copyWith(event: event.claim('${e.id}_$tier'), coins: state.coins + e.tiers[tier].coins));
     return true;
   }
 }

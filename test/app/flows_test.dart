@@ -1,13 +1,19 @@
 import 'package:bubble_shooter/app/app_router.dart';
 import 'package:bubble_shooter/application/providers.dart';
+import 'package:bubble_shooter/application/shooter_notifier.dart';
 import 'package:bubble_shooter/data/models/game_save.dart';
 import 'package:bubble_shooter/features/gameplay/board_view.dart';
+import 'package:bubble_shooter/game_engine/models/level.dart';
+import 'package:bubble_shooter/game_engine/modes/shooter_state.dart';
 import 'package:bubble_shooter/shared/theme/theme.dart';
 import 'package:bubble_shooter/shared/widgets/components.dart';
 import 'package:flutter/widgets.dart';
+import 'package:bubble_shooter/game_engine/rules/mode_rules.dart';
+import 'package:bubble_shooter/game_engine/modes/shooter_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bubble_shooter/data/repositories/save_repository.dart';
 import 'package:bubble_shooter/features/gameplay/result_dialogs.dart';
+import '../engine/helpers.dart';
 import 'playthrough.dart';
 import 'screen_support.dart';
 
@@ -49,6 +55,131 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('home: the last button opens the map; weekly event and statistics are gone', (tester) async {
+    await launch(tester, const Size(393, 852), const GameSave(onboarded: true));
+    expect(find.text('Weekly Event'), findsNothing);
+    expect(find.text('Statistics'), findsNothing);
+    await tester.tap(find.text('Map'));
+    await settle(tester);
+    expect(find.text('World Map'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('achievements: claiming pays the shown coins once and moves on', (tester) async {
+    final c = await launch(tester, const Size(393, 852), richSave('en'));
+    c.read(routerProvider).go('/achievements');
+    await settle(tester);
+    expect(find.text('4,200 / 10,000'), findsOneWidget);
+    expect(find.text('1,840'), findsOneWidget);
+    final ready = find.text('Claim').evaluate().length;
+    await tester.tap(find.text('Claim').first);
+    await settle(tester);
+    expect(c.read(saveProvider).coins, 1860);
+    expect(find.text('1,860'), findsOneWidget);
+    expect(find.text('Claim').evaluate().length, ready - 1);
+    await shot(tester, 'achievements_claimed');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('home: the sign opens the map, rewards lead to missions', (tester) async {
+    final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true));
+    await tester.tap(find.bySemanticsLabel('World Map'));
+    await settle(tester);
+    expect(find.text('World Map'), findsOneWidget);
+    c.read(routerProvider).go('/home');
+    await settle(tester);
+    await tester.tap(find.bySemanticsLabel('Rewards'));
+    await settle(tester);
+    await tester.tap(find.text('Daily Missions'));
+    await settle(tester);
+    expect(find.text('New missions every day'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final (name, size, locale) in [('phone', const Size(393, 852), 'en'), ('small', const Size(320, 568), 'hi'), ('tablet', const Size(820, 1180), 'en')]) {
+    testWidgets('continue names the stored game and reopens it: $name', (tester) async {
+      final c = await launch(tester, size, richSave(locale)), n = c.read(saveProvider.notifier), t = c.read(stringsProvider), content = c.read(contentProvider);
+      final title = t('continue_game');
+      for (final (game, place) in [
+        (ShooterEngine.startLevel(content.level('world_02_level_007')!), '${t('world_candy_valley')} · 7'),
+        (ShooterEngine.startLevel(content.dailyLevel(n.today)), t('daily_challenge')),
+        (ShooterEngine.startArcade(1), '${t('arcade')} · ${t('stage')} 1'),
+        (ShooterEngine.startClassic(Difficulty.easy, 1), '${t('classic')} · ${t('difficulty_easy')}'),
+      ]) {
+        n.storeSession(ShooterEngine.shoot(game, 0)!.after);
+        await settle(tester);
+        expect(find.bySemanticsLabel('$title, $place'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await shot(tester, 'continue_${name}_${game.rules.mode.name}');
+        await tester.tap(find.text(title));
+        await settle(tester);
+        final sub = c.listen(shooterProvider, (_, _) {});
+        expect([sub.read()!.levelId, sub.read()!.rules.mode, sub.read()!.stats.shots], [game.levelId, game.rules.mode, 1]);
+        sub.close();
+        c.read(routerProvider).go('/home');
+        await settle(tester);
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('world map: an open island leads to its levels, a locked one does not', (tester) async {
+    final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true));
+    c.read(routerProvider).go('/worlds');
+    await settle(tester);
+    await shot(tester, 'flow_11_map');
+    await tester.tap(find.text('2. Candy Valley'));
+    await settle(tester);
+    expect(find.text('2. Candy Valley'), findsOneWidget);
+    await tester.tap(find.text('1. Bubble Garden'));
+    await settle(tester);
+    expect(find.text('0/150'), findsOneWidget);
+    expect(find.text('World Map'), findsNothing);
+    // The far end of the path.
+    c.read(routerProvider).go('/home');
+    await settle(tester);
+    c.read(routerProvider).go('/worlds');
+    await settle(tester);
+    for (var i = 1; i <= 4; i++) {
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, 760));
+      await settle(tester);
+      await shot(tester, 'flow_12_map_$i');
+    }
+    expect(find.text('16. Cosmic Adventure').hitTestable(), findsOneWidget);
+    expect(find.text('1. Bubble Garden'), findsNothing, reason: 'islands far from the screen are not built');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final (name, size, locale, theme) in [('phone', const Size(393, 852), 'en', AppThemeMode.light), ('small', const Size(320, 568), 'hi', AppThemeMode.dark), ('tablet', const Size(820, 1180), 'en', AppThemeMode.light)]) {
+    testWidgets('late worlds: map, level list, play and world popup in their own colours: $name', (tester) async {
+      final done = {for (var w = 1; w <= 98; w++) for (var n = 1; n <= 50; n++) 'world_${'$w'.padLeft(2, '0')}_level_${'$n'.padLeft(3, '0')}': LevelProgress(1 + n % 3, 1000)};
+      final c = await launch(tester, size, GameSave(onboarded: true, tutorialDone: true, settings: GameSettings(locale: locale, theme: theme), levels: done));
+      final worlds = c.read(contentProvider).worlds, t = c.read(stringsProvider), router = c.read(routerProvider);
+      await shot(tester, 'late_${name}_home');
+      expect(find.text(t('levels_count', {'n': '5,000'})), findsOneWidget);
+      router.go('/worlds');
+      await settle(tester);
+      await shot(tester, 'late_${name}_map');
+      expect(find.text('99. ${t('world_${worlds[98].key}')}').hitTestable(), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^\d+\. ')).evaluate().length, lessThan(12));
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, 3000));
+      await settle(tester);
+      expect(find.text('100. ${t('world_${worlds[99].key}')}').hitTestable(), findsOneWidget);
+      await shot(tester, 'late_${name}_top');
+      for (final w in [17, 29, 42, 58, 76, 99]) {
+        router.go('/worlds/$w');
+        await settle(tester);
+        expect(tester.takeException(), isNull);
+        await shot(tester, 'late_${name}_levels_$w');
+        router.go('/play?mode=level&id=${worlds[w - 1].levelId(1)}');
+        await settle(tester);
+        expect(c.read(shooterProvider)!.levelId, worlds[w - 1].levelId(1));
+        await shot(tester, 'late_${name}_play_$w');
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
   testWidgets('full campaign loop by touch: win, next level, relaunch', (tester) async {
     final store = MemorySaveStore();
     final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true), store: store);
@@ -57,6 +188,27 @@ void main() {
     final again = await launch(tester, const Size(393, 852), null, store: store);
     expect(again.read(saveProvider).levels.keys, ['world_01_level_001']);
     expect(find.textContaining('· 2'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('popping the last bubbles shows victory even when the objective is not met', (tester) async {
+    final c = await launch(tester, const Size(393, 852), const GameSave(onboarded: true, tutorialDone: true));
+    final level = c.read(contentProvider).worlds.first.levels.first;
+    final board = boardOf({(0, 5): 'r', (0, 6): 'r'});
+    final stuck = stateOf(board, objective: const LevelObjective(ObjectiveType.dropCount, target: 6));
+    c.read(saveProvider.notifier).storeSession(ShooterState(
+        rules: stuck.rules, board: board, queue: stuck.queue, initial: stuck.initial, objective: stuck.objective, levelId: level.id, shotsLeft: 20));
+    c.read(routerProvider).go('/play?mode=resume');
+    await settle(tester);
+    final sub = c.listen(shooterProvider, (_, _) {});
+    await fire(tester, 0);
+    expect(c.read(shooterProvider)!.board.clearableCount, 0);
+    expect(c.read(shooterProvider)!.progress!.isComplete, isFalse);
+    await tester.pump(const Duration(milliseconds: 700));
+    await settle(tester);
+    expect(find.byType(VictoryDialog), findsOneWidget);
+    expect(c.read(saveProvider).levels, contains(level.id));
+    sub.close();
     await tester.pumpWidget(const SizedBox());
   });
 

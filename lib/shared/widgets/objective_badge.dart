@@ -17,8 +17,26 @@ Widget _objectiveIcon(LevelObjective o, double size) => switch (o.type) {
           Bubble(o.special!, color: BubbleColor.blue, secondColor: o.special == BubbleType.twoColor ? BubbleColor.orange : null), size: size),
       ObjectiveType.freeObstacles => BubbleWidget(const Bubble(BubbleType.stone), size: size),
       ObjectiveType.dropCount => RotatedBox(quarterTurns: 1, child: GameIcon('next', size: size, color: Palette.teal)),
-      _ => GameIcon('classic', size: size, color: Palette.teal),
+      _ => _Cluster(size),
     };
+
+/// Three small bubbles: "clear the board" and similar goals.
+class _Cluster extends StatelessWidget {
+  const _Cluster(this.size);
+  final double size;
+  @override
+  Widget build(BuildContext context) {
+    final s = size * .52;
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(children: [
+        Positioned(left: 0, top: size * .04, child: BubbleWidget(const Bubble.normal(BubbleColor.cyan), size: s)),
+        Positioned(right: 0, top: size * .04, child: BubbleWidget(const Bubble.normal(BubbleColor.blue), size: s)),
+        Positioned(left: (size - s) / 2, bottom: 0, child: BubbleWidget(const Bubble.normal(BubbleColor.purple), size: s)),
+      ]),
+    );
+  }
+}
 
 /// Objective as a full line, for previews and results.
 class ObjectiveLine extends ConsumerWidget {
@@ -33,7 +51,7 @@ class ObjectiveLine extends ConsumerWidget {
       ]);
 }
 
-/// Compact in-game counter.
+/// Compact in-game counter; the HUD supplies the box around it.
 class ObjectiveBadge extends ConsumerWidget {
   const ObjectiveBadge(this.objective, this.progress, {super.key});
   final LevelObjective objective;
@@ -41,11 +59,8 @@ class ObjectiveBadge extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => Semantics(
         label: '${objectiveText(ref.watch(stringsProvider), objective, progress.target)}: ${progress.current}/${progress.target}', excludeSemantics: true,
-        child: Pill(
-          padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            _objectiveIcon(objective, 24), const SizedBox(width: 6), Text('${progress.current}/${progress.target}', style: Type.onDark),
-          ]),
-        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          _objectiveIcon(objective, 27), const SizedBox(height: 1), Text('${progress.current}/${progress.target}', style: Type.onDark.copyWith(height: 1.05)),
+        ]),
       );
 }

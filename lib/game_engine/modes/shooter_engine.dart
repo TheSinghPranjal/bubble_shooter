@@ -106,13 +106,12 @@ abstract final class ShooterEngine {
     );
     var rowAdded = false, stageCleared = false;
 
-    if (next.progress?.isComplete ?? result.board.clearableCount == 0) {
+    if (_isComplete(next)) {
       if (s.rules.endlessStages) {
         next = _nextStage(next);
         stageCleared = true;
       } else {
-        final bonus = next.shotsLeft != null ? next.shotsLeft! * scoring.shotLeft : scoring.stageClear * (1 + s.rules.difficulty.index);
-        next = next.copyWith(status: SessionStatus.won, score: next.score + bonus);
+        next = _win(next);
       }
     } else {
       final counts = s.rules.pressureShots != null || (s.rules.pressureMisses != null && !result.isSuccess);
@@ -138,6 +137,20 @@ abstract final class ShooterEngine {
               : next.queue.refreshed(next.board, s.rules.palette));
     }
     return ShotOutcome(before: s, after: next, result: result, score: score, rowAdded: rowAdded, stageCleared: stageCleared, bombReady: bombReady, fireballReady: fireReady);
+  }
+
+  /// An empty board always completes: with nothing left to hit, no other objective could progress.
+  static bool _isComplete(ShooterState s) => s.board.clearableCount == 0 || (s.progress?.isComplete ?? false);
+
+  static ShooterState _win(ShooterState s) {
+    final bonus = s.shotsLeft != null ? s.shotsLeft! * scoring.shotLeft : scoring.stageClear * (1 + s.rules.difficulty.index);
+    return s.copyWith(status: SessionStatus.won, score: s.score + bonus);
+  }
+
+  /// Finishes a stored game that is already complete. Older versions could save one still marked as playing.
+  static ShooterState settle(ShooterState s) {
+    final open = s.status == SessionStatus.playing || s.status == SessionStatus.outOfShots;
+    return open && !s.rules.endlessStages && _isComplete(s) ? _win(s) : s;
   }
 
   static bool _allowed(ShooterState s, BoosterType b) =>

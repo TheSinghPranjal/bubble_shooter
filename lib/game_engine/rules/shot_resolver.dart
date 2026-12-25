@@ -52,7 +52,7 @@ class ShotResult {
   /// Falling groups after support was lost.
   final List<List<({int index, Bubble bubble})>> detached;
 
-  /// Ice melted and locks opened: index to the bubble as it was before.
+  /// Ice melted and locks opened: index to the bubble as it was before. Includes those removed later in the same shot.
   final Map<int, Bubble> transformed;
   final BubbleBoard board;
 
@@ -125,8 +125,6 @@ abstract final class ShotResolver {
         remove(i, RemovalReason.exploded);
       }
     }
-    // Bubbles destroyed after changing are reported as removed only.
-    transformed.removeWhere((i, _) => cells[i] == null);
 
     final detached = [
       for (final g in FloatingBubbleDetector.groups(FloatingBubbleDetector.find(cells, parity), parity))

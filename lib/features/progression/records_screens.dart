@@ -4,7 +4,6 @@ import '../../application/providers.dart';
 import '../../game_engine/rules/mode_rules.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/widgets/components.dart';
-import '../gameplay/result_dialogs.dart';
 
 /// Row of choices where one is active.
 class Tabs<T> extends StatelessWidget {
@@ -74,33 +73,6 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                 ),
         ),
         Padding(padding: const EdgeInsets.all(12), child: Text(t('local_scores'), textAlign: TextAlign.center, style: Type.onDark.copyWith(fontSize: 14))),
-      ]),
-    );
-  }
-}
-
-class ProfileScreen extends ConsumerWidget {
-  const ProfileScreen({super.key});
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = ref.watch(stringsProvider), save = ref.watch(saveProvider), n = ref.read(saveProvider.notifier), levels = ref.watch(contentProvider).worlds.fold(0, (a, w) => a + w.levels.length);
-    return GameScaffold(
-      background: 'assets/images/backgrounds/background_achievements.webp', title: t('profile'),
-      child: ListView(padding: const EdgeInsets.all(16), children: [
-        GamePanel(child: Column(children: [
-          Image.asset(img('illustrations/pip_happy'), width: 120, excludeFromSemantics: true),
-          Text(t('campaign'), style: context.titleStyle),
-          const SizedBox(height: 6),
-          GameProgressBar(save.levels.length / levels, height: 18),
-          const SizedBox(height: 4),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [Text('${save.levels.length} / $levels', style: context.strongStyle), const SizedBox(width: 20), StarCount('${save.totalStars} / ${levels * 3}', style: context.strongStyle)]),
-        ])),
-        const SizedBox(height: 14),
-        GamePanel(child: Column(children: [
-          Text(t('statistics'), style: context.titleStyle),
-          for (final m in ['games', 'shots', 'popped', 'dropped', 'biggest_drop', 'best_combo', 'three_stars', 'fireballs', 'bomb_charges', 'rush_combo']) StatLine(t('stat_$m'), '${n.metric(m)}'),
-          for (final m in [GameMode.classic, GameMode.arcade, GameMode.colorRush]) StatLine('${t('best_score')} · ${t(m == GameMode.colorRush ? 'rush' : m.name)}', '${save.best(m.name)}'),
-        ])),
       ]),
     );
   }

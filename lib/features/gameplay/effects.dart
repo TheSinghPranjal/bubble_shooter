@@ -35,6 +35,7 @@ class PopEffect extends Effect {
     }
     final k = (t - .3) / .7, fade = (1 - k).clamp(0.0, 1.0);
     final color = bubble.color == null ? Palette.white : Palette.bubble(bubble.color!);
+    paintGlow(canvas, c, 1.6 + k * 1.2, color, fade * .6);
     canvas.drawCircle(c, 1.1 + k * .9, Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = .28 * fade
@@ -80,6 +81,7 @@ class BlastEffect extends Effect {
   @override
   void paint(Canvas canvas, BubbleSprites sprites) {
     final k = Curves.easeOut.transform(t.clamp(0, 1)), fade = 1 - k, c = Offset(x, y);
+    paintGlow(canvas, c, radius * (.6 + k), Palette.tangerine, fade * .9);
     canvas.drawCircle(c, radius * k, Paint()..color = Palette.gold.withValues(alpha: fade * .6));
     canvas.drawCircle(c, radius * k * .65, Paint()..color = Palette.white.withValues(alpha: fade * .8));
     canvas.drawCircle(c, radius * k, Paint()
@@ -106,7 +108,10 @@ class Spark extends Effect {
   final Color color;
   final double size;
   @override
-  void paint(Canvas canvas, BubbleSprites sprites) => canvas.drawCircle(Offset(x, y), size * (1 - t), Paint()..color = color.withValues(alpha: (1 - t) * .8));
+  void paint(Canvas canvas, BubbleSprites sprites) {
+    paintGlow(canvas, Offset(x, y), size * 2.6 * (1 - t), color, (1 - t) * .5);
+    canvas.drawCircle(Offset(x, y), size * (1 - t), Paint()..color = color.withValues(alpha: (1 - t) * .8));
+  }
 }
 
 class TextEffect extends Effect {

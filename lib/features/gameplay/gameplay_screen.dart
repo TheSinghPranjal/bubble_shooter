@@ -177,87 +177,156 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with WidgetsBin
     }
     if (animator == null || state == null) return const ColoredBox(color: Palette.ink);
     final level = state.levelId == null ? null : ref.read(contentProvider).level(state.levelId!);
-    final background = level != null && level.worldId > 0
-        ? ref.read(contentProvider).worlds[level.worldId - 1].background
-        : 'assets/images/backgrounds/background_${state.rules.mode == GameMode.arcade ? 'arcade' : 'classic'}.webp';
+    final world = level != null && level.worldId > 0 ? ref.read(contentProvider).worlds[level.worldId - 1] : null;
+    final background = world?.background ??
+        'assets/images/backgrounds/background_${state.rules.mode == GameMode.arcade ? 'arcade' : 'classic'}.webp';
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _pause();
       },
       child: Stack(fit: StackFit.expand, children: [
-        GameBackground(background),
-        SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              child: Column(children: [
-                ListenableBuilder(listenable: animator.hud, builder: (_, _) => _Hud(animator.shown, level, onPause: _pause)),
-                Expanded(
-                  child: Stack(fit: StackFit.expand, children: [
-                    BoardView(animator: animator, sprites: _sprites, settings: settings, predict: _predict, onShoot: _shoot, onSwap: _swap, label: t('board_label')),
-                    ListenableBuilder(listenable: animator.hud, builder: (_, _) => _ShotBadge(animator.queueState)),
-                    if (_tutorialShots >= 0) TutorialOverlay(step: _tutorialShots),
+        GameBackground(background, light: .3, recolor: world?.recolor),
+        Column(children: [
+          ListenableBuilder(listenable: animator.hud, builder: (_, _) => _Hud(animator.shown, level, onPause: _pause)),
+          Expanded(
+            child: SafeArea(
+              top: false,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Column(children: [
+                    const SizedBox(height: 6),
+                    Expanded(
+                      child: Stack(fit: StackFit.expand, children: [
+                        BoardView(animator: animator, sprites: _sprites, settings: settings, predict: _predict, onShoot: _shoot, onSwap: _swap, label: t('board_label')),
+                        ListenableBuilder(listenable: animator.hud, builder: (_, _) => _ShotBadge(animator.queueState)),
+                        if (_tutorialShots >= 0) TutorialOverlay(step: _tutorialShots),
+                      ]),
+                    ),
+                    ListenableBuilder(listenable: animator.hud, builder: (_, _) => _BoosterBar(state: animator.shown, armed: animator.armed, busy: animator.isBusy, onTap: _tapBooster)),
                   ]),
                 ),
-                ListenableBuilder(listenable: animator.hud, builder: (_, _) => _BoosterBar(state: animator.shown, armed: animator.armed, busy: animator.isBusy, onTap: _tapBooster)),
-              ]),
+              ),
             ),
           ),
-        ),
+        ]),
       ]),
     );
   }
 }
 
+/// Violet bar across the top: level, goal, stars and pause.
 class _Hud extends ConsumerWidget {
   const _Hud(this.s, this.level, {required this.onPause});
   final ShooterState s;
   final LevelDefinition? level;
   final VoidCallback onPause;
+
+  static Widget _box(Widget child, {double? width}) => Container(
+        width: width, height: 58, padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3), alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFF8A5BE0), width: 1.5),
+          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF43197F), Color(0xFF5A2AA6)]),
+        ),
+        child: FittedBox(fit: BoxFit.scaleDown, child: child),
+      );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = ref.watch(stringsProvider);
-    final label = switch (s.rules.mode) {
-      GameMode.daily => t('daily_challenge'),
-      GameMode.classic => '${t('classic')} · ${t('difficulty_${s.rules.difficulty.name}')}',
-      GameMode.arcade => '${t('stage')} ${s.stage}',
-      _ => t('level', {'n': level!.levelNumber}),
+    final t = ref.watch(stringsProvider), value = Type.onDark.copyWith(fontSize: 26, height: 1, color: Palette.gold, fontVariations: const [FontVariation('wght', 800)]);
+    final (String top, Widget bottom) = switch (s.rules.mode) {
+      GameMode.daily => (t('daily'), const GameIcon('calendar', size: 26, color: Palette.gold)),
+      GameMode.classic => (t('classic'), Text(t('difficulty_${s.rules.difficulty.name}'), style: value.copyWith(fontSize: 20))),
+      GameMode.arcade => (t('stage'), Text('${s.stage}', style: value)),
+      _ => (t('level', {'n': ''}).trim(), Text('${level!.levelNumber}', style: value)),
     };
     final targets = level?.starTargets, best = level == null ? ref.watch(saveProvider.select((x) => x.best(s.rules.mode.name))) : 0;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        SizedBox(
-          height: Metrics.topBar,
+    return Container(
+      padding: EdgeInsets.fromLTRB(10, MediaQuery.paddingOf(context).top + 4, 10, 8),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF9A68F2), Color(0xFF7A45DC)]),
+        border: Border(bottom: BorderSide(color: Color(0xFFD9C2FF), width: 3)),
+        boxShadow: [BoxShadow(color: Color(0x660A1E5A), offset: Offset(0, 4), blurRadius: 8)],
+      ),
+      child: Center(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 740),
           child: Row(children: [
-            GameIconButton('pause', label: t('pause'), onTap: onPause),
+            Semantics(
+              label: s.rules.mode == GameMode.campaign ? t('level', {'n': level!.levelNumber}) : null,
+              child: _box(width: 72, Column(mainAxisSize: MainAxisSize.min, children: [Text(top, style: Type.onDark.copyWith(height: 1.1)), bottom])),
+            ),
+            if (s.objective != null || s.pressureLimit != null) ...[
+              const SizedBox(width: 7),
+              _box(
+                width: s.objective != null ? 76 : 92,
+                s.objective != null
+                    ? ObjectiveBadge(s.objective!, s.progress!)
+                    : SizedBox(width: 84, child: Text(t('row_in', {'n': s.pressureLimit! - s.pressure}), textAlign: TextAlign.center, style: Type.onDark.copyWith(height: 1.15))),
+              ),
+            ],
             const SizedBox(width: 10),
             Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
-                child: Row(children: [
-                  Pill(child: Text(label, style: Type.onDark)),
-                  const SizedBox(width: 6),
-                  if (s.objective != null) ObjectiveBadge(s.objective!, s.progress!),
-                  if (s.pressureLimit != null) Pill(child: Text(t('row_in', {'n': s.pressureLimit! - s.pressure}), style: Type.onDark)),
-                ]),
-              ),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                if (targets != null)
+                  _StarBar(s.score, targets, won: s.status == SessionStatus.won)
+                else
+                  GameProgressBar(best == 0 ? (s.score > 0 ? 1 : 0) : s.score / best, color: const Color(0xFF2FC46A), height: 16),
+                const SizedBox(height: 2),
+                Semantics(label: '${t('score')} ${s.score}', excludeSemantics: true, child: Text('${s.score}', style: Type.onDark.copyWith(fontSize: 18, height: 1.1))),
+              ]),
             ),
-            const SizedBox(width: 8),
-            Semantics(label: '${t('score')} ${s.score}', excludeSemantics: true, child: Text('${s.score}', style: Type.display.copyWith(fontSize: 26))),
+            const SizedBox(width: 10),
+            GameIconButton('pause', round: true, label: t('pause'), color: const Color(0xFF1F6BFF), onTap: onPause),
           ]),
         ),
-        if (targets != null)
-          GameProgressBar(s.score / (targets.threeStars * 1.1), color: Palette.gold, height: 12, ticks: [targets.twoStars / (targets.threeStars * 1.1), 1 / 1.1])
-        else
-          GameProgressBar(best == 0 ? (s.score > 0 ? 1 : 0) : s.score / best, color: Palette.gold, height: 12),
-      ]),
+      ),
     );
   }
 }
 
-/// Shots left, beside the cannon in board coordinates.
+/// Score towards each star, with the stars above the bar. A star fills and glows once its score is reached.
+class _StarBar extends StatelessWidget {
+  const _StarBar(this.score, this.targets, {required this.won});
+  final int score;
+  final StarTargets targets;
+
+  /// A finished level always has its first star, as on the result screen.
+  final bool won;
+
+  /// Light grey, for stars still to be earned.
+  static const _unlit = ColorFilter.matrix([.2, .5, .1, 0, 50, .2, .5, .1, 0, 48, .2, .5, .1, 0, 60, 0, 0, 0, 1, 0]);
+  @override
+  Widget build(BuildContext context) {
+    final full = targets.threeStars * 1.12, star = Image.asset(img('ui/star_full'), excludeFromSemantics: true);
+    // Finishing the level earns the first star, whatever the score; without a target it marks the halfway point to the second.
+    final goals = [targets.oneStar > 0 ? targets.oneStar.toDouble() : targets.twoStars / 2, targets.twoStars.toDouble(), targets.threeStars.toDouble()];
+    bool lit(double g) => score >= g || (won && g == goals.first);
+    return SizedBox(
+      height: 34,
+      child: LayoutBuilder(
+        builder: (_, c) => Stack(clipBehavior: Clip.none, children: [
+          Positioned(left: 0, right: 0, bottom: 0, child: GameProgressBar(score / full, color: const Color(0xFF2FC46A), height: 16)),
+          for (final g in goals)
+            Positioned(
+              left: c.maxWidth * g / full - 12, top: 0, width: 24, height: 24,
+              child: AnimatedScale(
+                scale: lit(g) ? 1.2 : 1, duration: const Duration(milliseconds: 300), curve: Curves.easeOutBack,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [if (lit(g)) const BoxShadow(color: Color(0xCCFFE14D), blurRadius: 10)]),
+                  child: lit(g) ? star : ColorFiltered(colorFilter: _unlit, child: star),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Shots left on a wooden disc beside the cannon, in board coordinates.
 class _ShotBadge extends ConsumerWidget {
   const _ShotBadge(this.s);
   final ShooterState s;
@@ -269,20 +338,22 @@ class _ShotBadge extends ConsumerWidget {
       final v = BoardViewport(c.biggest);
       return Stack(children: [
         Positioned(
-          left: v.offset.dx + 13.8 * v.scale, top: v.offset.dy + 28.9 * v.scale, width: 5.2 * v.scale, height: 2.8 * v.scale,
+          left: v.offset.dx + 1.7 * v.scale, top: v.offset.dy + 27 * v.scale, width: 5.4 * v.scale, height: 5.4 * v.scale,
           child: IgnorePointer(
-            child: FittedBox(
-              child: Semantics(
-                label: '${t('shots')}: ${s.shotsLeft}', excludeSemantics: true,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                  decoration: BoxDecoration(color: low ? const Color(0xFFE8264F) : Palette.violet, borderRadius: BorderRadius.circular(16), border: Border.all(color: Palette.white, width: 2)),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text('${s.shotsLeft}', style: Type.onDark.copyWith(fontSize: 24, height: 1)),
-                    Text(t('shots'), style: Type.label.copyWith(color: Palette.white, height: 1.1)),
-                  ]),
+            child: Semantics(
+              label: '${t('shots')}: ${s.shotsLeft}', excludeSemantics: true,
+              child: Stack(fit: StackFit.expand, children: [
+                Image.asset(img('ui/shots_disc'), excludeFromSemantics: true, filterQuality: FilterQuality.medium),
+                Padding(
+                  padding: EdgeInsets.all(1.05 * v.scale),
+                  child: FittedBox(
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Text(t('shots'), style: Type.onDark.copyWith(fontSize: 15, height: 1.1)),
+                      Text('${s.shotsLeft}', style: Type.display.copyWith(fontSize: 30, height: 1, color: low ? const Color(0xFFFF8A8A) : Palette.gold)),
+                    ]),
+                  ),
                 ),
-              ),
+              ]),
             ),
           ),
         ),
@@ -305,54 +376,70 @@ class _BoosterBar extends ConsumerWidget {
         if (rules.shots != null || rules.chargedBoosters.contains(b)) b,
     ];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 6),
-      child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+      padding: const EdgeInsets.fromLTRB(8, 4, 8, 6),
+      child: LayoutBuilder(builder: (_, c) => Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
         for (final b in visible)
           BoosterButton(
-            type: b, count: rules.inventoryBoosters.contains(b) ? owned[b] ?? 0 : null,
+            type: b, width: (c.maxWidth / 4 - 14).clamp(60, 92), count: rules.inventoryBoosters.contains(b) ? owned[b] ?? 0 : null,
             allowed: rules.inventoryBoosters.contains(b) || rules.chargedBoosters.contains(b),
             charge: rules.chargedBoosters.contains(b) ? state.charge.of(b) : null, active: armed == b,
             onTap: ShooterEngine.canUse(state, b, owned[b] ?? 0) ? () => onTap(b) : null,
           ),
-      ]),
+      ])),
     );
   }
 }
 
 /// States: locked by the level, unavailable, ready, active; plus a charge ring.
 class BoosterButton extends ConsumerWidget {
-  const BoosterButton({super.key, required this.type, required this.onTap, this.count, this.charge, this.allowed = true, this.active = false, this.size = 58});
+  const BoosterButton({super.key, required this.type, required this.onTap, this.count, this.charge, this.allowed = true, this.active = false, this.size = 60, this.width});
   final BoosterType type;
   final VoidCallback? onTap;
   final int? count;
   final double? charge;
   final bool allowed, active;
   final double size;
+
+  /// Defaults to [size].
+  final double? width;
   static const _grey = ColorFilter.matrix([.3, .5, .1, 0, 0, .3, .5, .1, 0, 0, .3, .5, .1, 0, 0, 0, 0, 0, .75, 0]);
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final info = ref.watch(contentProvider).boosters[type]!, t = ref.watch(stringsProvider);
     Widget art = Image.asset(info.image, excludeFromSemantics: true);
-    if (onTap == null) art = ColorFiltered(colorFilter: _grey, child: art);
+    // Locked tiles keep their colour: the badge says enough.
+    if (onTap == null && allowed) art = ColorFiltered(colorFilter: _grey, child: art);
     return Pressable(
       onTap: onTap, label: '${t('booster_${type.name}')}${count == null ? '' : ' $count'}',
       builder: (_, down) => AnimatedScale(
         scale: down ? .92 : active ? 1.08 : 1, duration: const Duration(milliseconds: 90),
-        child: SizedBox.square(
-          dimension: size,
+        child: SizedBox(
+          width: width ?? size, height: size,
           child: Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
             ChargeRing(
-              charge ?? 0,
+              charge ?? 0, radius: size * .32,
               child: Container(
-                padding: EdgeInsets.all(size * .14),
                 decoration: BoxDecoration(
-                    shape: BoxShape.circle, color: active ? Palette.gold : const Color(0xCC2B1B5A),
-                    border: Border.all(color: active ? Palette.white : const Color(0x80FFFFFF), width: 2.5),
-                    boxShadow: [if (active || charge == 1) const BoxShadow(color: Palette.gold, blurRadius: 14)]),
-                child: art,
+                    borderRadius: BorderRadius.circular(size * .32),
+                    gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: active ? const [Color(0xFFFFE97A), Color(0xFFFFB01F)] : const [Color(0xFFB08CFA), Color(0xFF7440D6)]),
+                    border: Border.all(color: active ? Palette.white : const Color(0xFFDCCBFF), width: 2.5),
+                    boxShadow: [
+                      const BoxShadow(color: Color(0x73102A10), offset: Offset(0, 4), blurRadius: 6),
+                      if (active || charge == 1) const BoxShadow(color: Palette.gold, blurRadius: 14),
+                    ]),
+                child: CustomPaint(painter: GlossPainter(size * .32 - 2.5), child: Padding(padding: EdgeInsets.all(size * .07), child: art)),
               ),
             ),
-            if (!allowed) Positioned(right: -2, bottom: -2, child: Container(padding: const EdgeInsets.all(3), decoration: const BoxDecoration(color: Palette.ink, shape: BoxShape.circle), child: const GameIcon('lock', size: 16))),
+            if (!allowed) Positioned(
+                right: -5, bottom: -4,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle, border: Border.all(color: const Color(0xFF7D45E6), width: 1.5),
+                      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF6A2BD0), Color(0xFF3A108A)])),
+                  child: const GameIcon('lock', size: 15),
+                ),
+              ),
             if (allowed && count != null)
               Positioned(
                 right: -4, bottom: -2,
@@ -376,7 +463,7 @@ class TutorialOverlay extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => IgnorePointer(
         child: Align(
-          alignment: const Alignment(0, .42),
+          alignment: const Alignment(0, .2),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 36),

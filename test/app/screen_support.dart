@@ -59,6 +59,10 @@ Future<void> shot(WidgetTester tester, String name) async {
     for (final e in find.byType(Image).evaluate()) {
       await precacheImage((e.widget as Image).image, e);
     }
+    for (final e in find.byType(DecoratedBox).evaluate()) {
+      final d = (e.widget as DecoratedBox).decoration;
+      if (d is BoxDecoration && d.image != null) await precacheImage(d.image!.image, e);
+    }
   });
   await tester.pump(const Duration(milliseconds: 50));
   await tester.runAsync(() async {
@@ -68,7 +72,7 @@ Future<void> shot(WidgetTester tester, String name) async {
 }
 
 
-const _routes = ['/home', '/worlds', '/worlds/2', '/play?mode=level&id=world_02_level_007', '/classic', '/arcade', '/rush', '/rush/play', '/shop', '/daily', '/missions', '/achievements', '/leaderboard', '/profile', '/event', '/settings', '/play?mode=arcade', '/play?mode=level&id=daily_05'];
+const _routes = ['/home', '/worlds', '/worlds/2', '/play?mode=level&id=world_02_level_007', '/classic', '/arcade', '/rush', '/rush/play', '/shop', '/daily', '/missions', '/achievements', '/leaderboard', '/settings', '/play?mode=arcade', '/play?mode=level&id=daily_05'];
 
 /// Opens every route at one size and fails on any layout error.
 void screenTests(String device, Size size) {

@@ -15,6 +15,6 @@
 | ModeRules, GameMode | rules/mode_rules.dart |
 | ScoreBreakdown, StarResult | scoring/ |
 | GameSave, PlayerProfile, LevelProgress, BoosterInventory, GameSettings, LeaderboardEntry | lib/data/models/game_save.dart |
-| WorldDefinition, Achievement, DailyReward, Mission, GameEvent | lib/data/models/content.dart |
+| WorldDefinition, Achievement, DailyReward, Mission | lib/data/models/content.dart |
 
 All are immutable. Persistent and content models have `toJson`/`fromJson`; parsing rejects bad data.

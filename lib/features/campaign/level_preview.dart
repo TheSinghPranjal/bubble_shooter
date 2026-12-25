@@ -9,6 +9,7 @@ import '../../game_engine/modes/shooter_engine.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/widgets/components.dart';
 import '../../shared/widgets/objective_badge.dart';
+import '../../shared/widgets/popup.dart';
 import '../gameplay/gameplay_screen.dart';
 
 Future<void> showLevelPreview(BuildContext context, WidgetRef ref, LevelDefinition level) async {
@@ -64,7 +65,7 @@ class _LevelPreviewDialogState extends ConsumerState<LevelPreviewDialog> {
           ]),
         ],
         const SizedBox(height: 18),
-        GameButton(t('play'), icon: 'play', onTap: () => Navigator.of(context).pop(PlayRequest.level(l.id, arm: _arm))),
+        PopupButton(t('play'), icon: 'play', onTap: () => Navigator.of(context).pop(PlayRequest.level(l.id, arm: _arm))),
       ],
     );
   }

@@ -5,28 +5,38 @@ import '../../game_engine/models/bubble.dart';
 import '../theme/theme.dart';
 import 'game_images.dart';
 
-/// Draws bubbles from gradients; no bitmap per colour is needed.
+/// Draws bubbles with a lit-sphere shader, or gradients without one; no bitmap per colour is needed.
 abstract final class BubblePainter {
   static void paint(Canvas canvas, Offset c, double r, Bubble b, GameImages images, {bool marks = false}) {
+    final shader = images.bubbleShader;
+    void ball(_Material m, List<Color> colors) => shader == null ? sphere(canvas, c, r, colors) : _lit(canvas, c, r, shader, m, colors);
     switch (b.type) {
-      case BubbleType.stone: _image(canvas, c, r, images['obstacles/obstacle_stone']);
-      case BubbleType.glass: _image(canvas, c, r, images['obstacles/obstacle_glass']);
+      case BubbleType.stone: shader == null ? _image(canvas, c, r, images['obstacles/obstacle_stone']) : ball(_Material.stone, const [Color(0xFF9A93A8)]);
+      case BubbleType.glass: shader == null ? _image(canvas, c, r, images['obstacles/obstacle_glass']) : ball(_Material.glass, const [Color(0xFFBFE9FF)]);
       case BubbleType.bomb: _image(canvas, c, r, images['obstacles/obstacle_bomb']);
       case BubbleType.rainbow:
-        sphere(canvas, c, r, [for (final x in [BubbleColor.red, BubbleColor.orange, BubbleColor.yellow, BubbleColor.green, BubbleColor.blue, BubbleColor.purple]) Palette.bubble(x)]);
+        ball(_Material.rainbow, [for (final x in [BubbleColor.red, BubbleColor.orange, BubbleColor.yellow, BubbleColor.green, BubbleColor.blue, BubbleColor.purple]) Palette.bubble(x)]);
         _star(canvas, c, r * .42, Paint()..color = Palette.white);
       case BubbleType.twoColor:
-        sphere(canvas, c, r, [Palette.bubble(b.color!), Palette.bubble(b.secondColor!)]);
+        ball(_Material.twoColor, [Palette.bubble(b.color!), Palette.bubble(b.secondColor!)]);
         if (marks) {
           mark(canvas, c.translate(-r * .4, 0), r * .6, b.color!);
           mark(canvas, c.translate(r * .4, 0), r * .6, b.secondColor!);
         }
       case BubbleType.normal || BubbleType.locked || BubbleType.frozen:
-        sphere(canvas, c, r, [Palette.bubble(b.color!)]);
+        ball(b.type == BubbleType.frozen ? _Material.frozen : _Material.plain, [Palette.bubble(b.color!)]);
         if (marks) mark(canvas, c, r, b.color!);
         if (b.type == BubbleType.locked) _image(canvas, c, r, images['obstacles/obstacle_lock']);
-        if (b.type == BubbleType.frozen) _image(canvas, c, r * 1.04, images['obstacles/obstacle_ice']);
+        if (b.type == BubbleType.frozen && shader == null) _image(canvas, c, r * 1.04, images['obstacles/obstacle_ice']);
     }
+  }
+
+  static void _lit(Canvas canvas, Offset c, double r, ui.FragmentShader shader, _Material material, List<Color> colors) {
+    final a = colors.first, b = colors.last;
+    for (final (i, v) in [c.dx, c.dy, r, material.index.toDouble(), a.r, a.g, a.b, b.r, b.g, b.b].indexed) {
+      shader.setFloat(i, v);
+    }
+    canvas.drawCircle(c, r, Paint()..shader = shader);
   }
 
   static void _image(Canvas canvas, Offset c, double r, ui.Image i) => canvas.drawImageRect(
@@ -92,12 +102,43 @@ abstract final class BubblePainter {
   }
 }
 
+/// Order matches `uMaterial` in shaders/bubble.frag.
+enum _Material { plain, twoColor, rainbow, stone, glass, frozen }
+
+/// Emissive bloom: additive light spilling around something bright.
+void paintGlow(Canvas canvas, Offset c, double r, Color color, [double strength = .6]) {
+  final k = strength.clamp(0.0, 1.0);
+  if (k == 0 || r <= 0) return;
+  canvas.drawCircle(c, r, Paint()
+    ..blendMode = BlendMode.plus
+    ..shader = ui.Gradient.radial(c, r, [color.withValues(alpha: k), color.withValues(alpha: k * .32), color.withValues(alpha: 0)], const [0, .45, 1]));
+}
+
+/// Planar reflection: draws [scene] mirrored below [floorY], fading with depth.
+void paintReflection(Canvas canvas, double floorY, double width, double depth, VoidCallback scene, {double strength = .45}) {
+  final area = Rect.fromLTWH(0, floorY, width, depth);
+  canvas.save();
+  canvas.clipRect(area);
+  canvas.saveLayer(area, Paint());
+  canvas.save();
+  canvas.translate(0, floorY * 2);
+  canvas.scale(1, -1);
+  scene();
+  canvas.restore();
+  canvas.drawRect(area, Paint()
+    ..blendMode = BlendMode.dstIn
+    ..shader = ui.Gradient.linear(area.topLeft, area.bottomLeft, [Color.fromRGBO(0, 0, 0, strength), const Color(0x00000000)]));
+  canvas.restore();
+  canvas.restore();
+}
+
 /// Bubbles rasterised once per look and size, then blitted.
 class BubbleSprites {
   BubbleSprites(this.images, {required this.marks});
   final GameImages images;
   final bool marks;
   final Map<String, ui.Image> _cache = {};
+  ui.Image? _softDisc;
   int _px = 0;
 
   void setRadius(double physicalRadius) {
@@ -116,6 +157,31 @@ class BubbleSprites {
           ..color = Color.fromRGBO(255, 255, 255, opacity.clamp(0, 1)));
   }
 
+  /// Soft directional shadows, cast down and to the right by the light in the bubble shader.
+  void drawShadows(Canvas canvas, List<Offset> centers, double r) => _discs(canvas, [for (final c in centers) c + Offset(r * .3, r * .46)], r * 1.32, const Color(0x8C0B0424));
+
+  /// Ambient occlusion where neighbouring bubbles touch.
+  void drawContacts(Canvas canvas, List<Offset> points, double r) => _discs(canvas, points, r * .34, const Color(0x59140A3A));
+
+  void _discs(Canvas canvas, List<Offset> centers, double r, Color color) {
+    if (centers.isEmpty) return;
+    final disc = _softDisc ??= _renderDisc();
+    const half = _discSize / 2;
+    canvas.drawAtlas(disc, [for (final c in centers) RSTransform.fromComponents(rotation: 0, scale: r / half, anchorX: half, anchorY: half, translateX: c.dx, translateY: c.dy)],
+        List.filled(centers.length, const Rect.fromLTWH(0, 0, _discSize, _discSize)), List.filled(centers.length, color), BlendMode.modulate, null, Paint()..filterQuality = FilterQuality.medium);
+  }
+
+  static const _discSize = 64.0;
+  static ui.Image _renderDisc() {
+    const c = Offset(_discSize / 2, _discSize / 2);
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawCircle(c, _discSize / 2, Paint()..shader = ui.Gradient.radial(c, _discSize / 2, const [Color(0xFFFFFFFF), Color(0xD9FFFFFF), Color(0x59FFFFFF), Color(0x00FFFFFF)], const [0, .45, .75, 1]));
+    final picture = recorder.endRecording();
+    final image = picture.toImageSync(_discSize.toInt(), _discSize.toInt());
+    picture.dispose();
+    return image;
+  }
+
   ui.Image _render(Bubble b) {
     final recorder = ui.PictureRecorder();
     final half = _px * 1.08;
@@ -131,5 +197,7 @@ class BubbleSprites {
       i.dispose();
     }
     _cache.clear();
+    _softDisc?.dispose();
+    _softDisc = null;
   }
 }

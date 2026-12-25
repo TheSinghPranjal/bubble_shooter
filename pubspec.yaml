@@ -77,9 +77,12 @@ flutter:
     - assets/data/boosters/
     - assets/data/achievements/
     - assets/data/rewards/
-    - assets/data/events/
     - assets/data/l10n/
     - assets/fonts/Baloo2-OFL.txt
+
+  shaders:
+    - shaders/bubble.frag
+    - shaders/caustics.frag
 
   fonts:
     - family: Baloo2

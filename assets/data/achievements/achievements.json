@@ -44,6 +44,18 @@
    "coins": 5000
   },
   {
+   "id": "levels_2000",
+   "metric": "levels",
+   "target": 2000,
+   "coins": 8000
+  },
+  {
+   "id": "levels_5000",
+   "metric": "levels",
+   "target": 5000,
+   "coins": 20000
+  },
+  {
    "id": "three_stars_1",
    "metric": "three_stars",
    "target": 1,
@@ -54,6 +66,12 @@
    "metric": "three_stars",
    "target": 50,
    "coins": 300
+  },
+  {
+   "id": "three_stars_500",
+   "metric": "three_stars",
+   "target": 500,
+   "coins": 2000
   },
   {
    "id": "big_drop_10",
@@ -108,6 +126,18 @@
    "metric": "worlds",
    "target": 16,
    "coins": 1500
+  },
+  {
+   "id": "worlds_50",
+   "metric": "worlds",
+   "target": 50,
+   "coins": 4000
+  },
+  {
+   "id": "worlds_100",
+   "metric": "worlds",
+   "target": 100,
+   "coins": 10000
   },
   {
    "id": "rush_combo_20",

@@ -10,9 +10,9 @@ import '../../game_engine/models/bubble.dart';
 import '../../shared/painters/bubble_painter.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/widgets/components.dart';
+import '../../shared/widgets/popup.dart';
 import '../gameplay/effects.dart';
 import '../gameplay/pause_dialog.dart';
-import '../gameplay/result_dialogs.dart';
 
 class ColorRushScreen extends ConsumerStatefulWidget {
   const ColorRushScreen({super.key});
@@ -123,21 +123,22 @@ class _ColorRushScreenState extends ConsumerState<ColorRushScreen> with SingleTi
     await Future<void>.delayed(const Duration(milliseconds: 700));
     if (!mounted) return;
     _paused = true;
-    final again = await showGameDialog<bool>(context, dismissible: false, builder: (c) => DialogPanel(title: t('game_over'), children: [
-          Center(child: Image.asset(img(result.isNewBest ? 'illustrations/pip_cheer' : 'illustrations/pip_happy'), width: 100, excludeFromSemantics: true)),
-          Text('${e.score}', textAlign: TextAlign.center, style: c.titleStyle.copyWith(fontSize: 38, color: c.colors.accent)),
-          if (result.isNewBest) Text(t('new_best'), textAlign: TextAlign.center, style: c.strongStyle.copyWith(color: c.colors.best)),
-          StatLine(t('best_score'), '${result.best}'),
-          StatLine(t('best_combo'), '${e.bestCombo}'),
-          StatLine(t('popped'), '${e.correct}'),
-          StatLine(t('accuracy'), '${e.correct == 0 ? 0 : (100 * e.correct / (e.correct + e.wrong + e.hazardsHit)).round()}%'),
-          StatLine(t('missed'), '${e.missed}'),
-          const SizedBox(height: 6),
-          Center(child: CoinAmount(result.coins, prefix: '+', style: c.titleStyle.copyWith(color: c.colors.coin))),
-          const SizedBox(height: 12),
-          GameButton(t('play_again'), icon: 'restart', onTap: () => Navigator.of(c).pop(true)),
+    final again = await showGameDialog<bool>(context, dismissible: false, builder: (c) => DialogPanel(title: t('game_over'), mascot: result.isNewBest ? 'pip_cheer' : 'pip_happy', children: [
+          ScorePlaque(e.score, isBest: result.isNewBest),
+          const SizedBox(height: 10),
+          StatTable([
+            ('ui/dock_event', t('best_score'), '${result.best}'),
+            ('ui/mode_rush', t('best_combo'), '${e.bestCombo}'),
+            ('ui/stat_popped', t('popped'), '${e.correct}'),
+            ('ui/stat_target', t('accuracy'), '${e.correct == 0 ? 0 : (100 * e.correct / (e.correct + e.wrong + e.hazardsHit)).round()}%'),
+            ('ui/stat_missed', t('missed'), '${e.missed}'),
+          ]),
           const SizedBox(height: 8),
-          GameButton(t('home'), icon: 'home', color: Palette.violet, onTap: () => Navigator.of(c).pop(false)),
+          CoinPrize(result.coins),
+          const SizedBox(height: 8),
+          PopupButton(t('play_again'), icon: 'restart', onTap: () => Navigator.of(c).pop(true)),
+          const SizedBox(height: 6),
+          PopupButton(t('home'), icon: 'home', tone: PopupTone.blue, onTap: () => Navigator.of(c).pop(false)),
         ]));
     if (!mounted) return;
     if (again != true) return context.go('/home');
@@ -238,6 +239,13 @@ class _RushPainter extends CustomPainter {
     // Danger zone with warning stripes.
     final y = e.dangerY;
     canvas.drawRect(Rect.fromLTRB(0, y, 22, height), Paint()..color = const Color(0x8022105C));
+    final balls = [for (final i in e.items) if (!i.isHazard) (Offset(i.x, i.y), i.color!)];
+    // The zone is polished: bubbles meet their mirror image as they come down.
+    paintReflection(canvas, y, 22, height - y, () {
+      for (final (c, color) in balls) {
+        if (c.dy < y + 2 && y - c.dy < height - y + 2) sprites.draw(canvas, c, ColorRushEngine.itemRadius, Bubble.normal(color));
+      }
+    });
     canvas.save();
     canvas.clipRect(Rect.fromLTWH(0, y - .3, 22, .6));
     canvas.drawRect(Rect.fromLTWH(0, y - .3, 22, .6), Paint()..color = Palette.gold);
@@ -247,6 +255,7 @@ class _RushPainter extends CustomPainter {
     canvas.restore();
     final spike = sprites.images['color_rush/rush_spike'], hq = Paint()..filterQuality = FilterQuality.medium;
     const r = ColorRushEngine.itemRadius;
+    sprites.drawShadows(canvas, [for (final (c, _) in balls) c], r);
     for (final i in e.items) {
       final c = Offset(i.x, i.y);
       if (i.isHazard) {
@@ -260,9 +269,10 @@ class _RushPainter extends CustomPainter {
       }
     }
     // Cannon shows the colour to tap.
-    final base = sprites.images['ui/cannon_base'], barrel = sprites.images['ui/cannon_barrel'];
+    final base = sprites.images['color_rush/rush_base'], barrel = sprites.images['color_rush/rush_barrel'];
     canvas.drawImageRect(barrel, Rect.fromLTWH(0, 0, barrel.width.toDouble(), barrel.height.toDouble()), Rect.fromLTWH(8.8, height - 5.3, 4.4, 5.3), hq);
     canvas.drawImageRect(base, Rect.fromLTWH(0, 0, base.width.toDouble(), base.height.toDouble()), Rect.fromLTWH(7.3, height - 2.6, 7.4, 4), hq);
+    paintGlow(canvas, Offset(11, height - 3.4), 3.8, Palette.bubble(e.target), .7);
     canvas.drawCircle(Offset(11, height - 3.4), 2.05, Paint()..color = Palette.white);
     sprites.draw(canvas, Offset(11, height - 3.4), 1.8, Bubble.normal(e.target));
     for (final x in _s._effects) {

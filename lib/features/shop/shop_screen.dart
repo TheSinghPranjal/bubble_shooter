@@ -43,7 +43,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
               : [
                   GamePanel(child: Row(children: [Image.asset(img('rewards/chest'), width: 72, excludeFromSemantics: true), const SizedBox(width: 12), Expanded(child: Text(t('earn_coins'), style: context.bodyStyle))])),
                   const SizedBox(height: 14),
-                  for (final (icon, key, route) in const [('daily', 'daily_rewards', '/daily'), ('missions', 'missions', '/missions'), ('event', 'event', '/event'), ('achievements', 'achievements', '/achievements')])
+                  for (final (icon, key, route) in const [('daily', 'daily_rewards', '/daily'), ('missions', 'missions', '/missions'), ('achievements', 'achievements', '/achievements')])
                     Padding(padding: const EdgeInsets.only(bottom: 8), child: GameButton(t(key), icon: icon, color: Palette.violet, onTap: () => context.push(route))),
                 ]),
         ),

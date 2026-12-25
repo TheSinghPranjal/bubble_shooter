@@ -15,7 +15,7 @@ Hard rules, enforced by `test/architecture_test.dart`:
 | Layer | Folder | Responsibility |
 |---|---|---|
 | Engine | `lib/game_engine` | board, physics, matching, scoring, boosters, objectives, modes, level solver |
-| Content | `assets/data` | levels, worlds, achievements, rewards, missions, events, strings |
+| Content | `assets/data` | levels, worlds, achievements, rewards, missions, strings |
 | Data | `lib/data` | save model, repository, content loading |
 | Application | `lib/application` | providers and notifiers |
 | Core | `lib/core` | config, audio, haptics, localisation, monetisation interface |

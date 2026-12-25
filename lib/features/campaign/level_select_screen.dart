@@ -16,7 +16,7 @@ class LevelSelectScreen extends ConsumerStatefulWidget {
 }
 
 class _LevelSelectScreenState extends ConsumerState<LevelSelectScreen> {
-  static const _side = 20.0, _top = 14.0, _gap = 14.0, _tile = 104.0, _aspect = .9;
+  static const _side = 22.0, _top = 18.0, _gap = 12.0, _tile = 90.0, _aspect = .95;
   ScrollController? _scroll;
 
   @override
@@ -39,7 +39,7 @@ class _LevelSelectScreenState extends ConsumerState<LevelSelectScreen> {
     final t = ref.watch(stringsProvider), save = ref.watch(saveProvider), n = ref.read(saveProvider.notifier);
     final w = ref.watch(contentProvider).worlds[worldId - 1], accent = Color(w.accent), current = n.currentLevel.id;
     return GameScaffold(
-      background: w.background, title: t('world_${w.key}'), onBack: () => context.canPop() ? context.pop() : context.go('/worlds'),
+      background: w.background, recolor: w.recolor, wooden: true, title: t('world_${w.key}'), onBack: () => context.canPop() ? context.pop() : context.go('/worlds'),
       trailing: Pill(child: StarCount('${save.starsIn(worldId)}/${AppConfig.levelsPerWorld * 3}')),
       child: LayoutBuilder(builder: (_, c) => GridView.builder(
         controller: _controller(c, w.levels.indexWhere((l) => l.id == current)),
@@ -51,22 +51,58 @@ class _LevelSelectScreenState extends ConsumerState<LevelSelectScreen> {
           return Pressable(
             onTap: open ? () => showLevelPreview(context, ref, l) : null, label: '${t('level', {'n': l.levelNumber})}${open ? '' : ', ${t('locked')}'}',
             builder: (_, down) => ExcludeSemantics(
-              child: AnimatedScale(
-                scale: down ? .94 : 1, duration: const Duration(milliseconds: 80),
-                child: Container(
-                  decoration: BoxDecoration(
-                      color: open ? context.colors.surface : context.colors.locked, borderRadius: BorderRadius.circular(20), border: Border.all(color: isCurrent ? Palette.gold : open ? accent : Palette.grey, width: isCurrent ? 5 : 3.5),
-                      boxShadow: [BoxShadow(color: isCurrent ? Palette.gold : Palette.darker(accent), offset: Offset(0, isCurrent ? 0 : 5), blurRadius: isCurrent ? 14 : 0)]),
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    if (open) Text('${l.levelNumber}', style: context.titleStyle.copyWith(fontSize: 30, color: context.colors.onSurface(accent))) else const GameIcon('lock', size: 34),
-                    if (open) StarRow(p?.stars ?? 0, size: 20),
-                  ]),
-                ),
-              ),
+              child: _LevelTile(number: l.levelNumber, stars: p?.stars ?? 0, accent: accent, open: open, current: isCurrent, down: down),
             ),
           );
         },
       )),
     );
+  }
+}
+
+/// Raised card with a leaf on its corner: cream when open, gold and glowing when next, slate when locked.
+class _LevelTile extends StatelessWidget {
+  const _LevelTile({required this.number, required this.stars, required this.accent, required this.open, required this.current, required this.down});
+  final int number, stars;
+  final Color accent;
+  final bool open, current, down;
+  @override
+  Widget build(BuildContext context) {
+    final dark = context.colors.backdrop != null, surface = context.colors.surface;
+    final frame = current ? const Color(0xFFFFC21F) : open ? accent : const Color(0xFF7D79B0);
+    final face = current
+        ? const [Color(0xFFFFF3A0), Color(0xFFFFD23C)]
+        : open
+            ? [dark ? surface : const Color(0xFFFFFFF2), dark ? surface : const Color(0xFFFFF4CC)]
+            : const [Color(0xFF7D79AC), Color(0xFF615D92)];
+    final tile = Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
+      Container(
+        margin: EdgeInsets.only(top: down ? 3 : 0, bottom: down ? 2 : 5), padding: EdgeInsets.all(open ? 4.5 : 2.5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(frame, Palette.white, .35)!, frame]),
+          boxShadow: [
+            if (current) const BoxShadow(color: Color(0xE6FFF06A), blurRadius: 16, spreadRadius: 3) else const BoxShadow(color: Color(0x59101E4A), offset: Offset(0, 9), blurRadius: 8),
+            BoxShadow(color: current ? const Color(0xFFE08A00) : Palette.darker(frame, open ? .4 : .6), offset: Offset(0, down ? 2 : 5)),
+          ],
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(open ? 17.5 : 19.5), gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: face)),
+          child: Center(
+            child: open
+                ? FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Text('$number', style: context.titleStyle.copyWith(fontSize: 31, height: 1.05, color: dark && !current ? context.colors.text : const Color(0xFF131E5E))),
+                      StarRow(stars, size: 19),
+                    ]),
+                  )
+                : const GameIcon('lock', size: 38, color: Color(0xFFE4E3FB)),
+          ),
+        ),
+      ),
+      Positioned(right: -4, top: -4, width: 23, height: 23, child: Image.asset(img('ui/tile_leaf'), excludeFromSemantics: true, filterQuality: FilterQuality.medium)),
+    ]);
+    return AnimatedScale(scale: down ? .95 : 1, duration: const Duration(milliseconds: 80), child: current ? Bobbing(distance: 3, child: tile) : tile);
   }
 }

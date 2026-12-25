@@ -6,9 +6,11 @@ import '../../application/shooter_notifier.dart';
 import '../../core/audio/audio_service.dart';
 import '../../game_engine/boosters/booster.dart';
 import '../../game_engine/modes/shooter_state.dart';
+import '../../game_engine/rules/mode_rules.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/widgets/components.dart';
 import '../../shared/widgets/objective_badge.dart';
+import '../../shared/widgets/popup.dart';
 
 enum ResultChoice { next, retry, leave, resume }
 
@@ -31,16 +33,6 @@ Future<ResultChoice?> showShooterResult(BuildContext context, WidgetRef ref, Sho
   return choice;
 }
 
-class StatLine extends StatelessWidget {
-  const StatLine(this.label, this.value, {super.key});
-  final String label, value;
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
-        child: Row(children: [Expanded(child: Text(label, style: context.bodyStyle)), Text(value, style: context.strongStyle)]),
-      );
-}
-
 class VictoryDialog extends ConsumerWidget {
   const VictoryDialog(this.s, this.r, {super.key});
   final ShooterState s;
@@ -49,33 +41,41 @@ class VictoryDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(stringsProvider), content = ref.watch(contentProvider), hasNext = content.next(content.level(s.levelId!)!) != null;
     void close(ResultChoice c) => Navigator.of(context).pop(c);
-    return Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
-      Padding(
-        padding: const EdgeInsets.only(top: 102),
-        child: DialogPanel(title: t('victory'), children: [
-          Center(child: RevealingStars(r.stars)),
-          const SizedBox(height: 6),
-          Text('${s.score}', textAlign: TextAlign.center, style: context.titleStyle.copyWith(fontSize: 38, color: context.colors.accent)),
-          if (r.isNewBest) Text(t('new_best'), textAlign: TextAlign.center, style: context.strongStyle.copyWith(color: context.colors.best)),
-          const SizedBox(height: 6),
-          StatLine(t('best_score'), '${r.best}'),
-          StatLine(t('shots_left'), '${s.shotsLeft}'),
-          StatLine(t('popped'), '${s.stats.popped}'),
-          StatLine(t('dropped'), '${s.stats.dropped}'),
-          const SizedBox(height: 8),
-          Center(child: CoinAmount(r.coins, prefix: '+', style: context.titleStyle.copyWith(color: context.colors.coin))),
-          const SizedBox(height: 14),
-          if (hasNext) ...[GameButton(t('next_level'), icon: 'next', onTap: () => close(ResultChoice.next)), const SizedBox(height: 8)],
-          Row(children: [
-            Expanded(child: GameButton(t('replay'), color: Palette.violet, onTap: () => close(ResultChoice.retry))),
-            const SizedBox(width: 10),
-            Expanded(child: GameButton(t(s.rules.mode.name == 'daily' ? 'home' : 'map'), color: Palette.teal, onTap: () => close(ResultChoice.leave))),
-          ]),
+    return Stack(clipBehavior: Clip.none, children: [
+      DialogPanel(title: t('victory'), mascot: 'pip_cheer', children: [
+        Center(child: RevealingStars(r.stars)),
+        ScorePlaque(s.score, isBest: r.isNewBest),
+        const SizedBox(height: 10),
+        StatTable([
+          ('ui/dock_event', t('best_score'), '${r.best}'),
+          ('ui/stat_target', t('shots_left'), '${s.shotsLeft}'),
+          ('ui/stat_popped', t('popped'), '${s.stats.popped}'),
+          ('ui/stat_dropped', t('dropped'), '${s.stats.dropped}'),
         ]),
-      ),
-      Image.asset(img('illustrations/pip_cheer'), width: 116, excludeFromSemantics: true),
+        const SizedBox(height: 8),
+        CoinPrize(r.coins),
+        const SizedBox(height: 8),
+        if (hasNext) ...[PopupButton(t('next_level'), icon: 'next', onTap: () => close(ResultChoice.next)), const SizedBox(height: 6)],
+        Row(children: [
+          Expanded(child: PopupButton(t('replay'), icon: 'restart', tone: PopupTone.violet, onTap: () => close(ResultChoice.retry))),
+          const SizedBox(width: 10),
+          Expanded(child: _LeaveButton(s, onTap: () => close(ResultChoice.leave))),
+        ]),
+      ]),
       const Positioned.fill(child: IgnorePointer(child: Confetti())),
     ]);
+  }
+}
+
+/// Back to the map, or home after the daily challenge.
+class _LeaveButton extends ConsumerWidget {
+  const _LeaveButton(this.s, {required this.onTap});
+  final ShooterState s;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(stringsProvider), daily = s.rules.mode == GameMode.daily;
+    return PopupButton(t(daily ? 'home' : 'map'), icon: daily ? 'home' : null, art: daily ? null : 'ui/popup_map', tone: PopupTone.blue, onTap: onTap);
   }
 }
 
@@ -88,33 +88,27 @@ class FailedDialog extends ConsumerWidget {
     final owned = ref.watch(inventoryProvider)[BoosterType.extraShots] ?? 0, p = s.progress!;
     final canContinue = s.status == SessionStatus.outOfShots;
     void close(ResultChoice c) => Navigator.of(context).pop(c);
-    return Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
-      Padding(
-        padding: const EdgeInsets.only(top: 102),
-        child: DialogPanel(title: t(canContinue ? 'out_of_shots' : 'overflow'), children: [
-          ObjectiveLine(s.objective!, p.target),
-          const SizedBox(height: 8),
-          GameProgressBar(p.fraction, height: 20),
-          const SizedBox(height: 4),
-          Text('${p.current} / ${p.target}', textAlign: TextAlign.center, style: context.strongStyle),
-          StatLine(t('shots_left'), '${s.shotsLeft}'),
-          StatLine(t('score'), '${s.score}'),
-          const SizedBox(height: 12),
-          if (canContinue) ...[
-            // Extra shots are only ever spent by tapping here.
-            if (game.canUse(BoosterType.extraShots))
-              GameButton('${t('use_extra_shots')} ($owned)', color: Palette.teal, onTap: () => game.useExtraShots() ? close(ResultChoice.resume) : null)
-            else
-              GameButton(t('buy_extra_shots'), color: Palette.teal, trailing: CoinAmount(price, style: Type.onDark.copyWith(fontSize: 19)),
-                  onTap: ref.watch(coinsProvider) >= price ? () => game.buyExtraShots() ? close(ResultChoice.resume) : null : null),
-            const SizedBox(height: 8),
-          ],
-          GameButton(t('try_again'), icon: 'restart', onTap: () => close(ResultChoice.retry)),
-          const SizedBox(height: 8),
-          GameButton(t(s.rules.mode.name == 'daily' ? 'home' : 'map'), icon: 'map', color: Palette.violet, onTap: () => close(ResultChoice.leave)),
-        ]),
-      ),
-      Image.asset(img('illustrations/pip_sad'), width: 116, excludeFromSemantics: true),
+    return DialogPanel(title: t(canContinue ? 'out_of_shots' : 'overflow'), mascot: 'pip_sad', children: [
+      ObjectiveLine(s.objective!, p.target),
+      const SizedBox(height: 8),
+      GameProgressBar(p.fraction, height: 20, color: const Color(0xFF2FC46A)),
+      const SizedBox(height: 4),
+      Text('${p.current} / ${p.target}', textAlign: TextAlign.center, style: context.strongStyle),
+      const SizedBox(height: 8),
+      StatTable([('ui/stat_target', t('shots_left'), '${s.shotsLeft}'), ('ui/star_full', t('score'), '${s.score}')]),
+      const SizedBox(height: 14),
+      if (canContinue) ...[
+        // Extra shots are only ever spent by tapping here.
+        if (game.canUse(BoosterType.extraShots))
+          PopupButton('${t('use_extra_shots')} ($owned)', tone: PopupTone.orange, onTap: () => game.useExtraShots() ? close(ResultChoice.resume) : null)
+        else
+          PopupButton(t('buy_extra_shots'), tone: PopupTone.orange, trailing: CoinAmount(price, style: Type.onDark.copyWith(fontSize: 21)),
+              onTap: ref.watch(coinsProvider) >= price ? () => game.buyExtraShots() ? close(ResultChoice.resume) : null : null),
+        const SizedBox(height: 6),
+      ],
+      PopupButton(t('try_again'), icon: 'restart', onTap: () => close(ResultChoice.retry)),
+      const SizedBox(height: 6),
+      _LeaveButton(s, onTap: () => close(ResultChoice.leave)),
     ]);
   }
 }
@@ -126,22 +120,23 @@ class ArcadeResultDialog extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(stringsProvider), won = s.status == SessionStatus.won;
-    return DialogPanel(title: t(won ? 'board_cleared' : 'game_over'), children: [
-      Center(child: Image.asset(img(won || r.isNewBest ? 'illustrations/pip_cheer' : 'illustrations/pip_happy'), width: 110, excludeFromSemantics: true)),
-      Text('${s.score}', textAlign: TextAlign.center, style: context.titleStyle.copyWith(fontSize: 38, color: context.colors.accent)),
-      if (r.isNewBest) Text(t('new_best'), textAlign: TextAlign.center, style: context.strongStyle.copyWith(color: context.colors.best)),
-      StatLine(t('best_score'), '${r.best}'),
-      if (s.rules.endlessStages) StatLine(t('stage'), '${s.stage}'),
-      StatLine(t('best_streak'), '${s.stats.bestCombo}'),
-      StatLine(t('popped'), '${s.stats.popped}'),
-      StatLine(t('dropped'), '${s.stats.dropped}'),
-      StatLine(t('bubbles_left'), '${s.board.count()}'),
-      const SizedBox(height: 6),
-      Center(child: CoinAmount(r.coins, prefix: '+', style: context.titleStyle.copyWith(color: context.colors.coin))),
-      const SizedBox(height: 12),
-      GameButton(t('play_again'), icon: 'restart', onTap: () => Navigator.of(context).pop(ResultChoice.retry)),
+    return DialogPanel(title: t(won ? 'board_cleared' : 'game_over'), mascot: won || r.isNewBest ? 'pip_cheer' : 'pip_happy', children: [
+      ScorePlaque(s.score, isBest: r.isNewBest),
+      const SizedBox(height: 10),
+      StatTable([
+        ('ui/dock_event', t('best_score'), '${r.best}'),
+        if (s.rules.endlessStages) ('ui/dock_stats', t('stage'), '${s.stage}'),
+        ('ui/mode_rush', t('best_streak'), '${s.stats.bestCombo}'),
+        ('ui/stat_popped', t('popped'), '${s.stats.popped}'),
+        ('ui/stat_dropped', t('dropped'), '${s.stats.dropped}'),
+        ('ui/stat_target', t('bubbles_left'), '${s.board.count()}'),
+      ]),
       const SizedBox(height: 8),
-      GameButton(t('home'), icon: 'home', color: Palette.violet, onTap: () => Navigator.of(context).pop(ResultChoice.leave)),
+      CoinPrize(r.coins),
+      const SizedBox(height: 8),
+      PopupButton(t('play_again'), icon: 'restart', onTap: () => Navigator.of(context).pop(ResultChoice.retry)),
+      const SizedBox(height: 6),
+      PopupButton(t('home'), icon: 'home', tone: PopupTone.blue, onTap: () => Navigator.of(context).pop(ResultChoice.leave)),
     ]);
   }
 }
@@ -152,12 +147,12 @@ class WorldCompleteDialog extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(stringsProvider), w = ref.watch(contentProvider).worlds[unlocked - 1];
-    return DialogPanel(title: t('world_complete'), children: [
-      Center(child: ClipOval(child: Image.asset(w.medallion, width: 170, excludeFromSemantics: true))),
+    return DialogPanel(title: t('world_complete'), mascot: 'pip_cheer', children: [
+      Center(child: ClipOval(child: SizedBox.square(dimension: 170, child: WorldArt(w.medallion, recolor: w.recolor)))),
       const SizedBox(height: 10),
       Text(t('world_unlocked', {'world': t('world_${w.key}')}), textAlign: TextAlign.center, style: context.strongStyle.copyWith(fontSize: 18)),
       const SizedBox(height: 14),
-      GameButton(t('continue'), onTap: () => Navigator.of(context).pop()),
+      PopupButton(t('continue'), icon: 'play', onTap: () => Navigator.of(context).pop()),
     ]);
   }
 }
@@ -196,16 +191,28 @@ class _RevealingStarsState extends ConsumerState<RevealingStars> with SingleTick
         label: '${widget.stars} / 3',
         child: AnimatedBuilder(
           animation: _c,
-          builder: (_, _) => Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
-            for (var i = 0; i < 3; i++)
-              Padding(
-                padding: EdgeInsets.fromLTRB(3, 0, 3, i == 1 ? 14 : 0),
-                child: Stack(children: [
-                  Image.asset(img('ui/star_empty'), width: 66, excludeFromSemantics: true),
-                  if (i < widget.stars)
-                    Transform.scale(scale: Curves.elasticOut.transform(((_c.value - .1 - i * .28) / .34).clamp(0, 1)), child: Image.asset(img('ui/star_full'), width: 66, excludeFromSemantics: true)),
-                ]),
-              ),
+          builder: (_, _) => Stack(clipBehavior: Clip.none, children: [
+            const Positioned(left: -24, right: -24, top: -16, bottom: -16, child: LightRays(color: Color(0x8CFFD95C))),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                for (var i = 0; i < 3; i++)
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(4, 0, 4, i == 1 ? 14 : 0),
+                    child: Transform.rotate(
+                      angle: (i - 1) * .14,
+                      child: Stack(children: [
+                        Image.asset(img('ui/popup_star_empty'), width: i == 1 ? 82 : 72, excludeFromSemantics: true, filterQuality: FilterQuality.medium),
+                        if (i < widget.stars)
+                          Transform.scale(
+                            scale: Curves.elasticOut.transform(((_c.value - .1 - i * .28) / .34).clamp(0, 1)),
+                            child: Image.asset(img('ui/popup_star'), width: i == 1 ? 82 : 72, excludeFromSemantics: true, filterQuality: FilterQuality.medium),
+                          ),
+                      ]),
+                    ),
+                  ),
+              ]),
+            ),
           ]),
         ),
       );

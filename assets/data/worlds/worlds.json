@@ -96,6 +96,678 @@
    "key": "cosmic_adventure",
    "accent": "#6A3FD0",
    "file": "world_16.json"
+  },
+  {
+   "id": 17,
+   "key": "violet_reef",
+   "art": "ocean_splash",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#B95AFF",
+   "file": "world_17.json"
+  },
+  {
+   "id": 18,
+   "key": "lilac_glacier",
+   "art": "frozen_lake",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#B571DF",
+   "file": "world_18.json"
+  },
+  {
+   "id": 19,
+   "key": "plum_harbour",
+   "art": "moonlight_bay",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#A141A3",
+   "file": "world_19.json"
+  },
+  {
+   "id": 20,
+   "key": "peach_parlour",
+   "art": "candy_valley",
+   "recolor": [0.7982, -0.4003, 0.6021, 0.1094, 1.0664, -0.1759, -0.488, 0.5183, 0.9696],
+   "accent": "#F05649",
+   "file": "world_20.json"
+  },
+  {
+   "id": 21,
+   "key": "moonshade_woods",
+   "art": "magic_forest",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#5870CA",
+   "file": "world_21.json"
+  },
+  {
+   "id": 22,
+   "key": "sapphire_jungle",
+   "art": "emerald_jungle",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#4377D0",
+   "file": "world_22.json"
+  },
+  {
+   "id": 23,
+   "key": "autumn_garden",
+   "art": "bubble_garden",
+   "recolor": [0.35, 0.75, -0.1, 0.3, 0.5, 0.2, 0, 0.1, 0.9],
+   "accent": "#8F7C64",
+   "file": "world_23.json"
+  },
+  {
+   "id": 24,
+   "key": "rose_castle",
+   "art": "cloud_kingdom",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#DB61AB",
+   "file": "world_24.json"
+  },
+  {
+   "id": 25,
+   "key": "pink_dunes",
+   "art": "golden_desert",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#CC5FD9",
+   "file": "world_25.json"
+  },
+  {
+   "id": 26,
+   "key": "red_planet",
+   "art": "cosmic_adventure",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#E1275E",
+   "file": "world_26.json"
+  },
+  {
+   "id": 27,
+   "key": "sunrise_hills",
+   "art": "rainbow_hills",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#D96F45",
+   "file": "world_27.json"
+  },
+  {
+   "id": 28,
+   "key": "frostfire_peak",
+   "art": "lava_lagoon",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#009483",
+   "file": "world_28.json"
+  },
+  {
+   "id": 29,
+   "key": "bluebell_dreams",
+   "art": "dreamland",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#0F9B92",
+   "file": "world_29.json"
+  },
+  {
+   "id": 30,
+   "key": "ruby_cavern",
+   "art": "crystal_cave",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#FE3F85",
+   "file": "world_30.json"
+  },
+  {
+   "id": 31,
+   "key": "crimson_comet",
+   "art": "starry_sky",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#BE2469",
+   "file": "world_31.json"
+  },
+  {
+   "id": 32,
+   "key": "scarlet_aurora",
+   "art": "aurora_peak",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#D261D2",
+   "file": "world_32.json"
+  },
+  {
+   "id": 33,
+   "key": "blossom_woods",
+   "art": "magic_forest",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#CA548B",
+   "file": "world_33.json"
+  },
+  {
+   "id": 34,
+   "key": "toxic_volcano",
+   "art": "lava_lagoon",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#578200",
+   "file": "world_34.json"
+  },
+  {
+   "id": 35,
+   "key": "emerald_harbour",
+   "art": "moonlight_bay",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#007A5B",
+   "file": "world_35.json"
+  },
+  {
+   "id": 36,
+   "key": "blue_planet",
+   "art": "cosmic_adventure",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#0069B0",
+   "file": "world_36.json"
+  },
+  {
+   "id": 37,
+   "key": "coral_kingdom",
+   "art": "ocean_splash",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#F549A6",
+   "file": "world_37.json"
+  },
+  {
+   "id": 38,
+   "key": "golden_clouds",
+   "art": "cloud_kingdom",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#B28226",
+   "file": "world_38.json"
+  },
+  {
+   "id": 39,
+   "key": "blue_nebula",
+   "art": "starry_sky",
+   "recolor": [1.0956, 0.4219, -0.5175, -0.0737, 0.913, 0.1606, 0.4471, -0.3789, 0.9318],
+   "accent": "#0E51B2",
+   "file": "world_39.json"
+  },
+  {
+   "id": 40,
+   "key": "orchid_jungle",
+   "art": "emerald_jungle",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#D052A3",
+   "file": "world_40.json"
+  },
+  {
+   "id": 41,
+   "key": "peachy_dreams",
+   "art": "dreamland",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#EB5E67",
+   "file": "world_41.json"
+  },
+  {
+   "id": 42,
+   "key": "blueberry_hills",
+   "art": "candy_valley",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#3883F1",
+   "file": "world_42.json"
+  },
+  {
+   "id": 43,
+   "key": "lilac_rainbow",
+   "art": "rainbow_hills",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#C568D9",
+   "file": "world_43.json"
+  },
+  {
+   "id": 44,
+   "key": "peach_peaks",
+   "art": "frozen_lake",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#D66D56",
+   "file": "world_44.json"
+  },
+  {
+   "id": 45,
+   "key": "sky_pyramids",
+   "art": "golden_desert",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#2193CC",
+   "file": "world_45.json"
+  },
+  {
+   "id": 46,
+   "key": "green_glow",
+   "art": "aurora_peak",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#818D0F",
+   "file": "world_46.json"
+  },
+  {
+   "id": 47,
+   "key": "coral_grove",
+   "art": "bubble_garden",
+   "recolor": [0.2, 0.9, -0.1, 0.5, 0.2, 0.3, -0.1, 0.4, 0.7],
+   "accent": "#A05E80",
+   "file": "world_47.json"
+  },
+  {
+   "id": 48,
+   "key": "sapphire_cave",
+   "art": "crystal_cave",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#0088C3",
+   "file": "world_48.json"
+  },
+  {
+   "id": 49,
+   "key": "violet_meadow",
+   "art": "bubble_garden",
+   "recolor": [0.3, 0.6, 0.1, 0.6, 0.1, 0.3, -0.1, 0.7, 0.4],
+   "accent": "#845398",
+   "file": "world_49.json"
+  },
+  {
+   "id": 50,
+   "key": "mint_glacier",
+   "art": "frozen_lake",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#27A065",
+   "file": "world_50.json"
+  },
+  {
+   "id": 51,
+   "key": "minty_dreams",
+   "art": "dreamland",
+   "recolor": [-0.4311, 1.8089, -0.3778, 0.3395, 0.3602, 0.3003, 0.8603, 1.0081, -0.8684],
+   "accent": "#209F3E",
+   "file": "world_51.json"
+  },
+  {
+   "id": 52,
+   "key": "aqua_palace",
+   "art": "cloud_kingdom",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#2199A2",
+   "file": "world_52.json"
+  },
+  {
+   "id": 53,
+   "key": "crimson_coast",
+   "art": "moonlight_bay",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#BF3F5E",
+   "file": "world_53.json"
+  },
+  {
+   "id": 54,
+   "key": "amber_mine",
+   "art": "crystal_cave",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#E55217",
+   "file": "world_54.json"
+  },
+  {
+   "id": 55,
+   "key": "cactus_oasis",
+   "art": "golden_desert",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#329F21",
+   "file": "world_55.json"
+  },
+  {
+   "id": 56,
+   "key": "peppermint_park",
+   "art": "candy_valley",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#05A538",
+   "file": "world_56.json"
+  },
+  {
+   "id": 57,
+   "key": "copper_cosmos",
+   "art": "starry_sky",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#B2310E",
+   "file": "world_57.json"
+  },
+  {
+   "id": 58,
+   "key": "orange_orbit",
+   "art": "cosmic_adventure",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#BF3C00",
+   "file": "world_58.json"
+  },
+  {
+   "id": 59,
+   "key": "wizard_woods",
+   "art": "magic_forest",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#9E5CC2",
+   "file": "world_59.json"
+  },
+  {
+   "id": 60,
+   "key": "violet_summit",
+   "art": "aurora_peak",
+   "recolor": [0.2107, -0.2658, 1.0551, 0.306, 0.9491, -0.255, -0.7001, 1.2813, 0.4189],
+   "accent": "#8276F4",
+   "file": "world_60.json"
+  },
+  {
+   "id": 61,
+   "key": "minty_rainbow",
+   "art": "rainbow_hills",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#14A26A",
+   "file": "world_61.json"
+  },
+  {
+   "id": 62,
+   "key": "amber_temple",
+   "art": "emerald_jungle",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#A36E15",
+   "file": "world_62.json"
+  },
+  {
+   "id": 63,
+   "key": "seaweed_bay",
+   "art": "ocean_splash",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#00A245",
+   "file": "world_63.json"
+  },
+  {
+   "id": 64,
+   "key": "plasma_peak",
+   "art": "lava_lagoon",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#8359F8",
+   "file": "world_64.json"
+  },
+  {
+   "id": 65,
+   "key": "pink_horizon",
+   "art": "rainbow_hills",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#D9619B",
+   "file": "world_65.json"
+  },
+  {
+   "id": 66,
+   "key": "green_galaxy",
+   "art": "cosmic_adventure",
+   "recolor": [-0.4311, 1.8089, -0.3778, 0.3395, 0.3602, 0.3003, 0.8603, 1.0081, -0.8684],
+   "accent": "#007900",
+   "file": "world_66.json"
+  },
+  {
+   "id": 67,
+   "key": "lavender_sands",
+   "art": "golden_desert",
+   "recolor": [-0.4311, 1.8089, -0.3778, 0.3395, 0.3602, 0.3003, 0.8603, 1.0081, -0.8684],
+   "accent": "#7D81EB",
+   "file": "world_67.json"
+  },
+  {
+   "id": 68,
+   "key": "lavender_towers",
+   "art": "cloud_kingdom",
+   "recolor": [0.7982, -0.4003, 0.6021, 0.1094, 1.0664, -0.1759, -0.488, 0.5183, 0.9696],
+   "accent": "#B26FE5",
+   "file": "world_68.json"
+  },
+  {
+   "id": 69,
+   "key": "firefly_garden",
+   "art": "bubble_garden",
+   "recolor": [0.42, 0.05, 0.08, 0.05, 0.45, 0.12, 0.1, 0.15, 0.6],
+   "accent": "#2B5C58",
+   "file": "world_69.json"
+  },
+  {
+   "id": 70,
+   "key": "violet_falls",
+   "art": "emerald_jungle",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#935FD7",
+   "file": "world_70.json"
+  },
+  {
+   "id": 71,
+   "key": "honey_forest",
+   "art": "magic_forest",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#8B7319",
+   "file": "world_71.json"
+  },
+  {
+   "id": 72,
+   "key": "grape_gumdrop",
+   "art": "candy_valley",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#9E63FE",
+   "file": "world_72.json"
+  },
+  {
+   "id": 73,
+   "key": "indigo_island",
+   "art": "moonlight_bay",
+   "recolor": [0.7982, -0.4003, 0.6021, 0.1094, 1.0664, -0.1759, -0.488, 0.5183, 0.9696],
+   "accent": "#6350BF",
+   "file": "world_73.json"
+  },
+  {
+   "id": 74,
+   "key": "pink_snowfield",
+   "art": "frozen_lake",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#D9649F",
+   "file": "world_74.json"
+  },
+  {
+   "id": 75,
+   "key": "deep_blue",
+   "art": "ocean_splash",
+   "recolor": [0.7982, -0.4003, 0.6021, 0.1094, 1.0664, -0.1759, -0.488, 0.5183, 0.9696],
+   "accent": "#5477FF",
+   "file": "world_75.json"
+  },
+  {
+   "id": 76,
+   "key": "copper_ridge",
+   "art": "aurora_peak",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#EA5C7C",
+   "file": "world_76.json"
+  },
+  {
+   "id": 77,
+   "key": "teal_twilight",
+   "art": "starry_sky",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#006386",
+   "file": "world_77.json"
+  },
+  {
+   "id": 78,
+   "key": "jade_grotto",
+   "art": "crystal_cave",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#009B55",
+   "file": "world_78.json"
+  },
+  {
+   "id": 79,
+   "key": "lullaby_land",
+   "art": "dreamland",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#418CE3",
+   "file": "world_79.json"
+  },
+  {
+   "id": 80,
+   "key": "emerald_volcano",
+   "art": "lava_lagoon",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#00971A",
+   "file": "world_80.json"
+  },
+  {
+   "id": 81,
+   "key": "coral_canopy",
+   "art": "emerald_jungle",
+   "recolor": [-0.4311, 1.8089, -0.3778, 0.3395, 0.3602, 0.3003, 0.8603, 1.0081, -0.8684],
+   "accent": "#D75852",
+   "file": "world_81.json"
+  },
+  {
+   "id": 82,
+   "key": "purple_galaxy",
+   "art": "starry_sky",
+   "recolor": [0.7982, -0.4003, 0.6021, 0.1094, 1.0664, -0.1759, -0.488, 0.5183, 0.9696],
+   "accent": "#8F2BAC",
+   "file": "world_82.json"
+  },
+  {
+   "id": 83,
+   "key": "emerald_castle",
+   "art": "cloud_kingdom",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#25A055",
+   "file": "world_83.json"
+  },
+  {
+   "id": 84,
+   "key": "sunset_sea",
+   "art": "ocean_splash",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#F5553A",
+   "file": "world_84.json"
+  },
+  {
+   "id": 85,
+   "key": "rocket_harbour",
+   "art": "cosmic_adventure",
+   "recolor": [1.0956, 0.4219, -0.5175, -0.0737, 0.913, 0.1606, 0.4471, -0.3789, 0.9318],
+   "accent": "#2353D9",
+   "file": "world_85.json"
+  },
+  {
+   "id": 86,
+   "key": "amber_lighthouse",
+   "art": "moonlight_bay",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#A34E17",
+   "file": "world_86.json"
+  },
+  {
+   "id": 87,
+   "key": "magenta_crater",
+   "art": "lava_lagoon",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#DF43C0",
+   "file": "world_87.json"
+  },
+  {
+   "id": 88,
+   "key": "redleaf_forest",
+   "art": "magic_forest",
+   "recolor": [-0.4311, 1.8089, -0.3778, 0.3395, 0.3602, 0.3003, 0.8603, 1.0081, -0.8684],
+   "accent": "#C25E45",
+   "file": "world_88.json"
+  },
+  {
+   "id": 89,
+   "key": "amethyst_hall",
+   "art": "crystal_cave",
+   "recolor": [0.7982, -0.4003, 0.6021, 0.1094, 1.0664, -0.1759, -0.488, 0.5183, 0.9696],
+   "accent": "#CD45DD",
+   "file": "world_89.json"
+  },
+  {
+   "id": 90,
+   "key": "mint_meadow",
+   "art": "bubble_garden",
+   "recolor": [0.9, -0.1, 0.2, 0, 0.9, 0.1, 0, 0.45, 0.55],
+   "accent": "#379F7C",
+   "file": "world_90.json"
+  },
+  {
+   "id": 91,
+   "key": "jade_aurora",
+   "art": "aurora_peak",
+   "recolor": [0.8603, 1.0081, -0.8684, -0.045, 0.7388, 0.3062, 0.8571, -0.3789, 0.5218],
+   "accent": "#30A231",
+   "file": "world_91.json"
+  },
+  {
+   "id": 92,
+   "key": "mint_mirage",
+   "art": "golden_desert",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#069E6F",
+   "file": "world_92.json"
+  },
+  {
+   "id": 93,
+   "key": "twilight_ice",
+   "art": "frozen_lake",
+   "recolor": [0.7982, -0.4003, 0.6021, 0.1094, 1.0664, -0.1759, -0.488, 0.5183, 0.9696],
+   "accent": "#7184E2",
+   "file": "world_93.json"
+  },
+  {
+   "id": 94,
+   "key": "clover_hills",
+   "art": "rainbow_hills",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#45A126",
+   "file": "world_94.json"
+  },
+  {
+   "id": 95,
+   "key": "lime_lollipop",
+   "art": "candy_valley",
+   "recolor": [-0.4343, 0.4219, 1.0124, 0.471, 0.6912, -0.1622, -0.4311, 1.8089, -0.3778],
+   "accent": "#589300",
+   "file": "world_95.json"
+  },
+  {
+   "id": 96,
+   "key": "pistachio_skies",
+   "art": "dreamland",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#6C940F",
+   "file": "world_96.json"
+  },
+  {
+   "id": 97,
+   "key": "turtle_lagoon",
+   "art": "ocean_splash",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#3C9A00",
+   "file": "world_97.json"
+  },
+  {
+   "id": 98,
+   "key": "topaz_tunnel",
+   "art": "crystal_cave",
+   "recolor": [-0.7001, 1.2813, 0.4189, 0.4849, 0.4473, 0.0679, 0.2153, 1.6958, -0.9111],
+   "accent": "#857500",
+   "file": "world_98.json"
+  },
+  {
+   "id": 99,
+   "key": "bluefire_isle",
+   "art": "lava_lagoon",
+   "recolor": [-0.4311, 1.8089, -0.3778, 0.3395, 0.3602, 0.3003, 0.8603, 1.0081, -0.8684],
+   "accent": "#1A7ADF",
+   "file": "world_99.json"
+  },
+  {
+   "id": 100,
+   "key": "infinity_sky",
+   "art": "starry_sky",
+   "recolor": [0.2153, 1.6958, -0.9111, 0.12, 0.4809, 0.399, 1.1261, 0.1487, -0.2749],
+   "accent": "#006F2B",
+   "file": "world_100.json"
   }
  ]
 }

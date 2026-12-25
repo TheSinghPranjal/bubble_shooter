@@ -47,8 +47,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       page('/missions', (_) => const MissionsScreen()),
       page('/achievements', (_) => const AchievementsScreen()),
       page('/leaderboard', (s) => LeaderboardScreen(initial: GameMode.values.asNameMap()[s.uri.queryParameters['mode']] ?? GameMode.classic)),
-      page('/profile', (_) => const ProfileScreen()),
-      page('/event', (_) => const EventScreen()),
       page('/settings', (_) => const SettingsScreen()),
     ],
     errorBuilder: (_, _) => const SplashScreen(),

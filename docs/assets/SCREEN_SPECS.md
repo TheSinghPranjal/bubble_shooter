@@ -4,17 +4,23 @@ Shared metrics: margin 16, top bar 56, icon button 48, main button 56, card radi
 (centred on tablets), page transition 250 ms, dialog 220 ms. Type: Baloo 2, display 34, title 24, body 16, label 13.
 
 ```
-GAMEPLAY                      HOME                     LEVEL SELECT
-[pause] Level 12   score      [profile]      [coins]   [back] World name  stars
-[objective ====--] combo      title + Pip              level grid, 50 levels    
-+----------------------+      [ Continue ]              each: number, 0-3 stars / lock
-| bubbles              |      [ Play campaign ]
-| aim path, ghost      |      Classic | Arcade         WORLD MAP
-|---- danger line -----|      Rush    | Daily          winding path of 16 medallions
-| next (cannon) shots  |      shop goals ranks etc      locked ones greyed with star need
-+----------------------+
-[bomb][rainbow][fire][+5]
+GAMEPLAY                          HOME                              LEVEL SELECT
+[Level][goal][stars/score][pause] [coins +][stars]      [settings]  [back] World name  stars
++----------------------+          logo                              level grid, 50 levels
+| bubbles              |          Pip | cannon | sign -> world map  each: number, 0-3 stars / lock
+| aim path, ghost      |          [ Continue ] if a game is saved
+|---- danger line -----|          [ Campaign: world, level ]        WORLD MAP
+| shots (cannon) next  |          Classic | Arcade | Color Rush     winding path of 100 islands  
++----------------------+          challenge rewards                 locked until the world below is finished
+[bomb][rainbow][fire][+5]         achievements map       
 ```
+
+Every popup is a `DialogPanel` (`lib/shared/widgets/popup.dart`): ribbon title, optional mascot, gold-edged panel with corner flowers.
+Level select: leafy plank title; tiles are cream (open), gold and glowing (next) or slate (locked).
+
+Achievements: trophy and ribbon title (`GameScaffold.banner`). Goal cards, shared with missions, are cream with a golden edge.
+
+Missions open from Rewards; leaderboards from each mode's entry screen.
 
 | Group | Screens | Form |
 |---|---|---|
@@ -27,7 +33,7 @@ GAMEPLAY                      HOME                     LEVEL SELECT
 | Color Rush | entry, gameplay | pages |
 | Color Rush | pause, results | dialogs |
 | Shop | boosters, inventory, coins (free ways to earn) | tabs on one page |
-| Progression | daily rewards, daily challenge, missions, achievements, leaderboard (4 modes), profile + statistics, event | pages |
+| Progression | daily rewards, daily challenge, missions, achievements, leaderboard (4 modes) | pages |
 | Settings | sound, music, vibration, aim style, colour-blind, motion, language | one page |
 | Settings | privacy, about | dialogs |
 

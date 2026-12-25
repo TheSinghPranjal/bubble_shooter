@@ -1,5 +1,6 @@
 // Creates campaign worlds and the daily pool, keeping only levels the solver wins.
-// Usage: dart run tool/generate_levels.dart <world 1-16 | daily> [...]
+// Usage: dart run tool/generate_levels.dart <world 1-100 | daily> [...]
+// Worlds 1-16 were made with an earlier engine. Leave them as they are: players have progress in them.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -39,8 +40,10 @@ void main(List<String> args) {
   final daily = world == 0;
   // Rises through the world, eases off at the start of the next one; every fifth level is a breather.
   // Levels 1-20 climb quickly; 21 onwards climb slowly from there, so a world ends just above the next one's start.
+  // From world 17 the climb starts again a little easier, and every world is slightly harder than the last.
   final step = daily ? 90.0 + (n % 7) * 12 : (world - 1) * 14 + (n <= 20 ? n * .8 : 11 + (n - 20) * .35) - (n % 5 == 1 && n > 1 ? 5 : 0);
-  final t = (step / 226).clamp(0.0, 1.0);
+  final late = .56 + (world - 17) / 83 * .26 + n / AppConfig.levelsPerWorld * .18 - (n % 5 == 1 && n > 1 ? .07 : 0);
+  final t = (world > 16 ? late : step / 226).clamp(0.0, 1.0);
   final rng = SeededRandom(world * 7919 + n * 104729 + 13);
   final id = daily ? 'daily_${'$n'.padLeft(2, '0')}' : 'world_${'$world'.padLeft(2, '0')}_level_${'$n'.padLeft(3, '0')}';
   final colorCount = daily ? 4 + n % 2 : (world == 1 ? (n <= 10 ? 3 : 4) : math.min(6, 4 + (t * 2.4).floor()));
@@ -58,7 +61,7 @@ void main(List<String> args) {
     LevelDefinition build(int shots, StarTargets stars) => LevelDefinition(
           id: id, worldId: world, levelNumber: n, mode: daily ? 'daily' : 'campaign', shots: shots, colors: colors, seed: world * 100003 + n * 977 + attempt,
           difficulty: t < .25 ? 'easy' : t < .6 ? 'normal' : 'hard', objective: _objective(n, board.count(), board.colorCounts, colors, specials, rng),
-          starTargets: stars, board: board, allowedBoosters: _boosters(daily ? 9 : world, n), rewardCoins: daily ? 100 : 20 + world * 2 + (n == 20 || n == AppConfig.levelsPerWorld ? 50 : 0));
+          starTargets: stars, board: board, allowedBoosters: _boosters(daily ? 9 : world, n), rewardCoins: daily ? 100 : 20 + math.min(world, 16) * 2 + (n == 20 || n == AppConfig.levelsPerWorld ? 50 : 0));
     // The objective is drawn once, so probe and final level agree.
     final probe = build(60, const StarTargets(twoStars: 0, threeStars: 0));
     final first = LevelSolver.solve(probe);
@@ -99,7 +102,7 @@ Map<BubbleType, int> _specials(int world, int n, SeededRandom rng) {
   }
   final known = [for (final e in intro.entries) if (e.key < world) e.value];
   rng.shuffle(known);
-  return {for (final k in known.take(n % 5 == 1 ? 1 : 2)) k: 2 + rng.nextInt(3)};
+  return {for (final k in known.take(n % 5 == 1 ? 1 : world > 40 && n % 4 == 0 ? 3 : 2)) k: 2 + rng.nextInt(3)};
 }
 
 LevelObjective _objective(int n, int count, List<int> counts, List<BubbleColor> colors, Map<BubbleType, int> specials, SeededRandom rng) {

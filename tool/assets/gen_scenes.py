@@ -210,13 +210,12 @@ def shop(s):
     for y in (1420, 1700): s.add(f'<rect y="{y}" width="{W}" height="40" fill="#b9733f"/><rect y="{y+40}" width="{W}" height="14" fill="#8a4f28"/>'); [s.circ(x, y-52, 52, s.r.choice(['#ff6b8f', '#5cc8ff', '#ffc93c', '#8f6bff', '#4fcf8a'])) or s.ell(x-18, y-74, 14, 9, '#fff', .8, -35) for x in range(90, 1080, 150)]
 def daily(s):
     s.sky('#ffb35c', '#ffd98a', '#fff3cf'); s.glow(540, 420, 520, '#fff', .8); [s.poly([(540, 420), (540+1800*math.cos(a), 420+1800*math.sin(a)), (540+1800*math.cos(a+.13), 420+1800*math.sin(a+.13))], '#fff', .3) for a in [i*math.pi/12 for i in range(24)]]; s.hill(1600, 40, '#ff9a5c', '#f06b4a')
-def achieve(s):
-    s.sky('#28408f', '#4b6fd0', '#a9c8ff'); s.glow(540, 400, 560, '#fff2b0', .5); [s.sparkle(s.r.uniform(30, 1050), s.r.uniform(60, 1500), s.r.uniform(12, 36), '#fff3b8', .7) for _ in range(28)]; s.mountain(540, 1920, 900, 560, '#3654ad', '#fff')
 def result(s):
     s.sky('#5b2fc0', '#b14be0', '#ff9ecb'); s.glow(540, 600, 760, '#fff', .4); [s.add(f'<rect x="{s.r.uniform(0,W)}" y="{s.r.uniform(0,H)}" width="26" height="14" rx="4" fill="{s.r.choice(["#ffc93c","#5cc8ff","#4fcf8a","#ff6b8f","#fff"])}" opacity=".85" transform="rotate({s.r.uniform(-60,60)} 540 960)"/>') for _ in range(70)]
 
 WORLDS = [('bubble_garden', garden), ('candy_valley', candy), ('ocean_splash', ocean), ('crystal_cave', cave), ('rainbow_hills', rainbow_hills), ('cloud_kingdom', clouds), ('magic_forest', forest), ('frozen_lake', frozen), ('starry_sky', starry), ('lava_lagoon', lava), ('golden_desert', desert), ('emerald_jungle', jungle), ('moonlight_bay', moonlight), ('aurora_peak', aurora), ('dreamland', dreamland), ('cosmic_adventure', cosmic)]
-SCREENS = [('campaign_home', home), ('world_map', map_), ('classic', classic), ('arcade', arcade), ('color_rush', rush), ('shop', shop), ('daily', daily), ('achievements', achieve), ('result', result)]
+# campaign_home and achievements are painted: see gen_meadow.py; world_map is drawn by gen_islands.py
+SCREENS = [('classic', classic), ('arcade', arcade), ('color_rush', rush), ('shop', shop), ('daily', daily), ('result', result)]
 
 def render(svg, path, w, h):
     png = subprocess.run(['rsvg-convert', '-w', str(w), '-h', str(h)], input=svg.encode(), capture_output=True, check=True).stdout
@@ -224,7 +223,8 @@ def render(svg, path, w, h):
 def job(a):
     name, fn, world = a; s = S(name); fn(s)
     if world:
-        render(s.svg(), f'{OUT}/backgrounds/background_world_{name}.webp', W, H); render(s.svg((0, 800, 1080, 1080)), f'{OUT}/worlds/world_{name}.webp', 400, 400)
+        if name != 'bubble_garden': render(s.svg(), f'{OUT}/backgrounds/background_world_{name}.webp', W, H)  # painted: see gen_garden.py
+        render(s.svg((0, 800, 1080, 1080)), f'{OUT}/worlds/world_{name}.webp', 400, 400)
     else: render(s.svg(), f'{OUT}/backgrounds/background_{name}.webp', W, H)
 jobs = [(n, f, True) for n, f in WORLDS] + [(n, f, False) for n, f in SCREENS]
 if len(sys.argv) > 1: jobs = [j for j in jobs if j[0] in sys.argv[1:]]

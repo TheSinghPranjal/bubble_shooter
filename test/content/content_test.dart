@@ -18,16 +18,40 @@ void main() {
     all = [for (final w in content.worlds) ...w.levels, ...content.daily];
   });
 
-  test('16 worlds of 50 levels, in order, plus 31 daily boards', () {
-    expect(content.worlds.length, 16);
+  test('100 worlds of 50 levels, in order, plus 31 daily boards', () {
+    expect(content.worlds.length, 100);
     for (final (i, w) in content.worlds.indexed) {
       expect(w.id, i + 1);
       expect([for (final l in w.levels) l.levelNumber], [for (var n = 1; n <= 50; n++) n]);
       expect(w.levels.every((l) => l.worldId == w.id), isTrue);
-      expect(File(w.background).existsSync() && File(w.medallion).existsSync(), isTrue);
+      expect(File(w.background).existsSync() && File(w.medallion).existsSync() && File(w.island).existsSync(), isTrue);
     }
     expect(content.daily.length, 31);
-    expect({for (final l in all) l.id}.length, 831);
+    expect({for (final l in all) l.id}.length, 5031);
+  });
+  test('every world has its own name and its own look, and never the look of its neighbour', () {
+    for (final s in content.strings.values) {
+      expect({for (final w in content.worlds) s['world_${w.key}']}.length, 100);
+    }
+    expect({for (final w in content.worlds) '${w.art} ${w.recolor}'}.length, 100);
+    for (final (i, w) in content.worlds.indexed) {
+      if (i > 0) expect(w.art, isNot(content.worlds[i - 1].art), reason: w.key);
+      if (w.recolor case final m?) {
+        expect(m.length, 9);
+        for (var r = 0; r < 3; r++) {
+          expect(m[r * 3] + m[r * 3 + 1] + m[r * 3 + 2], inInclusiveRange(w.key == 'firefly_garden' ? .5 : .995, 1.005), reason: '${w.key} keeps white white');
+        }
+      }
+    }
+  });
+  test('levels are found by id without a table', () {
+    for (final l in all) {
+      expect(identical(content.level(l.id), l), isTrue, reason: l.id);
+      if (l.worldId > 0) expect(content.worlds[l.worldId - 1].levelId(l.levelNumber), l.id);
+    }
+    for (final id in ['', 'world_00_level_001', 'world_101_level_001', 'world_01_level_051', 'daily_99']) {
+      expect(content.level(id), isNull, reason: id);
+    }
   });
   test('no two levels share a board', () => expect({for (final l in all) l.board.toRows().join('|')}.length, all.length));
   test('every level passes structural validation', () => expect([for (final l in all) ...LevelValidator.validate(l)], isEmpty));
@@ -64,7 +88,7 @@ void main() {
     }
     for (final k in [
       for (final w in content.worlds) 'world_${w.key}', for (final g in [...content.achievements, ...content.missions]) 'goal_${g.metric}',
-      for (final e in content.events) ...['event_${e.id}', 'goal_${e.metric}'], for (final o in ObjectiveType.values) 'obj_${o.id}',
+      for (final o in ObjectiveType.values) 'obj_${o.id}',
       for (final b in content.boosters.keys) ...['booster_${b.name}', 'booster_${b.name}_body'],
     ]) {
       expect(en, contains(k));

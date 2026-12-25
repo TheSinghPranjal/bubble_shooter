@@ -1,10 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../application/providers.dart';
 import '../../core/audio/audio_service.dart';
 import '../../data/models/content.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/widgets/components.dart';
+import '../../shared/widgets/popup.dart';
 
 class DailyScreen extends ConsumerWidget {
   const DailyScreen({super.key});
@@ -34,6 +36,8 @@ class DailyScreen extends ConsumerWidget {
           Padding(padding: const EdgeInsets.symmetric(horizontal: 5), child: card(6, height: 140)),
           const SizedBox(height: 18),
           GameButton(t(can ? 'claim' : 'come_back'), icon: can ? 'daily' : 'check', onTap: can ? claim : null),
+          const SizedBox(height: 8),
+          GameButton(t('missions'), icon: 'missions', color: Palette.violet, onTap: () => context.push('/missions')),
         ]),
       ),
     );
@@ -78,12 +82,12 @@ class RewardPopup extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(stringsProvider);
-    return DialogPanel(title: t('reward'), children: [
+    return DialogPanel(title: t('reward'), mascot: 'pip_cheer', children: [
       Center(child: Image.asset(img('rewards/gift'), width: 110, excludeFromSemantics: true)),
       const SizedBox(height: 12),
       RewardContents(r, size: 64),
       const SizedBox(height: 16),
-      GameButton(t('collect'), onTap: () => Navigator.of(context).pop()),
+      PopupButton(t('collect'), icon: 'check', onTap: () => Navigator.of(context).pop()),
     ]);
   }
 }
