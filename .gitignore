@@ -44,11 +44,16 @@ key.properties
 *.jks
 *.keystore
 *.p12
+*.pfx
+*.key
 *.p8
 *.pem
 *.mobileprovision
 .env
 .env.*
+*.aab
+*.apk
+*.apks
 *service-account*.json
 
 # Dart symbols from obfuscated releases; back these up privately.

@@ -25,7 +25,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: path,
         pageBuilder: (_, s) => CustomTransitionPage(
           key: s.pageKey, transitionDuration: Metrics.page, reverseTransitionDuration: Metrics.page, child: build(s),
-          transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: CurvedAnimation(parent: a, curve: Curves.easeOut), child: child),
+          transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a.drive(CurveTween(curve: Curves.easeOut)), child: child),
         ),
       );
   final router = GoRouter(

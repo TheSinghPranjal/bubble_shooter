@@ -521,7 +521,7 @@ Future<T?> showGameDialog<T>(BuildContext context, {required WidgetBuilder build
             padding: const EdgeInsets.all(20),
             child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: Metrics.dialogWidth), child: builder(c)),
           )))),
-      transitionBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: .85, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutBack)), child: child)),
+      transitionBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: ScaleTransition(scale: a.drive(Tween(begin: .85, end: 1.0).chain(CurveTween(curve: Curves.easeOutBack))), child: child)),
     );
 
 /// A label with its value at the far end, on panels.
