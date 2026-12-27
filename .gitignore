@@ -55,6 +55,11 @@ key.properties
 *.apk
 *.apks
 *service-account*.json
+credentials.json
+client_secret*.json
+google-services.json
+GoogleService-Info.plist
+*.der
 
 # Dart symbols from obfuscated releases; back these up privately.
 /symbols/
@@ -63,3 +68,4 @@ key.properties
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/build/
